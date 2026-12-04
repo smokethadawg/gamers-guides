@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Complete MW3 Zombies Guide — Urzikstan, Every Act Mission, Wonder Weapon &amp; Schematic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EDE8DA; --bg2:#E0D9C2; --panel:#FAF6EA; --panel2:#FFFFFF;
+    --ink:#1E2416; --muted:#5A6350; --line:#C9BFA0;
+    --brand:#4A5D23; --brand-d:#37451A; --brand-x:#141A0C;
+    --acc:#7A8F2E; --acc-bright:#D9A441; --acc-soft:#F0E6C8;
+    --red:#8C2F1B; --steel:#4A5560;
+    --shadow:0 10px 30px rgba(40,50,20,.16);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12160B; --bg2:#1B2110; --panel:#202915; --panel2:#2A3419;
+      --ink:#EDEAD6; --muted:#B9BEA4; --line:#3E4A26;
+      --brand:#9DB45A; --brand-d:#B9CC7E; --brand-x:#0A0D05;
+      --acc:#9DB45A; --acc-bright:#E8B95A; --acc-soft:#332E12;
+      --red:#E07A63; --steel:#9FB2BF;
+      --shadow:0 10px 30px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;font-size:16px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--brand-d)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+  .hero{background:var(--brand-x);color:#EDEAD6;margin:0 -18px;padding:0;position:relative;overflow:hidden}
+  .hero-inner{max-width:1080px;margin:0 auto;padding:34px 18px 28px;position:relative;z-index:1}
+  .hero::after{content:"MW3";position:absolute;right:6px;top:-30px;font-family:"Oswald",sans-serif;font-weight:700;font-size:170px;line-height:1;color:rgba(217,164,65,.14);letter-spacing:-.02em;pointer-events:none}
+  .stamp{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--acc-bright);color:var(--acc-bright);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;padding:6px 12px;border-radius:4px}
+  .stamp::before{content:"";width:8px;height:8px;background:var(--acc-bright);border-radius:50%}
+  h1{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.01em;font-size:clamp(2.4rem,7vw,4.4rem);margin:16px 0 6px;color:#fff}
+  h1 span{color:var(--acc-bright)}
+  .hero-sub{font-family:"Barlow Condensed",sans-serif;font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:.06em;text-transform:uppercase;color:#C9C49A;margin:0 0 14px}
+  .hero p.lede{max-width:680px;color:#E4E0C8;font-size:1.02rem;margin:0 0 20px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:680px}
+  .stat{border:1px solid rgba(237,234,214,.22);border-top:3px solid var(--acc-bright);padding:10px 12px;background:rgba(255,255,255,.04)}
+  .stat b{display:block;font-family:"Oswald",sans-serif;font-size:1.55rem;line-height:1;color:#fff}
+  .stat span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#B9BEA4;font-weight:600}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--brand);padding:10px 0;margin-bottom:22px}
+  .toolbar-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-family:"Barlow",sans-serif;font-weight:600;font-size:.9rem;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip:focus-visible,.copy-btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc-bright);outline-offset:2px}
+  .search{flex:1 1 180px;min-width:160px}
+  .search input{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--ink);font:inherit;font-size:.95rem;min-height:40px}
+  h2{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:.02em;margin:38px 0 4px;display:flex;align-items:center;gap:12px}
+  h2::before{content:"";width:10px;height:26px;background:var(--acc-bright);flex:none}
+  .section-note{color:var(--muted);margin:0 0 16px;max-width:720px}
+  h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:1.05rem}
+  .card p,.card li{font-size:.96rem}
+  .card ul{margin:8px 0 0;padding-left:19px}
+  .card li{margin:5px 0}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.94rem}
+  th{font-family:"Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;text-align:left;background:var(--brand);color:#fff;padding:10px 12px;font-size:.9rem}
+  td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  td:first-child{font-weight:700;white-space:nowrap}
+  .table-scroll{overflow-x:auto;border-radius:var(--radius)}
+  @media(max-width:640px){
+    .table-scroll table{min-width:0}
+    .table-scroll thead{display:none}
+    .table-scroll tr{display:block;border-top:1px solid var(--line);padding:8px 0}
+    .table-scroll td{display:block;border-top:none;padding:4px 12px;white-space:normal}
+    .table-scroll td:first-child{font-family:"Oswald",sans-serif;text-transform:uppercase}
+  }
+  .map{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px}
+  .map-head{display:flex;gap:0;flex-wrap:wrap}
+  .map-badge{flex:none;width:108px;min-height:108px;background:var(--brand-d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px}
+  .map-badge .abbr{font-family:"Oswald",sans-serif;font-weight:700;font-size:1.7rem;line-height:1}
+  .map-badge .pack{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-soft);margin-top:6px;font-weight:700}
+  .map-title{flex:1 1 260px;padding:16px 18px 8px}
+  .map-title h3{margin:0;font-size:1.45rem;line-height:1.1}
+  .map-title .setting{color:var(--muted);font-weight:600;margin:4px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 14px 18px;margin-left:108px}
+  @media(max-width:560px){.tags{margin-left:0}.map-badge{width:84px;min-height:84px}.map-badge .abbr{font-size:1.3rem}}
+  .tag{font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:var(--bg2);padding:4px 9px;border-radius:999px}
+  .tag.hot{border-color:var(--brand);color:var(--brand);background:var(--acc-soft)}
+  .tag.red{border-color:var(--red);color:var(--red)}
+  .map-body{padding:0 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.map-body{grid-template-columns:1fr}}
+  .block h4{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:.92rem;margin:0 0 6px;color:var(--brand-d);border-bottom:2px solid var(--acc-bright);display:inline-block;padding-bottom:2px}
+  .block p,.block li{font-size:.94rem}
+  .block ul,.block ol{margin:6px 0 0;padding-left:19px}
+  .block li{margin:4px 0}
+  .block.full{grid-column:1/-1}
+  .ee{background:var(--bg2);border-radius:10px;padding:12px 14px}
+  .ee h4{color:var(--ink)}
+  .tip{border-left:4px solid var(--acc-bright);background:var(--acc-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.94rem}
+  .tip b{text-transform:uppercase;letter-spacing:.05em;font-size:.8rem}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.02rem}
+  details p,details li{font-size:.95rem}
+  details ul{padding-left:19px}
+  .post{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+  .post h3{margin:0 0 6px;font-size:1rem}
+  .post p{white-space:pre-line;font-size:.94rem;color:var(--muted);margin:0 0 12px}
+  .copy-btn{appearance:none;border:none;background:var(--brand);color:#fff;font-weight:700;font-family:"Barlow",sans-serif;padding:10px 18px;border-radius:8px;cursor:pointer;min-height:42px;font-size:.92rem}
+  .copy-btn.done{background:var(--acc-bright);color:#1A0D02}
+  .hidden{display:none !important}
+  .empty{padding:22px;text-align:center;color:var(--muted);font-weight:600;border:1.5px dashed var(--line);border-radius:var(--radius)}
+  footer{margin-top:44px;border-top:2px solid var(--brand);padding-top:16px;color:var(--muted);font-size:.88rem}
+  .kbd{font-weight:700;background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.88em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="stamp">Popnshots4u · Gamers Guides</span>
+      <h1>Modern Warfare 3<br><span>Zombies</span> — Complete Guide</h1>
+      <p class="hero-sub">Guide 5 of 7 · Operation Deadbolt · Sledgehammer, 2023</p>
+      <p class="lede">MW3 Zombies is not round-based — it is an open-world extraction mode on Urzikstan for up to 24 players. Drop in, fight through three Threat Zones, run contracts for Essence, Pack-a-Punch your gun, chase schematics, and exfil before the 45-minute clock runs out — or lose everything in your rucksack. This guide covers all four Acts of the story, every contract, every perk, all three Wonder Weapons, the Dark Aether, and the bosses. It runs military green &amp; tan, MW3's own colors, so it never gets mixed up with the other six.</p>
+      <div class="stats">
+        <div class="stat"><b>1</b><span>Map — Urzikstan</span></div>
+        <div class="stat"><b>4</b><span>Story Acts</span></div>
+        <div class="stat"><b>3</b><span>Threat Zones</span></div>
+        <div class="stat"><b>9</b><span>Perk-a-Colas</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Filter sections">
+    <div class="toolbar-row">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="zone" aria-pressed="false">Threat Zones</button>
+      <button class="chip" data-filter="act" aria-pressed="false">Story Acts</button>
+      <button class="chip" data-filter="endgame" aria-pressed="false">Endgame</button>
+      <div class="search"><input id="q" type="search" placeholder="Search a mission, weapon, or perk…" aria-label="Search the guide"></div>
+    </div>
+  </nav>
+
+  <h2>Start Here — How MW3 Zombies Actually Works</h2>
+  <p class="section-note">Forget rounds. MWZ is an extraction shooter with zombies in it. Everything below applies to every deployment unless a card says otherwise.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>The deployment loop</h3>
+      <ul>
+        <li><b>45 minutes on the clock.</b> Every deployment lasts 45 minutes. When the timer hits zero the final exfil closes — if you are still on Urzikstan, you lose what is in your rucksack. Plan your exfil at 35–40 minutes, not at the last second.</li>
+        <li><b>Exfil to keep it.</b> Anything in your rucksack — schematics, Aether Tools, crystals, perk cans, Wonder Weapon cases — only becomes yours permanently if you exfil with it. Die or bleed out and it is gone. Your insured weapon and your loadout come back either way.</li>
+        <li><b>Essence is the currency.</b> Kills, contracts, and caches pay Essence. Spend it on Pack-a-Punch, perk machines, the Mystery Box (950 Essence), wall buys, and armor plates. Essence does not carry between deployments — spend it or lose it.</li>
+        <li><b>Armor plates matter more than health.</b> Zombies and especially mercenaries chew through plates fast. Carry a 3-plate vest as soon as you can afford one, and keep spare plates in the rucksack.</li>
+        <li><b>Squads of 3, lobbies of 24.</b> You can play solo, but contracts in Tier II and III and every boss are built for a squad. Use the in-game squad fill or recruit nearby players — other squads can revive you, and you can revive them.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Gear before you drop</h3>
+      <ul>
+        <li><b>Insured weapon:</b> your own built gun, free to bring every deployment. If you lose it in a match it goes on a cooldown — bring a contraband stash gun as backup while it recharges.</li>
+        <li><b>Acquisitions &amp; schematics:</b> craft perk cans, Aether Tools, ammo mods, and Wonder Weapon cases in the pre-game Gear menu once you have unlocked their schematics by exfilling with them. Powerful schematics carry long cooldowns — the Ray Gun and Wunderwaffe DG-2 are 48 hours per craft, so do not waste them on a Tier I loot run.</li>
+        <li><b>Pack-a-Punch levels:</b> Level I costs 5,000 Essence, Level II 10,000, Level III 15,000. You can only Pack-a-Punch up to the level of the Threat Zone the machine sits in — Level I in Tier I, Level II in Tier II, Level III only in Tier III. Aetherium Crystals (Raw, Refined, Flawless) upgrade a weapon one level without a machine.</li>
+        <li><b>Weapon rarity:</b> grey → green (Uncommon) → blue (Rare) → purple (Epic) → orange (Legendary). Aether Tools raise rarity. Rarity and Pack-a-Punch level multiply together — a Legendary, Pack-a-Punch III gun is a different weapon from the same gun grey and stock.</li>
+        <li><b>Perks are not lost when downed.</b> Unlike classic Zombies, going down does not strip your perks. Bleed out, though, and they are gone. Tombstone Soda saves your rucksack contents as a tombstone for your next deployment.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px">The 9 Perks — All 2,000 Essence</h2>
+  <p class="section-note">Every Perk-a-Cola machine in MWZ charges 2,000 Essence, and there is no limit on how many you can drink at once. Machines are scattered across Urzikstan — check under each machine for loose change. Every perk also has a free Easter egg on the map (throw a Molotov in the campfire at Al-Abboud Condos for Jugger-Nog, dolphin-dive into the Shahin Manor pool for PHD Flopper, and so on).</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Perk</th><th>Cost</th><th>What it does</th><th>Buy it first when…</th></tr></thead>
+    <tbody>
+      <tr><td>Jugger-Nog</td><td>2,000</td><td>Raises max health from 150 to 250, plus fatal protection — a killing hit leaves you at 1 HP instead of downing you.</td><td>Always. First buy, every deployment.</td></tr>
+      <tr><td>Speed Cola</td><td>2,000</td><td>Reload and re-plate armor much faster.</td><td>You are running a slow-reload LMG or launcher.</td></tr>
+      <tr><td>Quick Revive</td><td>2,000</td><td>Health regen starts 50% sooner; reviving a teammate takes 50% less time.</td><td>Playing in a squad, or solo with no self-revive.</td></tr>
+      <tr><td>Stamin-Up</td><td>2,000</td><td>Run and sprint faster, for longer.</td><td>You are crossing the map between contracts.</td></tr>
+      <tr><td>Deadshot Daiquiri</td><td>2,000</td><td>Aim-down-sights snaps to enemy weak points and boosts critical damage.</td><td>Boss fights and Tier III — weak-point damage is the whole game there.</td></tr>
+      <tr><td>PHD Flopper</td><td>2,000</td><td>No fall damage; diving to prone triggers an explosion that grows with fall height. Immune to your own explosive splash.</td><td>You fight from rooftops or with launchers.</td></tr>
+      <tr><td>Tombstone Soda</td><td>2,000</td><td>On death, your rucksack contents are saved in a tombstone at that spot for your next deployment.</td><td>You are carrying schematics or a Wonder Weapon case.</td></tr>
+      <tr><td>Death Perception</td><td>2,000</td><td>Obscured enemies, chests, resources, and drops glow and are easier to spot through walls.</td><td>You are hunting caches and schematics.</td></tr>
+      <tr><td>Elemental Pop</td><td>2,000</td><td>Every bullet has a small chance to apply a random Ammo Mod effect.</td><td>Late buy — fun, but unreliable as a main plan.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Ammo Mods &amp; Field Upgrades</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Ammo Mods — one per gun</h3>
+      <ul>
+        <li><b>Brain Rot:</b> turns a zombie to your side — it fights for you. Best on Manglers and heavies.</li>
+        <li><b>Cryo Freeze:</b> slows and eventually freezes zombies solid. Required for Act 1's Freezer Burn mission.</li>
+        <li><b>Dead Wire:</b> chains lightning to nearby zombies. Great crowd control in trains.</li>
+        <li><b>Napalm Burst:</b> sets zombies burning with damage over time. Strong against armored zombies.</li>
+        <li><b>Shatter Blast:</b> strips armor off zombies and mercenaries. Take it into strongholds and Tier III.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Field Upgrades — one equipped</h3>
+      <ul>
+        <li><b>Energy Mine:</b> proximity mine that detonates for big damage. Act 1's Minelayer mission is built around it.</li>
+        <li><b>Frenzied Guard:</b> repairs all armor and taunts every zombie in range to attack you. The squad-tank pick.</li>
+        <li><b>Healing Aura:</b> heals you and nearby teammates instantly. The squad-support pick.</li>
+        <li><b>Aether Shroud:</b> turns you invisible to zombies for a short time. The escape and revive pick.</li>
+        <li><b>Frost Blast:</b> freezes and damages everything in a radius. The panic-button pick.</li>
+        <li><b>Tesla Storm:</b> lightning arcs between you and nearby teammates, stunning and damaging zombies around you.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>The Map — Urzikstan &amp; Its Threat Zones</h2>
+  <p class="section-note">One map, three rings. The further in you go, the tougher the zombies, the better the loot, and the harder the contracts. Use the filters above to jump around.</p>
+
+  <div id="maps">
+
+  <!-- TIER I -->
+  <article class="map" data-cat="zone" data-search="tier 1 low threat zone outer ring urzikstan zaravan levin resort essence contracts beginner">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">T-I</span><span class="pack">Low Threat</span></div>
+      <div class="map-title"><h3>Tier I — Low Threat Zone</h3><p class="setting">The outer ring of Urzikstan · Where every deployment starts</p></div>
+    </div>
+    <div class="tags"><span class="tag hot">Pack-a-Punch: Level I only</span><span class="tag">Difficulty: Easy</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How it plays</h4><p>Zombies here are slow, unarmored, and die to a stock gun. This is your warm-up ring: run 2–3 easy contracts (Deliver Cargo, Spore Control, and Bounty are the fastest solo), loot caches, buy Jugger-Nog and Speed Cola, and Pack-a-Punch to Level I (5,000 Essence). Do not linger here past the 20-minute mark — the loot caps out fast and you will be under-geared for anything harder.</p></div>
+      <div class="block"><h4>What to grab here</h4><ul><li><b>Contracts pay for your build.</b> Each Tier I contract drops Essence, a Reward Rift, and often an Aether Tool or crystal. Chain them until you can afford Pack-a-Punch I plus two perks.</li><li><b>Vehicles are free transport.</b> ATVs and trucks get you across the huge map fast — and Act 1's Road Rage mission wants 30 zombies run over, so the vehicle is the mission.</li><li><b>Mercenary camps are avoidable here.</b> Early merc camps are doable solo with a Pack-a-Punched gun, but the Aether Extractor and Defend Ground Station contracts hit hard — save those for a squad or a better loadout.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- TIER II -->
+  <article class="map" data-cat="zone" data-search="tier 2 medium threat zone middle ring armored zombies mangler hellhound pack a punch level 2">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">T-II</span><span class="pack">Medium Threat</span></div>
+      <div class="map-title"><h3>Tier II — Medium Threat Zone</h3><p class="setting">The middle ring · Armored zombies, Manglers, and real contracts</p></div>
+    </div>
+    <div class="tags"><span class="tag hot">Pack-a-Punch: Level II</span><span class="tag red">Special: Manglers &amp; Hellhounds</span><span class="tag">Difficulty: Medium–Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How it plays</h4><p>Zombies here wear armor, move faster, and hit harder. Manglers (armored, cannon-armed) and Hellhounds spawn regularly. Come in with a Pack-a-Punch I gun at minimum, Jugger-Nog, and a 2-plate vest — ideally Pack-a-Punch II (10,000 Essence) bought from a Tier II machine once you are inside. Contracts here pay Rare Aether Tools and Refined crystals.</p></div>
+      <div class="block"><h4>What to grab here</h4><ul><li><b>Strongholds open up.</b> Mercenary Strongholds need a keycard (dropped by mercenary convoys — see Act 1's Interceptor). Clearing one pays a Terminus Outcomes record and big loot, and Act 1's Infiltrator mission is a full stronghold clear.</li><li><b>Infested Strongholds</b> are zombie nests full of cysts — clear every cyst and the reward rift pays out. Act 3's Spring Cleaning wants one cleared in Tier III, but practice the pattern here.</li><li><b>Shatter Blast or Dead Wire</b> are the ammo mods for this ring — armor-stripping and chain lightning beat raw damage against armored hordes.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- TIER III -->
+  <article class="map" data-cat="zone" data-search="tier 3 high threat zone center mega abomination disciple mimic pack a punch level 3 legendary">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">T-III</span><span class="pack">High Threat</span></div>
+      <div class="map-title"><h3>Tier III — High Threat Zone</h3><p class="setting">The center of Urzikstan · The hardest ground in the mode</p></div>
+    </div>
+    <div class="tags"><span class="tag hot">Pack-a-Punch: Level III</span><span class="tag red">Boss: Mega Abomination</span><span class="tag">Difficulty: Very Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How it plays</h4><p>Everything here is armored, fast, and hits like a truck — Disciples buff nearby zombies, Mimics ambush from loot, and the Mega Abomination roams as a bounty boss. Do not enter without a Pack-a-Punch II gun, Epic rarity or better, Jugger-Nog, a 3-plate vest, and a squad (or a Wonder Weapon). Pack-a-Punch III costs 15,000 Essence and is only available from the single Tier III machine, which rotates between a few spawns each deployment.</p></div>
+      <div class="block"><h4>What to grab here</h4><ul><li><b>Best schematics in the game.</b> Tier III contracts are the source of the Ray Gun schematic and Epic/Legendary Aether Tools. The Mega Abomination bounty contract is the most reliable Ray Gun schematic farm — check the Reward Rift after every completion.</li><li><b>Flawless crystals</b> drop here — the only way to Pack-a-Punch to Level III without the machine.</li><li><b>Exfil early, exfil rich.</b> The moment you have a schematic or a Wonder Weapon case, head for an exfil helicopter. Tier III will happily take it all back.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- DARK AETHER -->
+  <article class="map" data-cat="zone endgame" data-search="dark aether rift elder dark aether anomaly bad signal countermeasures union classified schematics dog bone golden armor aether blade">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">DA</span><span class="pack">Endgame</span></div>
+      <div class="map-title"><h3>The Dark Aether</h3><p class="setting">Through the anomalies · Classified schematics live here</p></div>
+    </div>
+    <div class="tags"><span class="tag hot">Unlock: Act 4 story missions</span><span class="tag red">Boss: Greylorm / Red Worm</span><span class="tag">Difficulty: Very Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How it works</h4><p>Act 4's Bad Signal and Countermeasures missions open the Dark Aether rifts. Inside, the timer keeps running, the zombies hit harder, and contracts pay <b>Classified schematics</b> — the best crafting unlocks in the game (including the Aether Blade, Golden Armor Plate, and Dog Bone). The Elder Dark Aether is a harder version of the same rifts, entered with special sigils, with even better rewards.</p></div>
+      <div class="block"><h4>What to grab here</h4><ul><li><b>Classified schematics</b> are contract rewards inside the rifts — which schematic you get depends on which contract you run, so check the reward list before you commit to a run.</li><li><b>The Scorcher</b> comes from the Red Worm storm boss — the giant worm that surfaces in the Aether Storm. It has no craftable schematic; the case is the prize, so exfil with it.</li><li><b>Bring a full squad and a full loadout.</b> Pack-a-Punch III, Legendary rarity, all nine perks if you can manage it, and a self-revive in every pocket. Rifts do not forgive a half-built loadout.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- ACT 1 -->
+  <article class="map" data-cat="act" data-search="act 1 operation deadbolt direct line treasure hunter road rage wall power firepower interceptor saboteur extraction dr jansen">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">A1</span><span class="pack">Operation Deadbolt</span></div>
+      <div class="map-title"><h3>Act 1 — Operation Deadbolt</h3><p class="setting">Learn the mode · Dr. Jansen and the outbreak</p></div>
+    </div>
+    <div class="tags"><span class="tag hot">Reward: Uncommon Aether Tool Schematic</span><span class="tag">Difficulty: Easy–Medium</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Missions (in unlock order)</h4><ol><li><b>Direct Line</b> (Tier 1) — Ping a contract, complete it, exfil. Reward: Jugger-Nog can.</li><li><b>Treasure Hunter</b> — Open 25 loot caches.</li><li><b>Road Rage</b> — Run over 30 zombies with a vehicle; repair one tire.</li><li><b>Wall Power</b> — Buy a wall weapon, kill 50 zombies with it.</li><li><b>Firepower</b> — Pack-a-Punch to Level I, kill 50 zombies with it. Reward: Uncommon Aether Tool.</li><li><b>Take Up Arms</b> — Buy from the Mystery Box, kill 50 zombies with it.</li><li><b>Interceptor</b> (Tier 2) — Destroy a mercenary convoy, take its Stronghold Keycard. Reward: Bone Rattle blueprint.</li><li><b>Freezer Burn / Minelayer / Pit Stop / Saboteur / Automated Backup</b> (Tier 3) — Cryo Freeze slows, Energy Mine kills, refuel 3 vehicles, and the Aether Extractor contract. Saboteur unlocks the <b>Uncommon Aether Tool Schematic</b>.</li><li><b>Infiltrator</b> (Tier 4) — Clear a Terminus Stronghold, pull the record from the safe.</li><li><b>Hands Off / Bring 'Em On / Blasted / Hostile Takeover / Chaperone / Nest Wrecker</b> (Tier 5) — Sentry-gun kills, Cyphered Tablet, and an Escort contract kept above 50% health.</li><li><b>Where's Dr. Jansen?</b> (Tier 6) — Complete an Outlast contract, grab her tablet, exfil.</li></ol></div>
+      <div class="block full ee"><h4>Story mission — Extraction</h4><p>Deploy to Dr. Jansen's coordinates and bring her in for questioning. Finishing it unlocks the Act 1 ending cutscene and opens Act 2. Reward: Rage and Fire loading screen + 3,000 XP.</p><p style="margin-top:8px"><b>Tip:</b> Act 1 is the tutorial in disguise — every mission teaches one system (contracts, vehicles, Pack-a-Punch, the box, strongholds). Do them in order and you will walk into Act 2 with a schematic, a blueprint, and a working knowledge of every system in the mode.</p></div>
+    </div>
+  </article>
+
+  <!-- ACT 2 -->
+  <article class="map" data-cat="act" data-search="act 2 mother of invention same day delivery ascension safe cracker reaper shepherd neutralizer">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">A2</span><span class="pack">Mother of Invention</span></div>
+      <div class="map-title"><h3>Act 2 — Mother of Invention</h3><p class="setting">The Neutralizer · Harder contracts, harder zones</p></div>
+    </div>
+    <div class="tags"><span class="tag hot">Reward: Refined Aetherium Crystal</span><span class="tag">Difficulty: Medium</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Missions (in unlock order)</h4><ol><li><b>Same Day Delivery</b> — Complete a Cargo Delivery contract, shoot down the chasing helicopter, then destroy the delivery vehicle. Reward: Refined Aetherium Crystal.</li><li><b>Ascension / Safe Cracker / Reaper / Merc Cleanup / Guardian Angel / Shocked</b> (Tier 2) — Redeploy-drone drops, Raid Weapon Stash safes, and mercenary cleanup work.</li><li><b>More Firepower</b> (Tier 3) — Pack-a-Punch to Level II in the Medium Threat Zone, kill 75 zombies and a special zombie with it.</li><li><b>Essence of Aether / Bounty Hunter</b> — Aether collection and bounty contracts in Tier II.</li><li><b>Heist</b> (Tier 4) — The big score mission.</li><li><b>Mind Control / Exterminator / Frost Bite</b> (Tier 5) — Brain Rot, extermination, and Cryo Freeze work in harder zones.</li></ol></div>
+      <div class="block full ee"><h4>Story mission — Shepherd</h4><p>Deploy to the Neutralizer test site and successfully test the Neutralizer device. Finishing it opens Act 3. Reward: Warmegeddon vehicle skin + 5,000 XP.</p><p style="margin-top:8px"><b>Tip:</b> Act 2 is where solo players hit the wall — the Cargo Delivery helicopter and the Tier II bounty contracts punish a thin loadout. Go in with Pack-a-Punch II, Deadshot Daiquiri, and a self-revive, or bring a squad.</p></div>
+    </div>
+  </article>
+
+  <!-- ACT 3 -->
+  <article class="map" data-cat="act" data-search="act 3 confrontation two factor authentication death perception storm the castle warlord legacy fortress zakhaev bone collector">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">A3</span><span class="pack">Confrontation</span></div>
+      <div class="map-title"><h3>Act 3 — Confrontation</h3><p class="setting">Zakhaev, the Warlord, and the Wunderwaffe</p></div>
+    </div>
+    <div class="tags"><span class="tag hot">Reward: Wunderwaffe DG-2 Schematic</span><span class="tag red">Boss: Warlord Legacy</span><span class="tag">Difficulty: Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Missions (in unlock order)</h4><ol><li><b>Two Factor Authentication</b> — Complete a Defend Ground Station contract, kill 20 mercenaries, keep the computer above 60% health, exfil with the schematic. Reward: <b>Death Perception Schematic</b>.</li><li><b>Firestarter / Alternate Current / Ghosted</b> (Tier 2) — Napalm, Dead Wire, and stealth work.</li><li><b>Most Firepower</b> — Pack-a-Punch to Level III in the High Threat Zone, kill 100 zombies and a Mega Abomination with it.</li><li><b>Paint the Target / Crash and Burn</b> — Targeting and vehicle destruction in Tier II–III.</li><li><b>Storm the Castle</b> (Tier 3) — Clear a merc camp, clear a merc Stronghold, defeat the Warlord in Legacy's Fortress, collect Strauss's Research. Reward: Malicious Marrow weapon.</li><li><b>Closing Time</b> (Tier 4) — Enter the Aether Storm, kill 50 zombies inside it, defeat the Stormcaller. Reward: Legendary Aether Tool.</li><li><b>Holdout</b> (Tier 4) — Complete an Outlast contract and exfil with the schematic. Reward: <b>Wunderwaffe DG-2 Schematic</b> — plus a Ray Gun acquisition.</li><li><b>Spring Cleaning</b> (Tier 4) — Clear an Infested Stronghold in the High Threat Zone.</li></ol></div>
+      <div class="block full ee"><h4>Story mission — Defeat Zakhaev</h4><p>Deploy to Zakhaev's Stronghold and cleanse the Exclusion Zone. Finishing it is the Act 3 finale. Reward: <b>The Bone Collector Operator skin</b> + 10,000 XP.</p><p style="margin-top:8px"><b>Tip:</b> Storm the Castle is the gear check — the Warlord's fortress has mercenaries with armor, riot shields, and a helicopter. Shatter Blast, a Pack-a-Punch III gun, and a full squad make it a fight; anything less makes it a wipe.</p></div>
+    </div>
+  </article>
+
+  <!-- ACT 4 -->
+  <article class="map" data-cat="act endgame" data-search="act 4 bad signal countermeasures union dark aether rift season 1 scorcher legendary aether tool">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">A4</span><span class="pack">Dark Aether</span></div>
+      <div class="map-title"><h3>Act 4 — The Dark Aether</h3><p class="setting">Season 1 and beyond · Through the anomalies</p></div>
+    </div>
+    <div class="tags"><span class="tag hot">Reward: Scorcher &amp; Legendary Aether Tool</span><span class="tag">Difficulty: Very Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Missions (in unlock order)</h4><ol><li><b>Bad Signal</b> — Investigate the anomaly, leave the Dark Aether. Rewards: So Many Teeth charm, 10,000 XP — and the mission line that pays out the <b>Scorcher</b> and <b>Legendary Aether Tool</b> schematics.</li><li><b>Countermeasures</b> (story mission) — Investigate the anomaly and escape the rift.</li><li><b>Union</b> (story mission, Season 3 Reloaded) — The next chapter of the Operation Deadbolt story, tackling the mysteries of the Dark Aether.</li></ol></div>
+      <div class="block full ee"><h4>What Act 4 unlocks</h4><p>Completing Bad Signal and Countermeasures opens repeatable Dark Aether rifts — the endgame loop. Inside, contracts pay Classified schematics you cannot get anywhere else. Later seasonal updates added more Warlords (Dokkaebi, Keres, Rainmaker) and the Elder Dark Aether, a harder rift tier entered with sigils. If you finish the story and want more, this is where the mode lives now.</p></div>
+    </div>
+  </article>
+
+  </div>
+  <div id="empty" class="empty hidden">No section matches that search — try a mission, a wonder weapon, or a perk.</div>
+
+  <h2>Wonder Weapons &amp; Schematics</h2>
+  <p class="section-note">Three Wonder Weapons exist in MWZ. Two have craftable schematics — exfil with the schematic once and you can craft the weapon case forever (with a cooldown). The Scorcher has no schematic: the case itself is the prize.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Wonder Weapon</th><th>What it does</th><th>How to get it</th></tr></thead>
+    <tbody>
+      <tr><td>Ray Gun</td><td>Automatic laser pistol — splash damage, huge magazine, melts hordes at any range.</td><td>Mystery Box (950 Essence, luck) · Weapon Case from Tier III contracts · <b>Schematic:</b> Tier III contract Reward Rifts — the Mega Abomination bounty is the most reliable farm. Craft cooldown: 48 hours.</td></tr>
+      <tr><td>Wunderwaffe DG-2</td><td>Chains lightning across a whole group of zombies — the crowd-clear king.</td><td>Mystery Box · Weapon Case from Tier II–III contracts and Legacy's Fortress · <b>Schematic:</b> Act 3, Tier 4 — complete the Holdout mission (Outlast contract, exfil with it). Craft cooldown: 48 hours.</td></tr>
+      <tr><td>The Scorcher</td><td>Pulse rifle that fires explosive energy — devastating against bosses and armor.</td><td><b>No schematic.</b> Weapon Case from defeating the Red Worm storm boss in the Aether Storm (Act 4 line). Exfil with the case or lose it.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="section-note" style="margin-top:10px">Schematic rule, all items: <b>exfil with a schematic once and it is permanently unlocked for crafting</b> in the pre-game Gear menu. The stronger the item, the longer the crafting cooldown — plan your crafts around the deployments you actually have time for, not the other way around.</p>
+
+  <h2>Contracts — The Money Maker</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Contract</th><th>What you do</th><th>Best for</th></tr></thead>
+    <tbody>
+      <tr><td>Deliver Cargo</td><td>Drive a vehicle from A to B, fast.</td><td>Solo — the fastest, safest contract in the game.</td></tr>
+      <tr><td>Bounty</td><td>Hunt and kill a named special zombie (Mangler, Mimic, Mega Abomination in Tier III).</td><td>Schematic farming — Tier III bounties pay the Ray Gun schematic.</td></tr>
+      <tr><td>Spore Control</td><td>Destroy spore cysts before the timer runs out.</td><td>Solo — quick, no mercenaries.</td></tr>
+      <tr><td>Outlast</td><td>Survive in a corrupted zone while the meter fills.</td><td>Story missions — Act 1 and Act 3 both need one.</td></tr>
+      <tr><td>Escort</td><td>Guard the ACV vehicle to its destination; keep its health up.</td><td>Squads — Act 1's Chaperone wants 75 kills during one escort.</td></tr>
+      <tr><td>Raid Weapon Stash</td><td>Drill safes while zombies swarm the drill.</td><td>Loot — safes pay guns, tools, and crystals.</td></tr>
+      <tr><td>Aether Extractor</td><td>Stop the mercenaries extracting Aether; shoot down the reinforcement helicopter.</td><td>Squads — Act 1's Saboteur, and merc fights pay keycards.</td></tr>
+      <tr><td>Defend Ground Station</td><td>Hold the computer above 60% health against mercenaries.</td><td>Act 3's Two Factor Authentication — Death Perception schematic.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Bosses, Warlords &amp; the Aether Storm</h2>
+  <div class="grid2">
+    <div class="card"><h3>Bosses</h3><ul>
+      <li><b>Mega Abomination</b> — the Tier III bounty boss. Three heads, huge health pool, spawns smaller zombies. Deadshot Daiquiri + a Pack-a-Punch III gun aimed at the glowing mouths. Killing it pays the best Tier III Reward Rifts.</li>
+      <li><b>Stormcaller</b> — lives inside the Aether Storm that drifts across Urzikstan. Enter the storm, kill 50 zombies inside it, then kill the Stormcaller (Act 3's Closing Time). The storm drains health over time — bring Healing Aura or a squad.</li>
+      <li><b>Red Worm (Greylorm)</b> — the world boss that surfaces in the Aether Storm. A full-squad fight with phases; the reward is the Scorcher case and the Legendary Aether Tool.</li>
+    </ul></div>
+    <div class="card"><h3>Warlords &amp; strongholds</h3><ul>
+      <li><b>Legacy</b> — the launch Warlord, holed up in Legacy's Fortress. Act 3's Storm the Castle ends with him. Armored mercenaries, a helicopter, and a fortress full of loot.</li>
+      <li><b>Seasonal Warlords</b> — Dokkaebi, Keres, and Rainmaker were added in later seasons, each with their own fortress and tactics. Same rule as Legacy: bring a squad, bring Shatter Blast, and do not fight them with a Tier I gun.</li>
+      <li><b>Mercenary Strongholds</b> need a keycard from a convoy. <b>Infested Strongholds</b> need every cyst destroyed. Both pay Reward Rifts — and both are where the mode's best non-boss loot lives.</li>
+    </ul></div>
+  </div>
+
+  <h2>Facebook Posts — Ready to Copy</h2>
+  <p class="section-note">One post per section, written for the Popnshots4u page. Tap Copy and paste straight into Facebook — plain text only, nothing extra attached.</p>
+  <div id="posts">
+    <div class="post"><h3>Series announcement</h3><p>GUIDE 5 OF 7 IS LIVE 🧟🔥
+The COMPLETE Modern Warfare 3 Zombies guide — Urzikstan, all 4 Acts, every contract, every perk, and all 3 Wonder Weapons.
+No rounds. No mercy. Just you, the Threat Zones, and a 45-minute clock.
+Full guide is live on the site — link in the comments. Are you an exfil-every-time player or a last-second gambler?</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Threat Zones</h3><p>MW3 ZOMBIES — THREAT ZONES 🗺️🧟
+Tier I is the warm-up. Tier II is where the armor shows up. Tier III is where the Mega Abomination lives and the Ray Gun schematic hides.
+Pack-a-Punch levels, what to grab in each ring, and when to get out — full breakdown on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Act 1 — Operation Deadbolt</h3><p>MW3 ZOMBIES — ACT 1: OPERATION DEADBOLT 🧟
+Direct Line to Extraction — every mission, every reward, including the Uncommon Aether Tool schematic.
+If you are new to MWZ, start here. Full Act 1 walkthrough on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Act 2 — Mother of Invention</h3><p>MW3 ZOMBIES — ACT 2: MOTHER OF INVENTION 🧟
+Same Day Delivery, the Neutralizer test, and the Shepherd story mission.
+This is where solo players hit the wall — the guide tells you what to bring. Live on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Act 3 — Confrontation</h3><p>MW3 ZOMBIES — ACT 3: CONFRONTATION ⚔️🧟
+Zakhaev. Warlord Legacy's Fortress. The Stormcaller in the Aether Storm.
+And the prize: the Wunderwaffe DG-2 schematic from Holdout, plus the Bone Collector skin for beating Zakhaev. Full walkthrough on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Act 4 — Dark Aether</h3><p>MW3 ZOMBIES — ACT 4: THE DARK AETHER 🌀🧟
+Bad Signal, Countermeasures, Union — and the rifts that pay Classified schematics you cannot get anywhere else.
+The Scorcher, the Red Worm, and the endgame loop, explained on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Wonder Weapons</h3><p>MW3 ZOMBIES — WONDER WEAPONS 🔫🧟
+Ray Gun. Wunderwaffe DG-2. The Scorcher.
+Where each one comes from, which two have craftable schematics, and why the Scorcher has none — full guide on the site now. Which one are you chasing first?</p><button class="copy-btn">Copy post</button></div>
+  </div>
+
+  <h2>Quick Answers</h2>
+  <details><summary>Is MW3 Zombies round-based like BO6?</summary><p>No. MWZ is an open-world extraction mode on Urzikstan — no rounds, no escalating wave counter. You drop in for a 45-minute deployment, run contracts and missions, and exfil with what you found. Your progress is your schematics and your loadout, not a round number.</p></details>
+  <details><summary>What should I do first in every deployment?</summary><p>Run 2–3 Tier I contracts (Deliver Cargo and Spore Control are fastest solo), buy Jugger-Nog, Pack-a-Punch to Level I, then push into Tier II with a plan — a contract target, a mission step, or a schematic farm — and an exfil time already picked. Wandering without a target is how deployments end empty-handed.</p></details>
+  <details><summary>Which Wonder Weapon should I chase first?</summary><p>The Wunderwaffe DG-2 — its schematic is a guaranteed mission reward (Act 3, Holdout), so there is no farming luck involved. The Ray Gun schematic is a random Tier III contract drop, and the Scorcher has no schematic at all, so both of those are grinds. Get the Wunderwaffe first, then farm the Ray Gun.</p></details>
+  <details><summary>Do I lose my perks when I go down?</summary><p>No — going down does not strip your perks in MWZ. Bleeding out does. That is what Tombstone Soda is for: it saves your rucksack contents as a tombstone for your next deployment if you die carrying something valuable.</p></details>
+  <details><summary>What is the Dark Aether, in one line?</summary><p>The endgame: rifts opened by the Act 4 story missions where contracts pay Classified schematics — the Aether Blade, Golden Armor Plate, Dog Bone, and the rest — that you cannot earn anywhere on Urzikstan itself.</p></details>
+
+  <footer>
+    <p><b>Popnshots4u · Gamers Guides — Guide 5 of 7.</b> This page is MW3 Zombies only, in military green &amp; tan. The rest of the set each get their own page in their own colors: BO1 in olive &amp; gold, BO2 in burnt orange &amp; black, Black Ops Cold War in ice blue &amp; Soviet red, BO4 in blood red, plus Fortnite and Minecraft — so the seven guides never get mixed up.</p>
+    <p>Guide covers Call of Duty: Modern Warfare III (2023) Zombies — Operation Deadbolt on Urzikstan, Acts 1–4, Threat Zones I–III, contracts, perks, ammo mods, field upgrades, Wonder Weapons, schematics, Warlords, and the Dark Aether. Mission names and rewards checked against Charlie INTEL, Game8, Twinfinite, Dot Esports, and Prima Games (Nov 23, 2026). Seasonal content after launch (additional Warlords, Elder Dark Aether) is noted where it changes the endgame.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var maps = Array.prototype.slice.call(document.querySelectorAll('.map'));
+  var q = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var active = 'all';
+  function apply(){
+    var term = (q.value || '').toLowerCase().trim();
+    var shown = 0;
+    maps.forEach(function(m){
+      var catOk = active === 'all' || m.getAttribute('data-cat').split(' ').indexOf(active) !== -1;
+      var text = (m.textContent + ' ' + (m.getAttribute('data-search') || '')).toLowerCase();
+      var qOk = !term || text.indexOf(term) !== -1;
+      var show = catOk && qOk;
+      m.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    empty.classList.toggle('hidden', shown !== 0);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      active = c.getAttribute('data-filter');
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+
+  document.querySelectorAll('.post').forEach(function(post){
+    var btn = post.querySelector('.copy-btn');
+    var text = post.querySelector('p').textContent;
+    btn.addEventListener('click', function(){
+      function done(){
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = 'Copy post'; btn.classList.remove('done'); }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e) { btn.textContent = 'Select the text above to copy'; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
