@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Fortnite — Treasure Hunters Complete Guide: Landing Spots, Weapons, Bosses, XP &amp; Building | popnshots4u</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f1fb; --surface:#fffdfd; --surface2:#e9e4f7; --ink:#1d1930; --muted:#5d5678;
+  --line:#d5cdeb; --accent:#7b2ff7; --accent-ink:#fff; --teal:#0f6b5c; --gold:#8a6400;
+  --purple:#5b3a8e; --red:#a4261f; --chip:#e7e0f7;
+  --shadow:0 2px 10px rgba(29,25,48,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#120e1f; --surface:#1d1830; --surface2:#28203f; --ink:#f0eafc; --muted:#b3a9d6;
+    --line:#3a3157; --accent:#a06bff; --accent-ink:#150a2e; --teal:#3ec9ae; --gold:#e8b93e;
+    --purple:#c9a5ff; --red:#ff7a6e; --chip:#2c2547;
+    --shadow:0 2px 12px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3,.cond{font-family:"Barlow Condensed","Barlow",sans-serif;letter-spacing:.02em}
+a{color:var(--accent)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+.view{display:none}
+.view.active{display:block}
+/* ---------- Home ---------- */
+.hero{padding:22px 0 8px}
+.hero .game{font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;margin-bottom:6px}
+.hero h1{font-size:clamp(2.4rem,8vw,4rem);line-height:.98;margin:0 0 10px;text-transform:uppercase}
+.hero p{margin:0;max-width:70ch;color:var(--muted);font-size:1.05rem}
+.hero p b{color:var(--ink)}
+.byline{margin-top:12px;font-size:.92rem;color:var(--muted)}
+.byline b{color:var(--accent)}
+.statrow{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 4px}
+@media(min-width:720px){.statrow{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);text-align:center}
+.stat .n{font-family:"Barlow Condensed",sans-serif;font-size:2rem;font-weight:700;color:var(--accent);line-height:1}
+.stat .l{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-top:4px}
+.pickhead{font-size:clamp(1.6rem,4vw,2.2rem);text-transform:uppercase;margin:30px 0 4px;border-bottom:3px solid var(--accent);padding-bottom:6px}
+.picksub{color:var(--muted);margin:6px 0 16px;max-width:74ch}
+.cards{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:1.35rem;text-transform:uppercase}
+.card p{margin:6px 0}
+.card .reward{color:var(--teal);font-weight:600}
+.mapcard{display:flex;flex-direction:column;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer;appearance:none}
+.mapcard:hover,.mapcard:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.mapcard .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{display:inline-block;background:var(--chip);border-radius:99px;padding:2px 10px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.tag.hot{background:var(--accent);color:var(--accent-ink)}
+.mapcard dl{margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.95rem}
+.mapcard dt{font-weight:700;color:var(--muted);text-transform:uppercase;font-size:.78rem;letter-spacing:.05em;padding-top:3px}
+.mapcard dd{margin:0}
+.mapcard .go{margin-top:auto;padding-top:12px}
+.mapcard .go span{display:inline-flex;align-items:center;min-height:2.75rem;padding:8px 18px;background:var(--accent);color:var(--accent-ink);border-radius:9px;font-weight:700;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;font-size:1.08rem}
+/* ---------- Guide views ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--line);padding:8px 0;display:flex;align-items:center;gap:10px}
+.backbtn{display:inline-flex;align-items:center;gap:8px;min-height:2.75rem;padding:8px 16px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:9px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.backbtn:hover,.backbtn:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.topbar .where{font-family:"Barlow Condensed",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ghead{padding:20px 0 4px}
+.ghead .game{font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;margin-bottom:6px}
+.ghead h2{font-size:clamp(2rem,6vw,3rem);line-height:1.0;margin:0 0 8px;text-transform:uppercase;border:0;padding:0}
+.ghead p{margin:0;max-width:72ch;color:var(--muted);font-size:1.03rem}
+.ghead p b{color:var(--ink)}
+nav.subtabs{display:flex;gap:4px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+nav.subtabs::-webkit-scrollbar{display:none}
+nav.subtabs a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;padding:8px 12px;border-radius:8px;min-height:2.75rem;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line)}
+nav.subtabs a:hover,nav.subtabs a:focus-visible{background:var(--surface2)}
+section.blk{padding:26px 0 4px;scroll-margin-top:120px}
+section.blk>h3{font-size:clamp(1.5rem,3.6vw,2rem);text-transform:uppercase;margin:0 0 4px;border-bottom:3px solid var(--accent);padding-bottom:6px}
+section.blk>.lede{color:var(--muted);margin:6px 0 14px;max-width:74ch}
+h4.sub{font-family:"Barlow Condensed",sans-serif;font-size:1.3rem;text-transform:uppercase;margin:22px 0 6px}
+ol.steps,ul.plain{margin:8px 0 8px 20px;padding:0}
+ol.steps li,ul.plain li{margin:7px 0}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;background:var(--surface2)}
+tr:last-child td{border-bottom:none}
+.tablewrap{overflow-x:auto;border-radius:12px;box-shadow:var(--shadow);margin:12px 0}
+@media(max-width:640px){
+  .stacktable table,.stacktable thead,.stacktable tbody,.stacktable tr,.stacktable td{display:block;width:100%}
+  .stacktable thead{display:none}
+  .stacktable tr{border-bottom:2px solid var(--line);padding:6px 0}
+  .stacktable td{border-bottom:none;padding:5px 12px}
+  .stacktable td:first-child{font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;text-transform:uppercase;padding-top:10px}
+}
+.note{background:var(--surface2);border-radius:10px;padding:12px 14px;margin:12px 0}
+.note b{color:var(--accent)}
+.warn{border:1px solid var(--red);border-radius:10px;padding:12px 14px;margin:12px 0}
+.warn b{color:var(--red)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:10px 0;box-shadow:var(--shadow)}
+summary{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1.15rem;text-transform:uppercase;padding:10px 0;min-height:2.75rem;display:flex;align-items:center}
+footer{color:var(--muted);font-size:.9rem;padding:28px 0 0;border-top:1px solid var(--line);margin-top:30px}
+footer a{word-break:break-word}
+.small{font-size:.9rem;color:var(--muted)}
+.kbd{background:var(--chip);border-radius:5px;padding:0 6px;font-weight:700}
+.tier-s{color:#0f6b5c;font-weight:700}
+.tier-a{color:#2f6fd0;font-weight:700}
+.tier-b{color:var(--purple);font-weight:700}
+.tier-c{color:var(--muted);font-weight:700}
+@media (prefers-color-scheme: dark){ .tier-s{color:#3ec9ae} .tier-a{color:#7db1ff} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<div class="view active" id="view-home">
+<header class="hero">
+  <div class="game">Fortnite &middot; Battle Royale &middot; December 2026</div>
+  <h1>Treasure Hunters<br />Complete Guide</h1>
+  <p><b>Crossbones Isle, 80-player lobbies, One Piece powers, pirate bosses, and a season that ends in days.</b> This guide covers the current season — <b>Treasure Hunters</b>, the Chapter 7 mini-season that launched November 1, 2026 — plus what we actually know about the next era, Fortnite Infinite, which starts right after the Chapter 7 finale on December 5.</p>
+  <p class="byline">Updated <b>December 2026</b> &middot; Covers <b>Treasure Hunters (v43.00&ndash;v43.10)</b> &middot; popnshots4u</p>
+</header>
+
+<div class="statrow">
+  <div class="stat"><div class="n">80</div><div class="l">Players per match</div></div>
+  <div class="stat"><div class="n">12+</div><div class="l">Named POIs</div></div>
+  <div class="stat"><div class="n">5</div><div class="l">Bosses &amp; captains</div></div>
+  <div class="stat"><div class="n">Dec 5</div><div class="l">Season ends</div></div>
+</div>
+
+<div class="warn"><b>Read this first — the season is about to flip.</b> Treasure Hunters ends with the <b>Out of Time</b> live event on <b>Saturday, December 5, 2026, at 2 PM ET</b> (doors open 1:20 PM ET, Drake performing). <b>Fortnite Infinite Season 1</b> launches right after the event, on a brand-new map. Everything in this guide about Crossbones Isle, its POIs, weapons, and bosses applies to Treasure Hunters only. The Infinite section at the bottom lists only what Epic has actually confirmed so far — the new map's POI names and loot pool have not been revealed yet, and this page will say so plainly rather than guess.</div>
+
+<h2 class="pickhead">Pick your guide</h2>
+<p class="picksub">Every section is written to be used mid-session — land, loot, fight, rotate, repeat. Start with landing spots if you're new to the island; start with weapons if you already know the map.</p>
+
+<div class="cards">
+  <button class="card mapcard" data-open="landing">
+    <h3>Landing Spots, Ranked</h3>
+    <div class="meta"><span class="tag hot">Start here</span><span class="tag">Crossbones Isle</span></div>
+    <p>Every named POI ranked by loot density, rotation, and how many people will be landing on your head.</p>
+    <dl><dt>Best overall</dt><dd>Loguetown — central, vault, free Rifts</dd><dt>Safest start</dt><dd>Windmill Village / Arlong Park</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+  <button class="card mapcard" data-open="loot">
+    <h3>Loot Pathing &amp; Routes</h3>
+    <div class="meta"><span class="tag">Rotation</span><span class="tag">Chests &amp; vaults</span></div>
+    <p>Where to land, where to go second, and how to be fully kitted before the first storm closes.</p>
+    <dl><dt>Key mechanic</dt><dd>Wanted Posters &rarr; Sprite Treasure Maps &rarr; buried Sprite Chests</dd><dt>Don&rsquo;t miss</dt><dd>Vaults hold a guaranteed Sprite Chest</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+  <button class="card mapcard" data-open="weapons">
+    <h3>Weapon Tiers</h3>
+    <div class="meta"><span class="tag">Ranked table</span><span class="tag">Keep / drop</span></div>
+    <p>The full Treasure Hunters loot pool ranked, from the Devil Fruits down to the guns you should leave on the floor.</p>
+    <dl><dt>Top pick</dt><dd>Gum-Gum Fruit + Hammer AR + Sentinel Pump</dd><dt>Boss loot</dt><dd>Shock Rocket, Special Buggy Ball</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+  <button class="card mapcard" data-open="bosses">
+    <h3>Bosses &amp; Sprites</h3>
+    <div class="meta"><span class="tag">No medallions</span><span class="tag">5 captains</span></div>
+    <p>Every boss and captain on the island, where they are, what they drop — and why this season runs on Sprites instead of medallions.</p>
+    <dl><dt>First boss</dt><dd>A$AP Rocky, The $.$. Rocky</dd><dt>Best drop</dt><dd>Mythic Modular Frenzy Auto Shotgun (Oscar)</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+  <button class="card mapcard" data-open="xp">
+    <h3>Quests &amp; XP Grind</h3>
+    <div class="meta"><span class="tag">Battle Pass</span><span class="tag">80,000 XP / level</span></div>
+    <p>The fastest routes to finish the pass before December 5 — weekly quests, Sprite Dust XP, and the daily routine that actually pays.</p>
+    <dl><dt>Best XP</dt><dd>Weekly Quests, 20,000 XP each</dd><dt>Daily freebie</dt><dd>1,000 Sprite Dust = 20,000 XP</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+  <button class="card mapcard" data-open="building">
+    <h3>Building Basics</h3>
+    <div class="meta"><span class="tag">New players</span><span class="tag">Build mode</span></div>
+    <p>Materials, the three builds that win fights, edit basics, and the practice routine that takes you from panic-boxing to actually boxing people in.</p>
+    <dl><dt>Learn first</dt><dd>Box up, ramp, edit a window</dd><dt>Practice</dt><dd>15 minutes a day beats one long session</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+  <button class="card mapcard" data-open="zerobuild">
+    <h3>Zero Build vs Build</h3>
+    <div class="meta"><span class="tag">Both modes</span><span class="tag">Loadouts</span></div>
+    <p>Different strategies, different loadout priorities, and an honest answer to which mode you should actually be playing.</p>
+    <dl><dt>Zero Build</dt><dd>Cover, height, and shield management</dd><dt>Build</dt><dd>Piece control wins fights</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+  <button class="card mapcard" data-open="endgame">
+    <h3>Endgame &amp; Positioning</h3>
+    <div class="meta"><span class="tag">Top 10</span><span class="tag">Storm play</span></div>
+    <p>Storm rotations, high ground, third-partying, and how to stop throwing games you should have won.</p>
+    <dl><dt>Golden rule</dt><dd>Rotate early, fight late</dd><dt>Biggest mistake</dt><dd>Chasing a kill into the storm</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+  <button class="card mapcard" data-open="infinite">
+    <h3>Fortnite Infinite — What&rsquo;s Confirmed</h3>
+    <div class="meta"><span class="tag hot">Dec 5</span><span class="tag">New era</span></div>
+    <p>Everything Epic has actually shown about the season that replaces Treasure Hunters — and everything that is still unconfirmed.</p>
+    <dl><dt>Launch</dt><dd>December 5, 2026, after Out of Time</dd><dt>Map</dt><dd>New island, Barrier Bay wall</dd></dl>
+    <div class="go"><span>Open guide &rarr;</span></div>
+  </button>
+</div>
+
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= LANDING ================= -->
+<div class="view" id="view-landing">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Landing Spots</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Treasure Hunters &middot; Crossbones Isle</div>
+  <h2>Landing Spots, Ranked</h2>
+  <p>Crossbones Isle is built for <b>80-player matches</b>, so drops are less crowded than a full 100-player lobby — but the hot POIs still fill up. Every named location on the island, ranked by what actually matters: <b>how much loot you get, how fast you can rotate out, and how many people are coming with you.</b></p>
+</header>
+<nav class="subtabs"><a href="#landing-ranked">Ranked list</a><a href="#landing-picks">Best by playstyle</a><a href="#landing-rules">Drop rules</a></nav>
+
+<section class="blk" id="landing-ranked">
+<h3>The ranked list</h3>
+<p class="lede">Rankings are our own picks, checked against the live map in v43.10. POI names changed mid-season — Loot Lagoon became Buggy's Beachhead and Rubber Resort became Friendship Villa — so trust the in-game labels if a name looks different.</p>
+<div class="tablewrap stacktable"><table>
+<thead><tr><th>Rank</th><th>POI</th><th>Loot</th><th>Traffic</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><b>1</b></td><td><b>Loguetown</b></td><td>High</td><td>High</td><td>Central harbor town, so every rotation is short. Two free Rifts (Luffy and Usopp) for a fast escape or a re-drop, and a vault in the underground aqueduct. The busiest safe-ish drop on the island — land on the edge of town, loot inward, and be ready to fight within 30 seconds.</td></tr>
+<tr><td><b>2</b></td><td><b>The $.$. Rocky</b></td><td>Very high</td><td>Very high</td><td>A$AP Rocky's battleship on the east coast. Boss fight, Exotic Shock Rocket, Lil' Flacko Sprite, and the whole deck to loot after. The best loot on the island and the most contested drop — only land here if you want the boss fight from the first minute.</td></tr>
+<tr><td><b>3</b></td><td><b>Lantern Landing</b></td><td>High</td><td>Medium</td><td>Maze of lantern-lit streets packed with chests — one of the best chest counts on the island. The Frog Statue puzzle sits just south of it. Good middle ground: real loot, real fights, but not a boss-drop warzone.</td></tr>
+<tr><td><b>4</b></td><td><b>Buggy's Beachhead</b></td><td>High</td><td>High</td><td>Replaced Loot Lagoon in the v43.10 update (Nov 12). Buggy's boss fight, the Special Buggy Ball, and the Lever Action Shotgun. Hot since the update, and it stays hot — treat it like The $.$. Rocky with a different boss.</td></tr>
+<tr><td><b>5</b></td><td><b>Plunder Port</b></td><td>High</td><td>Medium</td><td>Two docked ships, both worth clearing, and the Slone Phone for quests. Solid loot with a clean rotation along the coast. A good drop if Loguetown is too crowded.</td></tr>
+<tr><td><b>6</b></td><td><b>Busy Bay</b></td><td>Medium&ndash;high</td><td>Medium</td><td>South-east bay with good chest density and a vault nearby — one of the better spots for finding Vault Keys. Baratie, the floating restaurant, is a nearby landmark worth sweeping on your way out.</td></tr>
+<tr><td><b>7</b></td><td><b>Fortune's Fort / Lil' Uzi's Stronghold</b></td><td>High</td><td>High</td><td>The northern fortress, claimed by Lil Uzi and Cuddle Team Leader from November 8. Great loot, but it is a captain's territory — expect a fight and players rotating in for the boss.</td></tr>
+<tr><td><b>8</b></td><td><b>Friendship Villa</b></td><td>Medium</td><td>Medium</td><td>Formerly Rubber Resort, taken over by Hatsune Miku and Kasane Teto from November 15. The captains here are peaceful — no boss fight — so it's a calmer drop with decent loot and the duck-shaped yacht to sweep.</td></tr>
+<tr><td><b>9</b></td><td><b>Cursed Cavern</b></td><td>Medium</td><td>Medium</td><td>Cave POI with decent loot, but the enclosed space makes third-parties brutal. Loot fast, get out, and don't get caught in a tunnel fight you can't disengage from.</td></tr>
+<tr><td><b>10</b></td><td><b>The Chest</b></td><td>Medium</td><td>Low&ndash;medium</td><td>A named chest landmark. The loot is fine, not great — its real value is as a quiet-ish landing with a short rotation to better spots.</td></tr>
+<tr><td><b>11</b></td><td><b>Windmill Village</b></td><td>Medium</td><td>Low</td><td>Quiet south-west seaside village. Less loot than the towns, but you can hire a free Heavy Specialist here, and almost nobody contests it. The best drop if you want to loot in peace and rotate in geared.</td></tr>
+<tr><td><b>12</b></td><td><b>Arlong Park</b></td><td>Medium</td><td>Low</td><td>Fish-man stronghold on the far west tip. Zoro's Rift is here for a free reposition. The edge-of-map position means long rotations, but if the bus path favors the west side, this is the calmest start on the island.</td></tr>
+</tbody>
+</table></div>
+<div class="note"><b>Other landmarks worth knowing:</b> Baratie Bay (floating restaurant), Crew's Cove (ship by a waterfall), Captain's Cenote (sinkhole pool up a mountain), and the fortress Epic calls Fort Fortuna — player guides call the same spot Fortune's Fort, so don't get confused by the two names.</div>
+</section>
+
+<section class="blk" id="landing-picks">
+<h3>Best drop by playstyle</h3>
+<p class="lede">The "best" landing spot depends on what you're trying to do in the first two minutes.</p>
+<ul class="plain">
+<li><b>Want the best loot and don't mind a fight:</b> The $.$. Rocky or Buggy's Beachhead. Boss loot, then the whole POI to yourself if you win the fight.</li>
+<li><b>Want a fast central start:</b> Loguetown. Vault, Rifts, and a rotation to anywhere.</li>
+<li><b>Want chests above all:</b> Lantern Landing. Sweep the streets, hit the Frog Statue puzzle south of it, then rotate.</li>
+<li><b>Want Sprites:</b> any POI with a vault — every vault holds a guaranteed Sprite Chest. Busy Bay is a good pick for finding Vault Keys.</li>
+<li><b>Want a quiet game:</b> Arlong Park or Windmill Village, both on the west edge. Loot, hire the Heavy Specialist at Windmill Village if you're there, and rotate in with full shields.</li>
+<li><b>Playing with a squad:</b> split between two nearby buildings at Loguetown or Plunder Port so you don't fight over the same chests, then regroup at the vault.</li>
+</ul>
+</section>
+
+<section class="blk" id="landing-rules">
+<h3>Drop rules that actually matter</h3>
+<p class="lede">Landing well is a skill, not luck. These are the habits that separate a clean start from a lobby return.</p>
+<ol class="steps">
+<li><b>Drop early, drop low.</b> Dive straight down at your target from the bus — the first player on the ground gets the first gun. If someone is diving the same building, pick the building next door, not the same roof.</li>
+<li><b>Land on a weapon, not a chest.</b> Chests take time to open. A floor-loot shotgun in your hands in two seconds beats a chest that takes five. Grab the nearest gun first, then open chests.</li>
+<li><b>Count the gliders.</b> Look around while you're falling. If three teams are landing at your POI, land at the edge and loot outward — or bail to the next POI over. There is no shame in a clean rotation.</li>
+<li><b>Loot in a line, not a circle.</b> Clear buildings in the direction of the next storm circle. Looting back toward the edge of the map wastes the whole early game.</li>
+<li><b>Leave at 60 seconds.</b> If you're still looting your landing spot when the first storm timer hits a minute, you're already late. Take what you have and rotate — the rest of the map has loot too.</li>
+</ol>
+<div class="warn"><b>Don't land on the boss ship cold.</b> The $.$. Rocky and Buggy's Beachhead are boss fights first and loot drops second. Landing there without a plan — and without a teammate watching your back — is how you die to the boss's guards while someone else takes your loot.</div>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= LOOT ================= -->
+<div class="view" id="view-loot">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Loot Pathing</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Treasure Hunters &middot; Crossbones Isle</div>
+  <h2>Loot Pathing &amp; Routes</h2>
+  <p>Looting in Fortnite is a route, not a wander. This page covers <b>where to land, where to go second, and how to be fully kitted before the first storm closes</b> — plus the season mechanics that change how loot works this time around.</p>
+</header>
+<nav class="subtabs"><a href="#loot-season">Season changes</a><a href="#loot-routes">Routes</a><a href="#loot-sprites">Sprites &amp; vaults</a><a href="#loot-priority">What to grab first</a></nav>
+
+<section class="blk" id="loot-season">
+<h3>How loot works differently this season</h3>
+<p class="lede">Three economy changes matter in every single match. If you played last season, unlearn these first.</p>
+<ul class="plain">
+<li><b>Gold Bars are vaulted.</b> There is no gold economy this season — no buying from NPCs with bars, no gold to hoard. Don't waste time looking for them.</li>
+<li><b>Vending Machines are gone.</b> Loot comes from chests, floor loot, bosses, and containers now. If your route depended on a vending machine, it doesn't exist anymore.</li>
+<li><b>Cannons are mobility.</b> Cannons scattered around the island launch you across the map. Load an Explosive Cannon Ball into one (non-Competitive only) or just hop in and fire yourself across a rotation you would otherwise have to run.</li>
+</ul>
+<div class="note"><b>Chest math:</b> regular chests, rare chests, and Sprite Chests are the three things you're hunting. Rare chests are where the good rarities live, and Sprite Chests — buried, and found via Wanted Posters — are the season's signature loot source.</div>
+</section>
+
+<section class="blk" id="loot-routes">
+<h3>Three routes that work</h3>
+<p class="lede">Pick the route that matches your landing spot and the first circle. The pattern is always the same: land, clear, move toward center, hit a second loot stop, then rotate.</p>
+
+<h4 class="sub">Route 1 — Central (Loguetown start)</h4>
+<ol class="steps">
+<li>Land at the <b>edge of Loguetown</b>, not the middle. Clear two or three buildings moving inward.</li>
+<li>Hit the <b>vault in the underground aqueduct</b> — it holds a guaranteed Sprite Chest.</li>
+<li>Grab a free Rift from Luffy or Usopp if you need to reposition, then rotate toward the center of the first circle.</li>
+<li>Second stop: <b>Lantern Landing</b> if it's on the way — chest-dense, and the Frog Statue puzzle is just south.</li>
+</ol>
+
+<h4 class="sub">Route 2 — East coast (boss run)</h4>
+<ol class="steps">
+<li>Land at <b>The $.$. Rocky</b>. Fight A$AP Rocky, take the Shock Rocket and the Lil' Flacko Sprite.</li>
+<li>Clear the deck and the ship's interior — the loot here is dense enough to kit a whole squad.</li>
+<li>Rotate west along the coast toward <b>Busy Bay</b> for a vault and more chests, then cut inland toward the circle.</li>
+<li>If the circle pulls west, use a cannon to cross the island instead of running the whole way.</li>
+</ol>
+
+<h4 class="sub">Route 3 — Quiet west (safe start)</h4>
+<ol class="steps">
+<li>Land at <b>Windmill Village</b>. Loot the village, hire the free Heavy Specialist.</li>
+<li>Move to <b>Arlong Park</b> — Zoro's Rift is there if you need a fast reposition later.</li>
+<li>Work east through <b>Lantern Landing</b> or <b>Cursed Cavern</b> depending on the circle, picking up chests as you go.</li>
+<li>You will arrive at mid-game fully shielded and kitted while the hot-drop players are still respawning in the lobby.</li>
+</ol>
+</section>
+
+<section class="blk" id="loot-sprites">
+<h3>Sprites, Wanted Posters &amp; vaults</h3>
+<p class="lede">Sprites are this season's system. Learn it once and it pays off every match.</p>
+<ol class="steps">
+<li><b>Tear down a Wanted Poster</b> on a wall. It turns into a Sprite Treasure Map.</li>
+<li><b>Follow the map</b> to a buried Sprite Chest and dig it up. The chest holds a Sprite you can befriend and carry.</li>
+<li><b>Extract Sprites</b> at Extraction Sites to level them up — and to earn Sprite Dust.</li>
+<li><b>Vaults hold a guaranteed Sprite Chest.</b> Any POI with a vault is a Sprite stop. Busy Bay is a good place to find Vault Keys.</li>
+<li><b>Spend Sprite Dust at Sprite Dust Service Stations</b> (at Extraction Sites). 1,000 Dust buys 20,000 Battle Pass XP, once per day — see the XP guide for the full breakdown.</li>
+</ol>
+<div class="note"><b>Sprite types to know:</b> the Lil' Flacko Sprite comes from A$AP Rocky, the Transponder Snail Sprite from Buggy, and there's a secret rare Sprite called Zee that players are still hunting. Cursed Sprites finish water-damaged; Fortune Sprites reveal chests. Master 40 Sprites for the Navigator's Nosedive reward.</div>
+<details>
+<summary>What are Sprite Dust and Extraction Sites?</summary>
+<p>Sprite Dust is the season's currency, earned by extracting Sprites. Extraction Sites are marked locations where you drop off Sprites to level them and collect Dust. On Mondays, Mastery Monday doubles Sprite XP and Sprite Dust — but that doubles Sprite XP only, not Battle Pass XP, so don't plan your pass grind around it.</p>
+</details>
+</section>
+
+<section class="blk" id="loot-priority">
+<h3>What to grab first</h3>
+<p class="lede">The first 30 seconds after landing decide the fight. Grab in this order.</p>
+<ol class="steps">
+<li><b>Any gun.</b> A grey pistol beats no gun. Pick it up and keep moving.</li>
+<li><b>A shotgun or close-range weapon.</b> Early fights happen at ten meters, not a hundred. The Gilded Dragoon or Sentinel Pump wins those.</li>
+<li><b>Shields.</b> Slurp Juice, Shield Fish, Jellyfish, or Nami's Tangerine — get to 100 shield before you pick a fight you don't have to take.</li>
+<li><b>A mid-range rifle.</b> Hammer AR or Bundlebuss Repeater Rifle. Now you can fight at any distance.</li>
+<li><b>Mobility or a Devil Fruit.</b> Gum-Gum Fruit, Flame-Flame Fruit, a Zipline Deployer, or a cannon ride — something that gets you out of a bad spot or into a good one.</li>
+<li><b>Heals for the bag.</b> Meat on a Stick, Slurpfish, or extra shield — one stack, for after the fight.</li>
+</ol>
+<div class="warn"><b>Don't over-loot.</b> Five minutes in one POI is too long. If you have a shotgun, a rifle, full shields, and heals, you are done looting — go find the next circle and the next fight on your terms.</div>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= WEAPONS ================= -->
+<div class="view" id="view-weapons">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Weapon Tiers</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Treasure Hunters &middot; v43.00&ndash;v43.10 loot pool</div>
+  <h2>Weapon Tiers</h2>
+  <p>The Treasure Hunters loot pool is a pirate's haul: One Piece Devil Fruits, pirate rifles, unvaulted classics, and boss weapons. <b>Ranked by how much they actually win fights</b>, not by how cool they look in the locker. Tiers are our picks — rarities and damage numbers shift with hotfixes, so check the in-game stats if something feels off.</p>
+</header>
+<nav class="subtabs"><a href="#weapons-tiers">Ranked table</a><a href="#weapons-loadout">Loadouts</a><a href="#weapons-drop">Keep / drop</a></nav>
+
+<section class="blk" id="weapons-tiers">
+<h3>The ranked table</h3>
+<p class="lede">S means take it every time. C means leave it on the floor unless you have nothing else.</p>
+<div class="tablewrap stacktable"><table>
+<thead><tr><th>Tier</th><th>Weapon / item</th><th>Type</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td class="tier-s">S</td><td><b>Gum-Gum Fruit</b></td><td>Devil Fruit power</td><td>Luffy's power. Long-range rubber punches, foot slams, and a charged launch that sends you flying — mobility and damage in one slot. The best item in the season.</td></tr>
+<tr><td class="tier-s">S</td><td><b>Flame-Flame Fruit</b></td><td>Devil Fruit power</td><td>Ace's power. Rapid flame shots with a Fire Fist finisher. Melts builds and players alike at close to mid range.</td></tr>
+<tr><td class="tier-s">S</td><td><b>Mythic Modular Frenzy Auto Shotgun</b></td><td>Shotgun (boss)</td><td>Oscar's drop. A Mythic auto shotgun — the highest-damage close-range weapon in the season. If you beat Oscar, this is your win condition.</td></tr>
+<tr><td class="tier-s">S</td><td><b>A$AP Rocky's Shock Rocket</b></td><td>Exotic launcher (boss)</td><td>Shock Rock charges get you airborne, then you rain rockets down from above. High-ground machine. Non-Competitive only.</td></tr>
+<tr><td class="tier-a">A</td><td><b>Hammer Assault Rifle</b></td><td>Assault rifle</td><td>Hard-hitting, reliable at mid range, and unvaulted for this season. The rifle you build a loadout around.</td></tr>
+<tr><td class="tier-a">A</td><td><b>Sentinel Pump Shotgun</b></td><td>Shotgun</td><td>The pump that wins box fights. High single-shot damage — if your aim is decent, this is the shotgun.</td></tr>
+<tr><td class="tier-a">A</td><td><b>Gilded Dragoon Shotgun</b></td><td>Shotgun</td><td>Single-fire, small mag, huge damage. One good blast ends a fight; miss and you're reloading while they shoot you. High ceiling, real risk.</td></tr>
+<tr><td class="tier-a">A</td><td><b>Special Buggy Ball</b></td><td>Boss weapon</td><td>Buggy's drop. Explosive, chaotic, and strong in the right hands — great for breaking boxes and forcing players out of cover.</td></tr>
+<tr><td class="tier-a">A</td><td><b>Zoro's Three Sword Style</b></td><td>Melee</td><td>Three katanas, close slash, and a dash that keeps pressure on. Devastating in a box fight and a nightmare for anyone trying to run.</td></tr>
+<tr><td class="tier-b">B</td><td><b>Bundlebuss Repeater Rifle</b></td><td>Rifle</td><td>Fully automatic, fast-firing, best at medium range. Solid all-rounder, just outclassed by the Hammer AR.</td></tr>
+<tr><td class="tier-b">B</td><td><b>Usopp's Slingshot</b></td><td>Marksman</td><td>Heavy rounds, marksman-style. Good at range, awkward up close. A Mythic "Galaxy" version has been reported from chests.</td></tr>
+<tr><td class="tier-b">B</td><td><b>Auto Shotgun</b></td><td>Shotgun</td><td>Forgiving and fast. Won't one-pump like the Sentinel, but it won't punish a miss as hard either. Good for players still learning shotguns.</td></tr>
+<tr><td class="tier-b">B</td><td><b>Lever Action Shotgun</b></td><td>Shotgun</td><td>Buggy's weapon, added in v43.10. Fun and punchy, but the lever cycle slows your follow-up shots.</td></tr>
+<tr><td class="tier-b">B</td><td><b>Tactical SMG</b></td><td>SMG</td><td>Close-range shredder for finishing knocked players and spraying boxes. Keep it as a secondary, not a primary.</td></tr>
+<tr><td class="tier-b">B</td><td><b>Machine SMG</b></td><td>SMG</td><td>High fire rate, big mag, mediocre damage per bullet. Fine for close range, useless past 30 meters.</td></tr>
+<tr><td class="tier-b">B</td><td><b>Flapjack Rifle</b></td><td>Rifle</td><td>Added with v43.10 alongside the Leekcapper. Serviceable rifle — take it if the Hammer AR isn't around.</td></tr>
+<tr><td class="tier-c">C</td><td><b>The Leekcapper</b></td><td>Melee / joke weapon</td><td>It's a leek you can wield. Fun, and it has a quest tied to boarding a ship with it — but it's not winning you a fight against a real shotgun.</td></tr>
+<tr><td class="tier-c">C</td><td><b>Flint-Knock Pistol</b></td><td>Pistol</td><td>Knockback is fun, damage is not. Fine for the first ten seconds of a match, then swap it out.</td></tr>
+<tr><td class="tier-c">C</td><td><b>Sidearm Pistol</b></td><td>Pistol</td><td>Reliable early-game sidearm. Replace it the moment you find a rifle or SMG.</td></tr>
+<tr><td class="tier-c">C</td><td><b>Lil' SMG</b></td><td>SMG</td><td>Added during Treasure Hours: Cursed. Small, fast, weak. A placeholder until you find a real close-range weapon.</td></tr>
+<tr><td class="tier-c">C</td><td><b>Explosive Cannon Ball</b></td><td>Throwable</td><td>Throw it or load it into a cannon. Good for breaking builds from range, but it eats a slot. Non-Competitive only.</td></tr>
+</tbody>
+</table></div>
+<div class="note"><b>Healing and utility in the pool:</b> Nami's Tangerine (health + shields, plus a speed boost moving through water), Meat on a Stick (heal now, keep healing after), Slurp Juice, Shield Fish, Jellyfish, Slurpfish, Hop Flopper, and Spicy Fish are all unvaulted. Zipline Deployer and Overdrive Grenade are back too.</div>
+</section>
+
+<section class="blk" id="weapons-loadout">
+<h3>Loadouts that work</h3>
+<p class="lede">Five slots. Here is how to fill them for the way you actually play.</p>
+<h4 class="sub">The all-rounder (most players)</h4>
+<ol class="steps">
+<li>Hammer AR — mid-range fights</li>
+<li>Sentinel Pump or Gilded Dragoon — close range</li>
+<li>Tactical SMG or Machine SMG — spraying builds and finishing fights</li>
+<li>Gum-Gum Fruit or Flame-Flame Fruit — mobility and damage</li>
+<li>Shields + heals (Slurp Juice, Shield Fish, or Nami's Tangerine)</li>
+</ol>
+<h4 class="sub">The aggressive box fighter</h4>
+<ol class="steps">
+<li>Gilded Dragoon or Sentinel Pump</li>
+<li>Zoro's Three Sword Style — dash in, slash, stay on them</li>
+<li>Tactical SMG for box sprays</li>
+<li>Flame-Flame Fruit for build-breaking</li>
+<li>Shields, and nothing else — you're not running, you're pushing</li>
+</ol>
+<h4 class="sub">The boss hunter</h4>
+<ol class="steps">
+<li>Land at The $.$. Rocky or Buggy's Beachhead with whatever you find on the ground</li>
+<li>Beat the boss, take the Shock Rocket or Special Buggy Ball</li>
+<li>Pair it with a Hammer AR and a pump shotgun</li>
+<li>Keep a Devil Fruit or Zipline Deployer for rotation — boss loot is heavy and slow</li>
+<li>Play for high ground from then on: the Shock Rocket is built for it</li>
+</ol>
+</section>
+
+<section class="blk" id="weapons-drop">
+<h3>Keep / drop rules</h3>
+<p class="lede">When you find something better, know what to let go of.</p>
+<ul class="plain">
+<li><b>Always keep:</b> a Devil Fruit, a boss weapon, a purple-or-better shotgun, full shields.</li>
+<li><b>Drop first:</b> grey pistols, the Leekcapper (after the quest), a second SMG when you already have one.</li>
+<li><b>Never carry two weapons that do the same job.</b> Two SMGs or two rifles means a gap somewhere — usually close range or mobility.</li>
+<li><b>Rarity beats preference.</b> A purple Auto Shotgun beats a grey Sentinel Pump. Take the upgrade, then swap back when you find a better version of the gun you like.</li>
+<li><b>Keep one heal slot, always.</b> The player who wins the fight and has no heals loses the next fight.</li>
+</ul>
+<div class="warn"><b>Competitive players, heads up:</b> the Shock Rocket and Explosive Cannon Balls are non-Competitive only — they don't exist in ranked or tournament lobbies. Don't build a ranked strategy around them.</div>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= BOSSES ================= -->
+<div class="view" id="view-bosses">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Bosses &amp; Sprites</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Treasure Hunters &middot; Bosses &amp; Captains</div>
+  <h2>Bosses &amp; Sprites</h2>
+  <p>Treasure Hunters runs on <b>bosses and Sprites, not medallions</b>. There are no medallions this season — no boss drops a medallion, and no player is marked on the map for carrying one. What you get instead is a weekly rotation of captains, each with their own territory, their own drops, and a Sprite to collect.</p>
+</header>
+<nav class="subtabs"><a href="#bosses-list">Every boss</a><a href="#bosses-fight">How to fight them</a><a href="#bosses-sprites">Sprites explained</a></nav>
+
+<section class="blk" id="bosses-list">
+<h3>Every boss and captain</h3>
+<p class="lede">New captains arrived each week on Captain's Day (Sundays). All five are live now — the season is in its final week.</p>
+<div class="tablewrap stacktable"><table>
+<thead><tr><th>Boss / captain</th><th>Where</th><th>Drops</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><b>A$AP Rocky</b></td><td>The $.$. Rocky (east coast battleship)</td><td>Shock Rocket (Exotic), Lil' Flacko Sprite</td><td>The island's first boss, live since Nov 1. He can drop the Shock Rocket — Epic says "can drop," so it's not guaranteed every time. Non-Competitive only for the Shock Rocket.</td></tr>
+<tr><td><b>Buggy</b></td><td>Buggy's Beachhead (replaced Loot Lagoon, Nov 12)</td><td>Special Buggy Ball, Transponder Snail Sprite, Lever Action Shotgun</td><td>Added in v43.10. Boss weapons became guaranteed drops with this update, so beating Buggy pays off every time.</td></tr>
+<tr><td><b>Lil Uzi Vert &amp; Cuddle Team Leader</b></td><td>Fortune's Fort / Lil' Uzi's Stronghold (north)</td><td>Lil' Uzi Vert Jr. Sprite</td><td>Arrived November 8. Two bosses in one fort — bring a squad or be very confident.</td></tr>
+<tr><td><b>Hatsune Miku &amp; Kasane Teto</b></td><td>Friendship Villa (formerly Rubber Resort)</td><td>Miku / Teto Sprite</td><td>Arrived November 15. These are <b>peaceful captains — no boss fight</b>. Talk to them, take the Sprite, and move on. The Leekcapper and Flapjack Rifle joined the loot pool the same week.</td></tr>
+<tr><td><b>Oscar</b></td><td>Oscar's Ship</td><td>Mythic Modular Frenzy Auto Shotgun, Oscar Sprite</td><td>Arrived November 22, the final boss of the season. The Mythic Frenzy Auto Shotgun is the strongest close-range weapon in the game right now — if you want it, this is the only way to get it.</td></tr>
+</tbody>
+</table></div>
+<div class="note"><b>No medallions — say it again for the people in the back.</b> If a video or a post tells you a Treasure Hunters boss drops a medallion, it's wrong or it's from a different season. This season's boss rewards are Exotic/Mythic weapons and Sprites. That's it.</div>
+</section>
+
+<section class="blk" id="bosses-fight">
+<h3>How to fight a boss (and live)</h3>
+<p class="lede">Boss fights are third-party magnets. Half the fight is the boss; the other half is everyone who heard the shooting.</p>
+<ol class="steps">
+<li><b>Loot first, fight second.</b> Grab a shotgun and shields from the POI before engaging. Fighting a boss with a grey pistol and 50 health is a lobby return.</li>
+<li><b>Use the boss's guards as cover practice.</b> Bosses have guards around them — clear the guards first, from range, before you push the boss itself.</li>
+<li><b>Break line of sight.</b> Bosses hit hard up close. Use walls, the ship's structure, and builds to reset between bursts of damage.</li>
+<li><b>Don't stand still.</b> Boss attacks are telegraphed — keep moving, keep strafing, and don't reload in the open.</li>
+<li><b>Grab the loot fast.</b> The moment the boss drops, take the weapon and the Sprite, shield up, and get moving. The third party is already on the way.</li>
+<li><b>In squads, assign roles:</b> one player on the boss, one on guards, one watching the entrances for other players. The squad that watches the doors wins the boss fight.</li>
+</ol>
+<div class="warn"><b>Boss loot makes you a target.</b> A player carrying a Mythic Frenzy Auto Shotgun or a Shock Rocket is the most valuable kill in the lobby. After a boss kill, rotate immediately — don't linger in the POI looting chests while the whole map converges on you.</div>
+</section>
+
+<section class="blk" id="bosses-sprites">
+<h3>Sprites explained</h3>
+<p class="lede">Sprites are the season's companion system. They follow you, they level up, and they pay out in XP and loot.</p>
+<ul class="plain">
+<li><b>Getting Sprites:</b> dig up buried Sprite Chests (follow a Wanted Poster treasure map), loot vaults (guaranteed Sprite Chest inside), or beat a boss for their exclusive Sprite.</li>
+<li><b>Leveling Sprites:</b> extract them at Extraction Sites. Extracting earns Sprite Dust and levels the Sprite up — a max-level Sprite grants better rewards, and Epic says the Sweet Dreams Sprite grants Mythic loot at max level.</li>
+<li><b>Sprite Dust:</b> spend it at Sprite Dust Service Stations at Extraction Sites. 1,000 Dust = 20,000 Battle Pass XP, once per day. Save at least 1,000 Dust for the daily purchase if the pass is your goal.</li>
+<li><b>Sprite types:</b> Lil' Flacko (Rocky), Transponder Snail (Buggy), Lil' Uzi Vert Jr. (Lil Uzi), Mini Miku and Squiplash (Miku/Teto week), Cursed Kelper (v43.10), plus a secret rare Sprite called Zee. Cursed Sprites finish water-damaged; Fortune Sprites reveal chests.</li>
+<li><b>Collection reward:</b> master 40 Sprites for the Navigator's Nosedive.</li>
+</ul>
+<details>
+<summary>Which Sprite should I carry?</summary>
+<p>Carry whatever you have — any Sprite leveled up is better than no Sprite. If you have a choice, a Fortune Sprite's chest-revealing is the most useful in a normal match, and a boss Sprite (Flacko, Transponder Snail) is the most fun. Don't build your whole game around one Sprite; they're a bonus, not a loadout.</p>
+</details>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= XP ================= -->
+<div class="view" id="view-xp">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Quests &amp; XP</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Treasure Hunters &middot; Battle Pass</div>
+  <h2>Quests &amp; XP Grind</h2>
+  <p>The season is short — 34 days — and it ends <b>December 5</b>. One Battle Pass level costs <b>80,000 XP</b>, and the standard pass track is 50 rewards, so a full clear from zero takes about <b>4,000,000 XP</b>. Here's the fastest honest route to get there, in order of XP per minute of your time.</p>
+</header>
+<nav class="subtabs"><a href="#xp-table">XP sources</a><a href="#xp-routine">Daily routine</a><a href="#xp-quests">Weekly quests</a><a href="#xp-traps">What not to do</a></nav>
+
+<section class="blk" id="xp-table">
+<h3>Every XP source, ranked</h3>
+<p class="lede">Quest XP values are the in-game figures reported by press and the Fortnite Wiki. Match XP isn't published by Epic, so it's listed without a number — it's the slowest source per minute regardless.</p>
+<div class="tablewrap stacktable"><table>
+<thead><tr><th>Source</th><th>XP</th><th>How often</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><b>Weekly Quest</b></td><td>20,000 each</td><td>New batch every week</td><td>The best XP in the game. Four quests = one full level. Five batches this season — earlier batches stay in the Quests tab until the season ends, so you can still clear Week 0 and Week 1 quests you skipped.</td></tr>
+<tr><td><b>Sprite Dust XP purchase</b></td><td>20,000</td><td>Once per day</td><td>1,000 Sprite Dust at a Sprite Dust Service Station (at Extraction Sites). Resets 9 AM ET. Do this every day — it's a free quarter-level for walking to a station.</td></tr>
+<tr><td><b>One Piece quests</b></td><td>10,000 each</td><td>Eight quests, two episodes</td><td>Crossover quest line. Straightforward objectives, worth clearing while you play normally.</td></tr>
+<tr><td><b>Map Fragment quest</b></td><td>10,000</td><td>One per week</td><td>A new fragment each week at The $.$. Rocky. Grab it when you're already there for the boss.</td></tr>
+<tr><td><b>Daily Quests</b></td><td>Varies</td><td>Refresh daily, 9 AM ET</td><td>Small but reliable. Clear them as part of your first matches of the day — don't play extra matches just for them.</td></tr>
+<tr><td><b>Treasure Chest Hunt quests</b></td><td>Varies</td><td>Progress by opening chests</td><td>Completes naturally while you loot. No special effort needed.</td></tr>
+<tr><td><b>Captain X milestones</b></td><td>Varies</td><td>Ongoing</td><td>Bonus XP for doing what you're already doing — and required to unlock all Captain X Battle Pass page cosmetics. Prioritize Weekly Quests if Captain X is your goal.</td></tr>
+<tr><td><b>Match XP</b></td><td>Not published</td><td>Every match</td><td>Eliminations, placement, and survival time. The slowest XP per minute in the game. Play well and it adds up, but don't grind matches for match XP alone.</td></tr>
+</tbody>
+</table></div>
+<div class="note"><b>Mastery Monday is a trap for pass grinders.</b> Mondays double Sprite XP and Sprite Dust — but that's <b>Sprite XP only, not Battle Pass XP</b>. Great for leveling Sprites, useless for the pass. Don't plan your week around it.</div>
+</section>
+
+<section class="blk" id="xp-routine">
+<h3>The daily routine (15&ndash;30 minutes)</h3>
+<p class="lede">If you only have a short session, do it in this order. It covers the highest-value XP first.</p>
+<ol class="steps">
+<li><b>Check the Quests tab first.</b> Know which weekly quests are still open and what they need before you drop.</li>
+<li><b>Buy the daily XP.</b> If you have 1,000 Sprite Dust, hit a Sprite Dust Service Station at an Extraction Site first — 20,000 XP for a detour.</li>
+<li><b>Land where your quests are.</b> Quest targets are specific: Plunder Port for the Slone Phone, The $.$. Rocky for the Map Fragment, a vault for the loot quest. Stack two or three quests into one landing.</li>
+<li><b>Play your quests, not your K/D.</b> A quest match where you die early after finishing two quests is worth more XP than a top-5 finish with no quests done.</li>
+<li><b>Clear your Daily Quests</b> in the same matches — they're usually things like "deal damage" or "open chests" that happen anyway.</li>
+</ol>
+<div class="note"><b>Stack quests per match.</b> Land at Plunder Port for the Slone Phone, visit two more Named Locations on the way out, use a shotgun for the elimination quest, and pick up Epic weapons as you go. One match, four quests, 80,000 XP — a full level.</div>
+</section>
+
+<section class="blk" id="xp-quests">
+<h3>Weekly quest batches</h3>
+<p class="lede">Every batch pays 20,000 XP per quest. Here's what's in each one — all of them stay completable until the season ends on December 5.</p>
+<details>
+<summary>Week 0 — Kickstart (4 quests)</summary>
+<ul class="plain">
+<li>Consume a Devil Fruit (1)</li>
+<li>Use a Rift service or hire a specialist in different matches (2)</li>
+<li>Use Sprite Wanted Posters to dig up and open Sprite Chests (3)</li>
+<li>Find a cannon loaded with a cannonball or player (1)</li>
+</ul>
+</details>
+<details>
+<summary>Week 1 (6 quests)</summary>
+<ul class="plain">
+<li>Damage A$AP Rocky with two different weapons (2)</li>
+<li>Travel distance in the air while under low-grav effects (500)</li>
+<li>Eliminate opponents with shotguns (5)</li>
+<li>Collect Epic or better weapons (10)</li>
+<li>Contact Slone on the Slone Phone in Plunder Port (1)</li>
+<li>Visit Named Locations in a single match (3)</li>
+</ul>
+</details>
+<details>
+<summary>Week 2 (7 quests)</summary>
+<ul class="plain">
+<li>Defeat Lil Uzi Vert (1)</li>
+<li>Dance on a drivable car (1)</li>
+<li>Damage opponents from above (500)</li>
+<li>Hit opponents with the Lil' SMG or other SMGs (75)</li>
+<li>Extract Sprites in one match (3)</li>
+<li>Loot items from a vault (20)</li>
+<li>Damage opponents with Legendary or better weapons (500)</li>
+</ul>
+</details>
+<details>
+<summary>Week 3 (sample — check the Quests tab for the full list)</summary>
+<ul class="plain">
+<li>Board a ship with the Leekcapper (1)</li>
+<li>Drop off a Sprite at Friendship Villa (1)</li>
+<li>Collect Uncommon or Rare items (25)</li>
+</ul>
+<p class="small">Week 3 and later batches are listed in full in the in-game Quests tab. Quest values can change between batches — always check the reward line on the quest itself before counting on a figure.</p>
+</details>
+<details>
+<summary>Week 4 &amp; Week 5 (sample)</summary>
+<ul class="plain">
+<li>Defeat Oscar (1) — Week 4</li>
+<li>Search chests to find the treasure (10) — Week 4</li>
+<li>Restore health or gain shields (500) — Week 4</li>
+<li>Catch a fish to find treasure they snatched (1) — Week 4</li>
+<li>Damage players with the Arc-Lightning Gun (250) — Week 5</li>
+<li>Tear down Wanted Posters (3) — Week 5</li>
+<li>Search chests (15) — Week 5</li>
+<li>Travel distance with the Seven Slider (300) — Week 5</li>
+<li>Contact Slone on the Slone Phone near Cursed Cavern (1) — Week 5</li>
+<li>Take or deal damage (1,000) — Week 5</li>
+</ul>
+</details>
+</section>
+
+<section class="blk" id="xp-traps">
+<h3>What not to do</h3>
+<p class="lede">The XP grind has traps. These are the ones that waste the most time.</p>
+<ul class="plain">
+<li><b>Don't grind Creative XP islands as your main plan.</b> Creative XP exists and it helps, but community estimates of its caps vary and Epic doesn't publish the numbers. Use it as a top-up after your quests, not instead of them.</li>
+<li><b>Don't chase the Devil Fruit quest first.</b> It's the slowest weekly quest — Devil Fruit spawn locations are inconsistent between sources (some say marked Rift spawns, others say random floor loot). Do it when you stumble across one, not as a dedicated hunt.</li>
+<li><b>Don't spend Sprite Dust on anything but the daily XP purchase</b> if finishing the pass is your goal. Keep at least 1,000 Dust banked every day.</li>
+<li><b>Don't wait until December 4.</b> The weekly Treasure Hunt prize pool closes Friday, December 4 — a day before the season itself. The last day is for the event, not for grinding.</li>
+</ul>
+<div class="warn"><b>The clock is real.</b> From December 3, there are only two days left. If you're behind on the pass, the only thing that closes the gap is clearing every remaining weekly quest batch and buying the daily XP both days. Match XP alone will not save a pass at this point.</div>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= BUILDING ================= -->
+<div class="view" id="view-building">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Building Basics</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Build Mode &middot; New players</div>
+  <h2>Building Basics</h2>
+  <p>Building is what makes Fortnite different from every other battle royale. It looks impossible from the outside and feels natural after a week of practice. <b>This page is for players who can shoot but can't build yet</b> — the fundamentals, the three builds that win fights, and how to practice without wasting your time.</p>
+</header>
+<nav class="subtabs"><a href="#build-materials">Materials</a><a href="#build-core">The three builds</a><a href="#build-edits">Edits</a><a href="#build-practice">Practice routine</a></nav>
+
+<section class="blk" id="build-materials">
+<h3>Materials — what to farm, what to build with</h3>
+<p class="lede">Three materials, three jobs. Farm early, farm often, and never go into a fight with less than 300 of something.</p>
+<div class="tablewrap stacktable"><table>
+<thead><tr><th>Material</th><th>Health</th><th>Builds</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td><b>Wood</b></td><td>150</td><td>Fastest</td><td>Everything early. Builds fastest, breaks fastest. Your default material — farm trees, fences, and pallets on landing and never stop.</td></tr>
+<tr><td><b>Brick</b></td><td>300</td><td>Medium</td><td>Mid-game fights. Twice as tough as wood, still builds reasonably fast. Farm rocks and brick walls once you have a weapon.</td></tr>
+<tr><td><b>Metal</b></td><td>500</td><td>Slowest</td><td>Endgame and high ground. The toughest material, but the slowest to build — if you're building metal under fire, you're already too late. Farm cars and metal structures late game.</td></tr>
+</tbody>
+</table></div>
+<ul class="plain">
+<li><b>Farm with your pickaxe, not your gun.</b> Shooting a tree wastes ammo and makes noise. Hit the glowing weak point on trees and rocks for double materials.</li>
+<li><b>Farm while you rotate.</b> Hit a tree on the way to the circle, not as a separate trip. Good players arrive at the endgame with 999 wood without ever stopping to farm.</li>
+<li><b>Never build with your last 100 materials.</b> Keep a reserve for the endgame — running dry in the final circle is how you lose a game you were winning.</li>
+</ul>
+</section>
+
+<section class="blk" id="build-core">
+<h3>The three builds that win fights</h3>
+<p class="lede">You don't need 90s and triple edits to win. You need these three, done fast and done without thinking.</p>
+<h4 class="sub">1. The box</h4>
+<p>Four walls and a floor around you — your safe space. Got shot at and don't know from where? Box up. Need to heal? Box up. Need to think? Box up. The box is the single most important build in the game. Learn it first, learn it until your fingers do it without your brain.</p>
+<h4 class="sub">2. The ramp</h4>
+<p>A ramp (stairs) in front of you is high ground and cover at the same time. Ramp up toward an enemy to take the height advantage, ramp over a wall to push, ramp away to disengage. If you can only do one aggressive build, it's the ramp.</p>
+<h4 class="sub">3. The wall + floor</h4>
+<p>A wall between you and the enemy stops their shots; a floor above you stops shots from above. Together they're the two pieces that turn a flat fight into a fight you control. Every box is walls and floors — these are the pieces, the box is the habit.</p>
+<div class="note"><b>The rule that matters most:</b> build to solve a problem, not to show off. A box when you're getting shot, a ramp when you need height, a wall when you need cover. Players who build constantly and pointlessly run out of materials and die in the open anyway.</div>
+</section>
+
+<section class="blk" id="build-edits">
+<h3>Edit basics</h3>
+<p class="lede">Edits turn a wall from a barrier into a door, a window, or a trap. Start with these three.</p>
+<ul class="plain">
+<li><b>The window edit.</b> Edit a wall to open a window, shoot through it, then reset the wall. You deal damage; they can't hit you back. This is the most useful edit in the game.</li>
+<li><b>The door edit.</b> Edit a wall into a door, walk through, reset it behind you. Faster than breaking your own wall, and it keeps the box sealed.</li>
+<li><b>The floor edit.</b> Edit the floor above you to drop down on someone, or edit your floor to shoot down through it. The classic box-fight move.</li>
+</ul>
+<p><b>How to edit:</b> aim at your own build piece and press the edit button (default <span class="kbd">G</span> on PC, or your bound edit key on console/controller), select the tiles to open, confirm. The piece stays yours — edited pieces can be reset instantly, which is how good players open a window, shoot, and close it in under a second.</p>
+<div class="warn"><b>Don't edit in the open.</b> Editing a wall you're standing behind is safe. Editing a wall while someone is shooting at you is how you get beamed through your own window. Box first, edit second.</div>
+</section>
+
+<section class="blk" id="build-practice">
+<h3>The practice routine</h3>
+<p class="lede">Fifteen minutes a day in Creative beats one long session a week. Here's the routine.</p>
+<ol class="steps">
+<li><b>Box drill (5 min).</b> In Creative, run and box up as fast as you can, over and over. Time yourself. The goal is a full box in under two seconds without thinking about the keys.</li>
+<li><b>Ramp drill (5 min).</b> Ramp up, place a wall, ramp again — the basic "90" without the fancy name. Do it until the ramp goes up before you've decided to place it.</li>
+<li><b>Edit drill (5 min).</b> Build a box, window-edit one wall, shoot through it, reset. Then door-edit, walk through, reset. Repeat until the edit is one motion, not three.</li>
+<li><b>One real match.</b> Play one Build-mode match and force yourself to box up every time you take damage. Don't worry about winning — worry about building under pressure, because that's the part Creative can't teach you.</li>
+</ol>
+<p class="small">Common Creative practice maps change constantly — search Creative for "build practice" or "piece control" and pick one with a high player count and recent updates. The map matters less than the reps.</p>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= ZERO BUILD ================= -->
+<div class="view" id="view-zerobuild">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Zero Build vs Build</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Both modes &middot; December 2026</div>
+  <h2>Zero Build vs Build Mode</h2>
+  <p>Fortnite is two different games that share a map. <b>Zero Build</b> is aim, positioning, and cover. <b>Build mode</b> adds a whole second skill on top. Neither is "easy mode" — they're different skills, different loadouts, and different ways to lose. Here's how to play each one properly.</p>
+</header>
+<nav class="subtabs"><a href="#zb-differences">The differences</a><a href="#zb-zero">Zero Build tips</a><a href="#zb-build">Build mode tips</a><a href="#zb-pick">Which should you play?</a></nav>
+
+<section class="blk" id="zb-differences">
+<h3>What actually changes between modes</h3>
+<p class="lede">Same map, same loot pool, same storm. Everything else shifts.</p>
+<div class="tablewrap stacktable"><table>
+<thead><tr><th></th><th>Zero Build</th><th>Build Mode</th></tr></thead>
+<tbody>
+<tr><td><b>Defense</b></td><td>Overshield (extra 50 shield that recharges) + natural cover</td><td>Builds — walls, boxes, ramps</td></tr>
+<tr><td><b>High ground</b></td><td>Hills, rooftops, cliffs — the map decides</td><td>You build it wherever you want</td></tr>
+<tr><td><b>Mobility matters</b></td><td>Everything — you can't build out of trouble</td><td>Important, but builds are your escape too</td></tr>
+<tr><td><b>Loadout slots</b></td><td>All five slots are weapons, heals, and mobility</td><td>Same five slots — but you also manage materials</td></tr>
+<tr><td><b>Fight length</b></td><td>Shorter, more decisive — first shots matter more</td><td>Longer — box fights, piece control, out-building</td></tr>
+<tr><td><b>Skill that wins</b></td><td>Aim + positioning + rotation</td><td>Aim + positioning + rotation + building speed</td></tr>
+</tbody>
+</table></div>
+</section>
+
+<section class="blk" id="zb-zero">
+<h3>Zero Build tips</h3>
+<p class="lede">No walls means the map is your only cover. Play it that way.</p>
+<ol class="steps">
+<li><b>Carry more mobility.</b> With no builds to escape with, a Devil Fruit, a Zipline Deployer, or a Shockwave is your get-out-of-jail card. In Zero Build, mobility is defense.</li>
+<li><b>Fight from cover, not in the open.</b> Trees, rocks, buildings, cars — if you can see them, they can see you, and you have no wall to hide behind. Always have something solid between you and the enemy.</li>
+<li><b>Take the high ground the map gives you.</b> Hills and rooftops are the only high ground that exists. Get there first and hold it — in Zero Build, height is permanent until someone pushes you off it.</li>
+<li><b>Keep your overshield full.</b> The overshield recharges out of combat. Don't push a fight at half overshield when ten seconds of waiting gives you 50 free health.</li>
+<li><b>Third-party from range.</b> Without builds, close-range fights are coin flips. Let two teams fight, then beam the winner from a hill while they're healing.</li>
+<li><b>Loadout: rifle + shotgun + SMG + mobility + heals.</b> The classic Zero Build loadout — no build slot to worry about, so spend every slot on fighting and moving.</li>
+</ol>
+</section>
+
+<section class="blk" id="zb-build">
+<h3>Build mode tips</h3>
+<p class="lede">Building is a weapon, not a chore. Use it aggressively.</p>
+<ol class="steps">
+<li><b>Farm from the first second.</b> Land, grab a gun, and start hitting trees while you loot. You need 500+ materials by mid-game or you're building with air.</li>
+<li><b>Box up the moment you take damage.</b> Don't stand in the open wondering where the shots came from. Box, heal, then peek through a window edit.</li>
+<li><b>Piece control wins box fights.</b> Taking someone's wall — replacing their build piece with yours — is how you win a close fight. Learn to edit their wall, not just your own.</li>
+<li><b>High ground is yours to take.</b> Ramp up, place walls, take the height. In Build mode, the player who owns the high ground owns the fight — and you can build high ground anywhere.</li>
+<li><b>Don't build when you should be shooting.</b> New builders build too much. If you have a clean shot, take it. Builds are for when you're losing, repositioning, or pushing — not for every single second of the fight.</li>
+<li><b>Loadout: rifle + shotgun + SMG + mobility + heals — same as Zero Build.</b> The difference isn't the loadout, it's the materials. Keep wood above 300 at all times.</li>
+</ol>
+</section>
+
+<section class="blk" id="zb-pick">
+<h3>Which mode should you play?</h3>
+<p class="lede">Honest answer, no wrong choice.</p>
+<ul class="plain">
+<li><b>Play Zero Build if:</b> you're new, you come from other shooters, you want faster games, or you just want to shoot people without learning a second control scheme. It's also the better mode for squads where not everyone builds — nobody gets left behind because they can't 90.</li>
+<li><b>Play Build if:</b> you enjoy the building skill, you want the highest skill ceiling, or you like outplaying people with piece control and edits. It's harder to learn and more rewarding once it clicks.</li>
+<li><b>Play both if:</b> you want to get better at Fortnite as a whole. Zero Build teaches aim and positioning without the building crutch. Build mode teaches fight control. Players who do both are better at both.</li>
+<li><b>For ranked:</b> pick one and commit. Ranked rewards mastery, and splitting your time between modes slows your climb in both.</li>
+</ul>
+<div class="note"><b>Treasure Hunters note:</b> Devil Fruits are strong in both modes, but they're even more valuable in Zero Build, where the Gum-Gum Fruit's launch is one of the only ways to take high ground that the map didn't give you. If you play Zero Build, prioritize finding one.</div>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= ENDGAME ================= -->
+<div class="view" id="view-endgame">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Endgame &amp; Positioning</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Top 10 &middot; Storm play</div>
+  <h2>Endgame &amp; Positioning</h2>
+  <p>Most players lose endgames they should win. Not because their aim is bad — because their positioning is. <b>The endgame is won by the player who is in the right place at the right time with the most resources left</b>, not the player with the most eliminations. Here's how to be that player.</p>
+</header>
+<nav class="subtabs"><a href="#end-storm">Storm play</a><a href="#end-high">High ground</a><a href="#end-third">Third-partying</a><a href="#end-mistakes">Mistakes</a></nav>
+
+<section class="blk" id="end-storm">
+<h3>Storm play — rotate early, fight late</h3>
+<p class="lede">The golden rule of the endgame, and the one most players break every match.</p>
+<ol class="steps">
+<li><b>Rotate before the storm moves, not during it.</b> When the timer hits 30 seconds, you should already be moving. The players who rotate late take storm damage and walk into fights with half health.</li>
+<li><b>Know where the next circle is going.</b> The circle shrinks toward its center — position yourself on the side the circle is pulling toward, not the side it's leaving.</li>
+<li><b>Rotate around the edge, not through the middle.</b> The center of the circle is where everyone is looking. The edge is quieter, and you can pick your fights instead of walking into three of them at once.</li>
+<li><b>Carry storm insurance.</b> A Devil Fruit launch, a Zipline Deployer, or a vehicle gets you across a bad rotation. In the final circles, mobility is worth more than a second shotgun.</li>
+<li><b>Don't fight in the storm.</b> If the storm is moving and you're in a fight, the storm wins. Disengage, rotate, and fight again inside the next circle with full health.</li>
+</ol>
+<div class="note"><b>Storm damage math (general):</b> early storms tick for a little, late storms tick for a lot. By the final circles, the storm will kill a full-health, full-shield player in seconds. Treat the late storm as a wall, not a timer — if you're outside it, you're already dead, you just don't know it yet.</div>
+</section>
+
+<section class="blk" id="end-high">
+<h3>High ground — how to take it and keep it</h3>
+<p class="lede">High ground is the strongest position in Fortnite. Here's how to get it and how to stop someone taking it from you.</p>
+<ul class="plain">
+<li><b>Take it early.</b> In the top 10, the first player to the highest point in the circle owns the endgame. Rotate to the hill, the rooftop, or the high ground before the circle closes — not after.</li>
+<li><b>In Build mode, build it yourself.</b> Ramp up, box the top, and hold it. A player on built high ground with materials left is almost impossible to dislodge without a coordinated push.</li>
+<li><b>In Zero Build, the map decides.</b> Hills and rooftops are the only high ground. Get there first, and don't give it up for a kill — the kill will come to you.</li>
+<li><b>Shoot down, don't spray down.</b> From high ground, take aimed shots. Spraying wastes ammo and gives away your position to everyone else in the circle.</li>
+<li><b>Watch your back.</b> The most common way to lose high ground is a player ramping up behind you while you're focused on the fight below. In Build mode, build a wall behind you. In Zero Build, check your six every few seconds.</li>
+<li><b>Know when to give it up.</b> If the next circle moves off your hill, high ground becomes a trap. Rotate with the circle — a good position in the next circle beats a perfect position in the last one.</li>
+</ul>
+</section>
+
+<section class="blk" id="end-third">
+<h3>Third-partying — the art of the clean-up</h3>
+<p class="lede">Third-partying is when you join a fight that's already happening. Done right, it's free eliminations. Done wrong, it's a 1v2 against two players who both turn on you.</p>
+<ol class="steps">
+<li><b>Wait for the knock.</b> Let the fight play out. The moment one player knocks the other, both are hurt, reloading, or healing — that's your window.</li>
+<li><b>Attack the winner, not the loser.</b> The player who just won a fight is low on health and shield and has no idea you're there. The player who lost is already dead or crawling — they're not a threat.</li>
+<li><b>Come from a different angle.</b> Don't walk into the fight from the same direction the two players were fighting. Flank wide, come from behind or above, and make your first shots count.</li>
+<li><b>Commit or don't come at all.</b> A half-hearted third party — a few potshots from range, then backing off — just tells both players you're there. If you push, push all the way.</li>
+<li><b>Don't third-party in the open.</b> If there's no cover between you and the fight, wait. The fight will move, and a better angle will open up.</li>
+</ol>
+<div class="warn"><b>Don't be the third party's victim.</b> After you win a fight, assume someone is coming. Shield up immediately, reload, and reposition — don't stand over the loot emoting. The player who loots first and shields second is the player who dies to the next third party.</div>
+</section>
+
+<section class="blk" id="end-mistakes">
+<h3>The five mistakes that throw winnable games</h3>
+<p class="lede">If you keep finishing 2nd–5th, it's probably one of these.</p>
+<ol class="steps">
+<li><b>Chasing a kill into the storm.</b> The kill is worth 100 XP. The storm will take 150 health. Let them go.</li>
+<li><b>Fighting in the open with no cover.</b> Every fight should happen from cover, from height, or from a box. A fight in a flat field is a coin flip you didn't have to take.</li>
+<li><b>Running out of materials in Build mode.</b> Check your materials in the top 10. If you're under 200 of everything, you're one box fight from being defenseless — farm or loot before the final circles.</li>
+<li><b>Not healing after a fight.</b> The next fight starts the second the last one ends. Shield up, heal up, reload — in that order — before you do anything else.</li>
+<li><b>Panicking in the final 1v1.</b> The last fight is won by the calm player. Box up (or take cover), listen for footsteps, peek through a window edit, and take the shot when you have it. The player who sprays first usually loses.</li>
+</ol>
+<details>
+<summary>Endgame loadout checklist (top 10)</summary>
+<ul class="plain">
+<li>Rifle (Hammer AR or Bundlebuss) — mid-range</li>
+<li>Shotgun (Sentinel Pump or Gilded Dragoon) — close range</li>
+<li>SMG or Devil Fruit — pressure and mobility</li>
+<li>Full shields (100 shield minimum)</li>
+<li>Heals — at least one stack of Slurp Juice, Shield Fish, or Meat on a Stick</li>
+<li>Build mode: 300+ wood, 200+ brick/metal</li>
+<li>Mobility — a Devil Fruit, Zipline Deployer, or vehicle for the final rotation</li>
+</ul>
+</details>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+<!-- ================= INFINITE ================= -->
+<div class="view" id="view-infinite">
+<div class="topbar"><button class="backbtn" data-open="home">&larr; Guides</button><span class="where">Fortnite / Fortnite Infinite</span></div>
+<header class="ghead">
+  <div class="game">Fortnite &middot; Next era &middot; Launches December 5, 2026</div>
+  <h2>Fortnite Infinite — What's Confirmed</h2>
+  <p>Treasure Hunters ends on December 5, and <b>Fortnite Infinite Season 1</b> starts right after. Epic is dropping the numbered chapters entirely — no Chapter 8, just "Infinite" with an infinity logo where the chapter number used to be. <b>This page lists only what Epic has actually confirmed.</b> Everything else is marked unconfirmed, because the new season hasn't launched yet and guessing at POI names and weapons would be worse than useless.</p>
+</header>
+<nav class="subtabs"><a href="#inf-confirmed">Confirmed</a><a href="#inf-map">The new map</a><a href="#inf-unconfirmed">Not confirmed</a><a href="#inf-event">The finale event</a></nav>
+
+<section class="blk" id="inf-confirmed">
+<h3>What Epic has confirmed</h3>
+<p class="lede">Sourced from Epic's own posts and teasers as of December 2, 2026.</p>
+<ul class="plain">
+<li><b>Launch date: December 5, 2026.</b> Epic teased it on November 30 with the line "Become an Infinite" and the date 12.5.26. The new season goes live after the Out of Time finale event — the exact playable time hasn't been announced, and server downtime may push it later that day.</li>
+<li><b>It replaces numbered chapters.</b> There will be no traditional Chapter 8. Fortnite Infinite is the new era of Battle Royale, and the chapter-based structure that ran for nine years is done.</li>
+<li><b>It's not a separate game.</b> Infinite deploys inside your existing Fortnite client on PC, PlayStation, Xbox, Switch, and mobile. Your locker, emotes, and V-Bucks balance carry over untouched.</li>
+<li><b>A new Battle Pass starts December 5.</b> The Treasure Hunters pass ends with the season; a new pass starts the same day. Epic hasn't revealed the skins yet.</li>
+<li><b>A new map.</b> A brand-new Battle Royale island, not an update to Crossbones Isle.</li>
+<li><b>Fortnite OG's next era comes in late 2027.</b> The current OG season (Chapter 1: OG Season X) also ends December 5.</li>
+</ul>
+</section>
+
+<section class="blk" id="inf-map">
+<h3>The new map — what the teasers show</h3>
+<p class="lede">Epic has shown teaser art and a few named locations. That's all we have — the full map hasn't been revealed.</p>
+<ul class="plain">
+<li><b>Barrier Bay.</b> A massive wall wedged between two mountain ranges, acting as a barrier. Epic's teaser art centers on it, and it's officially called Barrier Bay. What lies behind the wall is hidden by cloud — whether players can reach it, and whether it opens up over time with updates, is unknown.</li>
+<li><b>Brite Landing.</b> A named location from the teasers, tied to a new version of Brite Bomber, who appears in the loading screen art landing near Barrier Bay.</li>
+<li><b>The island itself:</b> turquoise coastlines, forests with red-leafed trees, farmland, rivers, and snow-capped peaks. Lush and vibrant, a very different look from Crossbones Isle.</li>
+<li><b>The Zero Point Sliver.</b> A flying object, speculated to be the Zero Point Sliver, crash-lands on the island next to the wall in the teasers. It's likely central to the season's storyline.</li>
+<li><b>New characters teased:</b> a superhero-style Brite Bomber and an armored Peely with an eyepatch. Both appear in official loading screen art — but Epic hasn't confirmed a full Battle Pass lineup.</li>
+</ul>
+<div class="note"><b>What we don't know yet:</b> the full POI list, the weapon pool, whether bosses or medallions return, the Battle Pass skins, and the season's mechanics. This page will be updated once the season is live and the details are verifiable in-game. Check back after December 5.</div>
+</section>
+
+<section class="blk" id="inf-unconfirmed">
+<h3>What's NOT confirmed (don't believe the leaks yet)</h3>
+<p class="lede">Leak season is in full swing. Here's what's circulating that Epic has not confirmed, so treat it as rumor until the season launches.</p>
+<ul class="plain">
+<li><b>First-person mode.</b> Teaser art shows a first-person view with dual SMGs, and there are hints of wall-running — but Epic hasn't confirmed first-person as a playable mode. Treat it as teased, not confirmed.</li>
+<li><b>An Avengers: Doomsday crossover.</b> A Marvel trademark appeared in a teaser, and the timing lines up — but no collab has been announced.</li>
+<li><b>Returning trains, underground temples, and new weapons.</b> All reported in leaks, none confirmed by Epic.</li>
+<li><b>Winterfest 2026 dates.</b> Expected around the season launch, but not dated by Epic yet.</li>
+<li><b>Any POI names beyond Barrier Bay and Brite Landing.</b> If you see a full Infinite map with a dozen named POIs before December 5, it's fan-made or leaked — not official.</li>
+</ul>
+</section>
+
+<section class="blk" id="inf-event">
+<h3>The finale event — Out of Time</h3>
+<p class="lede">The last thing Treasure Hunters does before Infinite begins.</p>
+<ul class="plain">
+<li><b>When:</b> Saturday, December 5, 2026. Doors open 1:20 PM ET, show starts 2 PM ET (11 AM PT / 7 PM UTC).</li>
+<li><b>How to join:</b> select the Out of Time playlist in Discover. You can explore the event islands and duel squadmates while you wait.</li>
+<li><b>Who's performing:</b> Drake, live in Fortnite during the event.</li>
+<li><b>Rewards for attending:</b> one random Gold Captain Outfit you don't own yet (Solid Gold Miku, Solid Gold Kasane Teto, Solid Gold A$AP Rocky, Solid Gold Lil Uzi Vert, or Solid Gold Captain X) plus the Out of Time Loading Screen.</li>
+<li><b>Log in between 9 AM and 3 PM ET on December 5</b> to also earn the Golden Community 'Brella, the Gold Streak Wrap, and the Hope's Rucksack Back Bling.</li>
+<li><b>Final Treasure Hours:</b> 11:20 AM to 1:20 PM ET on December 5 — Pirate Shop Access and treasure drop rates get their biggest boosts of the season. Last chance to use them.</li>
+<li><b>Twitch drops:</b> watch any Fortnite stream between 9 AM ET Saturday, December 5 and 9 AM ET Monday, December 7 to earn the Solid Gold Jonesy Outfit.</li>
+</ul>
+<div class="warn"><b>After the event, Crossbones Isle is gone.</b> Treasure Hunters' map, POIs, weapons, and bosses leave with the season. If there's a boss drop or a Sprite you still want, get it before December 5 — there is no coming back for it.</div>
+</section>
+<footer>Guides by popnshots4u. Free for personal use — please don't repost or sell them.</footer>
+</div>
+
+</div>
+<script>
+(function(){
+  "use strict";
+  var VIEWS = ["home","landing","loot","weapons","bosses","xp","building","zerobuild","endgame","infinite"];
+  function openView(name, anchor){
+    if(VIEWS.indexOf(name) === -1) name = "home";
+    var vs = document.querySelectorAll(".view");
+    for(var i=0;i<vs.length;i++) vs[i].classList.remove("active");
+    var v = document.getElementById("view-"+name);
+    if(v) v.classList.add("active");
+    if(anchor){
+      var el = document.getElementById(anchor);
+      if(el){ el.scrollIntoView(); return; }
+    }
+    window.scrollTo(0,0);
+  }
+  function route(){
+    var h = (location.hash || "").replace("#","");
+    if(!h){ openView("home"); return; }
+    if(VIEWS.indexOf(h) !== -1){ openView(h); return; }
+    var el = document.getElementById(h);
+    if(el){
+      var p = el.closest(".view");
+      if(p) openView(p.id.replace("view-",""), h);
+    }
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-open]");
+    if(b){
+      var name = b.getAttribute("data-open");
+      if(("#"+name) === location.hash){ openView(name); }
+      else { location.hash = name; }
+    }
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
