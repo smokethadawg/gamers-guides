@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Complete Alan Wake 2 Walkthrough — Every Chapter, Puzzle Code &amp; Collectible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EFE6E1; --bg2:#E2D5CE; --panel:#F8F1EC; --panel2:#FFFFFF;
+    --ink:#221412; --muted:#6B5650; --line:#D3C2B9;
+    --olive:#7A1F1F; --olive-d:#5C1818; --olive-x:#160B0B;
+    --gold:#C0392B; --gold-bright:#E74C3C; --gold-soft:#F5D5CE;
+    --red:#8B2E2E; --teal:#4A6B8A; --fbi:#4A6B8A;
+    --shadow:0 10px 30px rgba(60,10,10,.14);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0F0B0A; --bg2:#171110; --panel:#1E1513; --panel2:#241A17;
+      --ink:#EFE4DE; --muted:#B8A49C; --line:#3A2A25;
+      --olive:#C0392B; --olive-d:#E74C3C; --olive-x:#0A0505;
+      --gold:#E74C3C; --gold-bright:#FF6B57; --gold-soft:#3A1F1A;
+      --red:#E07A6A; --teal:#7FA3C7; --fbi:#7FA3C7;
+      --shadow:0 10px 30px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;font-size:16px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--olive-d)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+
+  /* HERO */
+  .hero{background:var(--olive-x);color:#EDEAD8;margin:0 -18px;padding:0;position:relative;overflow:hidden}
+  .hero-inner{max-width:1080px;margin:0 auto;padding:34px 18px 28px;position:relative;z-index:1}
+  .hero::after{content:"665";position:absolute;right:-10px;top:-28px;font-family:"Oswald",sans-serif;font-weight:700;font-size:190px;line-height:1;color:rgba(231,76,60,.14);letter-spacing:-.02em;pointer-events:none}
+  .stamp{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gold-bright);color:var(--gold-bright);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;padding:6px 12px;border-radius:4px}
+  .stamp::before{content:"";width:8px;height:8px;background:var(--gold-bright);border-radius:50%}
+  h1{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.01em;font-size:clamp(2.4rem,7vw,4.4rem);margin:16px 0 6px;color:#fff}
+  h1 span{color:var(--gold-bright)}
+  .hero-sub{font-family:"Barlow Condensed",sans-serif;font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:.06em;text-transform:uppercase;color:#CFC9A8;margin:0 0 14px}
+  .hero p.lede{max-width:680px;color:#D8D5C2;font-size:1.02rem;margin:0 0 20px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:680px}
+  .stat{border:1px solid rgba(237,234,216,.22);border-top:3px solid var(--gold-bright);padding:10px 12px;background:rgba(255,255,255,.04)}
+  .stat b{display:block;font-family:"Oswald",sans-serif;font-size:1.55rem;line-height:1;color:#fff}
+  .stat span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#B9BCA6;font-weight:600}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* NAV */
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--olive);padding:10px 0;margin-bottom:22px}
+  .toolbar-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-family:"Barlow",sans-serif;font-weight:600;font-size:.9rem;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
+  .chip:focus-visible,.copy-btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+  .search{flex:1 1 180px;min-width:160px}
+  .search input{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--ink);font:inherit;font-size:.95rem;min-height:40px}
+
+  h2{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:.02em;margin:38px 0 4px;display:flex;align-items:center;gap:12px}
+  h2::before{content:"";width:10px;height:26px;background:var(--gold-bright);flex:none}
+  .section-note{color:var(--muted);margin:0 0 16px;max-width:720px}
+  h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:1.05rem}
+  .card p,.card li{font-size:.96rem}
+  .card ul{margin:8px 0 0;padding-left:19px}
+  .card li{margin:5px 0}
+
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.94rem}
+  th{font-family:"Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;text-align:left;background:var(--olive);color:#fff;padding:10px 12px;font-size:.9rem}
+  td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  td:first-child{font-weight:700;white-space:nowrap}
+  .table-scroll{overflow-x:auto;border-radius:var(--radius)}
+  @media(max-width:640px){
+    .table-scroll table{min-width:0}
+    .table-scroll thead{display:none}
+    .table-scroll tr{display:block;border-top:1px solid var(--line);padding:8px 0}
+    .table-scroll td{display:block;border-top:none;padding:4px 12px;white-space:normal}
+    .table-scroll td:first-child{font-family:"Oswald",sans-serif;text-transform:uppercase}
+  }
+
+  /* MAP CARDS */
+  .map{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px}
+  .map-head{display:flex;gap:0;flex-wrap:wrap}
+  .map-badge{flex:none;width:108px;min-height:108px;background:var(--olive-d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px}
+  .map-badge .abbr{font-family:"Oswald",sans-serif;font-weight:700;font-size:1.7rem;line-height:1}
+  .map-badge .pack{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);margin-top:6px;font-weight:700}
+  @media(prefers-color-scheme:dark){.map-badge{background:#3A1210}}
+  .map.saga .map-badge{background:var(--fbi)}
+  @media(prefers-color-scheme:dark){.map.saga .map-badge{background:#33506E}}
+  .map.saga .block h4{color:var(--fbi)}
+  .map-title{flex:1 1 260px;padding:16px 18px 8px}
+  .map-title h3{margin:0;font-size:1.45rem;line-height:1.1}
+  .map-title .setting{color:var(--muted);font-weight:600;margin:4px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 14px 18px;margin-left:108px}
+  @media(max-width:560px){.tags{margin-left:0}.map-badge{width:84px;min-height:84px}.map-badge .abbr{font-size:1.3rem}}
+  .tag{font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:var(--bg2);padding:4px 9px;border-radius:999px}
+  .tag.gold{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+  .tag.red{border-color:var(--red);color:var(--red)}
+  .tag.blue{border-color:var(--fbi);color:var(--fbi)}
+  .map-body{padding:0 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.map-body{grid-template-columns:1fr}}
+  .block h4{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:.92rem;margin:0 0 6px;color:var(--olive-d);border-bottom:2px solid var(--gold-bright);display:inline-block;padding-bottom:2px}
+  .block p,.block li{font-size:.94rem}
+  .block ul,.block ol{margin:6px 0 0;padding-left:19px}
+  .block li{margin:4px 0}
+  .block.full{grid-column:1/-1}
+  .ee{background:var(--bg2);border-radius:10px;padding:12px 14px}
+  .ee h4{color:var(--ink)}
+  .tip{border-left:4px solid var(--gold-bright);background:var(--gold-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.94rem}
+  .tip b{text-transform:uppercase;letter-spacing:.05em;font-size:.8rem}
+
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.02rem}
+  details p,details li{font-size:.95rem}
+  details ul{padding-left:19px}
+
+  .post{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+  .post h3{margin:0 0 6px;font-size:1rem}
+  .post p{white-space:pre-line;font-size:.94rem;color:var(--muted);margin:0 0 12px}
+  .copy-btn{appearance:none;border:none;background:var(--olive);color:#fff;font-weight:700;font-family:"Barlow",sans-serif;padding:10px 18px;border-radius:8px;cursor:pointer;min-height:42px;font-size:.92rem}
+  .copy-btn.done{background:var(--gold);color:#1A1A10}
+  .hidden{display:none !important}
+  .empty{padding:22px;text-align:center;color:var(--muted);font-weight:600;border:1.5px dashed var(--line);border-radius:var(--radius)}
+  footer{margin-top:44px;border-top:2px solid var(--olive);padding-top:16px;color:var(--muted);font-size:.88rem}
+  .kbd{font-weight:700;background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.88em}
+  code{font-weight:700;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:0 6px;font-size:.92em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="stamp">Popnshots4u · Gamers Guides</span>
+      <h1>Alan Wake 2<br><span>Complete Walkthrough</span></h1>
+      <p class="hero-sub">Remedy · 2023 · PS5 / Xbox Series X|S / PC</p>
+      <p class="lede">Both stories, start to finish: Saga Anderson's FBI investigation in Bright Falls and Alan Wake's escape from the Dark Place. Every chapter in play order, every puzzle code, every boss fight, every collectible — plus both DLC expansions. No guessing on the codes: every combination below was checked against published walkthroughs, and anything that couldn't be verified is marked unverified instead of invented.</p>
+      <div class="stats">
+        <div class="stat"><b>19</b><span>Story chapters</span></div>
+        <div class="stat"><b>22</b><span>Cult stashes</span></div>
+        <div class="stat"><b>21</b><span>Lunchboxes</span></div>
+        <div class="stat"><b>17</b><span>Nursery rhymes</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Filter chapters">
+    <div class="toolbar-row">
+      <button class="chip" data-filter="all" aria-pressed="true">All chapters</button>
+      <button class="chip" data-filter="saga" aria-pressed="false">Saga — Return</button>
+      <button class="chip" data-filter="alan" aria-pressed="false">Alan — Initiation</button>
+      <button class="chip" data-filter="boss" aria-pressed="false">Boss fights</button>
+      <button class="chip" data-filter="dlc" aria-pressed="false">DLC</button>
+      <div class="search"><input id="q" type="search" placeholder="Search a chapter, code, or collectible…" aria-label="Search the guide"></div>
+    </div>
+  </nav>
+
+  <h2>Start Here — How Alan Wake 2 Works</h2>
+  <p class="section-note">Two characters, two rule sets, one story. Learn these systems once and the whole game clicks into place.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>Saga — The Mind Place</h3>
+      <ul>
+        <li><b>Case Board:</b> every clue you find goes here. Pin clues to their case questions to trigger deductions — the story will not advance until the board is done. Yellow-marked items are story-critical; green cases are collectible tracking only.</li>
+        <li><b>Profiling:</b> sit people down in your head and interrogate them. Talk to someone twice and the profile option usually opens. Profiling Odin, Nightingale, and others is mandatory, not optional.</li>
+        <li><b>Manuscript pages</b> land on the desk in the Mind Place — read them, they foreshadow what's coming, sometimes literally.</li>
+        <li><b>Weapon upgrades:</b> spend <b>manuscript fragments</b> (found in Alex Casey lunchboxes) at the Mind Place to upgrade Saga's guns. Fragments are finite — spend them on the guns you actually use.</li>
+        <li><b>Charms:</b> Saga wears up to 3 charms on her bracelet (4 after the final nursery rhyme). They come from nursery rhymes. Coffee Mug charms let you survive one killing blow, then shatter.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Alan — The Writer's Room</h3>
+      <ul>
+        <li><b>Plot Board:</b> Alan rewrites reality. Collect <b>plot elements</b> from Echoes and story beats, then slot one into a scene on the board — the world outside changes. Wrong element, wrong world: swap them freely, there's no penalty for experimenting.</li>
+        <li><b>Echoes:</b> ghostly scenes replaying around the Dark Place. Line up the two orbs (one black, one pale) by moving until they overlap, then hold the prompt to watch. Echoes hand out new plot elements.</li>
+        <li><b>Angel Lamp:</b> steal light from a lit lamp, then pour it into a flickering light to <b>Light Shift</b> — the room transforms. Light is a key, not just a weapon.</li>
+        <li><b>Words of Power:</b> glowing word-circles hidden around the Dark Place (follow the flashlight arrows). Each one buys one upgrade point at the Writer's Room desk, in one of 7 categories: Fix, Gun, War, Stuff, Aid, Action, Lamp.</li>
+        <li><b>Writer's Journey videos</b> play on TVs — 4 of them are missable, one per chapter in Initiation 4, 5, 7, and 8.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Combat — Burn, Then Shoot</h3>
+      <ul>
+        <li><b>Flashlight first, bullets second.</b> Taken are shielded by darkness. Hold the flashlight on them (or hit Flashlight Boost) to burn the shield off — only then do bullets do real damage. Shooting a shielded enemy wastes ammo.</li>
+        <li><b>Dodge is a real button.</b> Enemies telegraph with a shriek and a lunge. Dodge sideways, not backwards — backwards gets you cornered.</li>
+        <li><b>Safe Havens</b> are the lit circles and Break Rooms. Step in and enemies back off. Heal, reload, save, breathe. Break Rooms have a thermos (save point) and a Shoebox (shared stash).</li>
+        <li><b>Hand flares</b> create a circle of safety — throw one down when you're surrounded and fight from inside it. <b>Flashbangs</b> strip darkness shields off a whole group at once. Save both for crowds, not single enemies.</li>
+        <li><b>Batteries are gold.</b> Flashlight Boost eats charge fast. Loot every drawer, car trunk, and supply box — the game is generous if you look.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The Two Rules That Save Runs</h3>
+      <ul>
+        <li><b>Switch characters freely.</b> After you finish Return 2 and Initiation 3, you can swap between Saga and Alan at any Break Room (Ahti's bucket). If you're stuck or under-geared on one side, go do the other story for a while.</li>
+        <li><b>Finish Alan's story up to Initiation 8 before starting Return 6.</b> The endgame locks into a straight line after that, and the transition is far smoother with Alan's chapters already done.</li>
+        <li><b>There are two Points of No Return:</b> Saga's is at the end of Return 6: Scratch, Alan's is at the end of Initiation 8: Zane's Film. The game warns you both times — do your collectible cleanup before you say yes.</li>
+        <li><b>Missing info never rules a lead out</b> — same logic as the case board: if the game doesn't tell you a detail, don't assume it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px">Chapter Order — All 19 Chapters</h2>
+  <p class="section-note">The first five chapters are forced in this order. After that, swap freely. The table below is the order the story is meant to flow in.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>Chapter</th><th>You play as</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>Return 0: The Cult (prologue)</td><td>Nightingale</td><td>Cauldron Lake woods</td></tr>
+      <tr><td>1</td><td>Return 1: Invitation</td><td>Saga</td><td>Cauldron Lake / Bright Falls</td></tr>
+      <tr><td>2</td><td>Return 2: The Heart</td><td>Saga</td><td>Cauldron Lake (Overlap)</td></tr>
+      <tr><td>3</td><td>Initiation 1: Late Night</td><td>Alan</td><td>Talk Show Studio, Dark Place</td></tr>
+      <tr><td>4</td><td>Initiation 2: Casey</td><td>Alan</td><td>Dark Place New York / subway</td></tr>
+      <tr><td>5</td><td>Initiation 3: Haunting</td><td>Alan</td><td>Subway, Dark Place</td></tr>
+      <tr><td>6</td><td>Return 3: Local Girl</td><td>Saga</td><td>Watery / Coffee World</td></tr>
+      <tr><td>7</td><td>Return 4: No Chance</td><td>Saga (+ Alan interlude)</td><td>Bunker Woods / Bright Falls</td></tr>
+      <tr><td>8</td><td>Initiation 4: We Sing</td><td>Alan</td><td>Talk Show Studio (musical)</td></tr>
+      <tr><td>9</td><td>Initiation 5: Room 665</td><td>Alan</td><td>Oceanview Hotel</td></tr>
+      <tr><td>10</td><td>Return 5: Old Gods</td><td>Saga</td><td>Valhalla Nursing Home / Bunker Woods</td></tr>
+      <tr><td>11</td><td>Initiation 6: Return</td><td>Alan</td><td>Parliament Tower</td></tr>
+      <tr><td>12</td><td>Initiation 7: Masks</td><td>Alan</td><td>Studio / Oceanview Hotel</td></tr>
+      <tr><td>13</td><td>Initiation 8: Zane's Film</td><td>Alan</td><td>Poet's Cinema</td></tr>
+      <tr><td>14</td><td>Return 6: Scratch</td><td>Saga</td><td>Bright Falls Sheriff's Station</td></tr>
+      <tr><td>15</td><td>Initiation 9: Gone</td><td>Alan</td><td>Parliament Tower</td></tr>
+      <tr><td>16</td><td>Return 7: Summoning</td><td>Saga</td><td>Cauldron Lake shore</td></tr>
+      <tr><td>17</td><td>Return 8: Deerfest</td><td>Alan</td><td>Bright Falls / Valhalla</td></tr>
+      <tr><td>18</td><td>Return 9: Come Home</td><td>Saga</td><td>Mind Place / Dark Place</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="section-note" style="margin-top:10px">Free character swapping unlocks after Initiation 3. Use the bucket at any Break Room to switch.</p>
+
+  <h2>Saga Anderson — The Return Chapters</h2>
+  <p class="section-note">FBI blue marks Saga's chapters. Her story is the investigation: find clues, pin them on the Case Board, profile people, and follow the Overlaps. All Cult Stashes, lunchboxes, and nursery rhymes are hers.</p>
+
+  <div id="maps">
+
+  <!-- RETURN 1 -->
+  <article class="map saga" data-cat="saga" data-search="return 1 invitation murder site nightingale mind place case board morgue witch's ladle">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R1</span><span class="pack">Saga · Return 1</span></div>
+      <div class="map-title"><h3>Return 1: Invitation</h3><p class="setting">Cauldron Lake &amp; Bright Falls · The investigation opens</p></div>
+    </div>
+    <div class="tags"><span class="tag blue">Saga</span><span class="tag">Mind Place tutorial</span><span class="tag red">Missable: Koskela commercial</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Follow Casey to the murder site at Cauldron Lake. Examine the body — collect all 3 clues (missing heart, bloating, the manuscript page on the chest).</li><li>Open the Mind Place and pin the clues to the Case Board to trigger the first deduction.</li><li>Search the 6 clue spots around the murder site, then profile Nightingale.</li><li>Drive to Bright Falls. Morgue: examine Nightingale's body, then survive when it gets up.</li><li>Chase Nightingale back toward Cauldron Lake — the chapter ends at the Witch's Ladle.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li>Your pistol is your only gun here. Save ammo — most of this chapter is walking and investigating.</li><li>Grab the Cauldron Lake map at the General Store and the Bright Falls map at the Sheriff's Station.</li><li><b>Missable:</b> the Koskela Brothers commercial plays on a TV in Bright Falls during this chapter. Watch it before the chapter ends — it's the only missable collectible in Return 1.</li><li>Cult Stash #1 is right by the murder site (see the stashes table below). Lunchboxes #1–5 are in Cauldron Lake already.</li></ul></div>
+      <div class="block full"><div class="tip"><b>Case Board rule:</b> &nbsp;if the story won't advance, open the Mind Place. Nine times out of ten there's an unpinned clue or an unprofiled person waiting on you.</div></div>
+    </div>
+  </article>
+
+  <!-- RETURN 2 -->
+  <article class="map saga" data-cat="saga boss" data-search="return 2 the heart nightingale boss overlap witch's ladle heart sawed-off shotgun 739">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R2</span><span class="pack">Saga · Return 2</span></div>
+      <div class="map-title"><h3>Return 2: The Heart</h3><p class="setting">Cauldron Lake · First Overlap, first boss</p></div>
+    </div>
+    <div class="tags"><span class="tag blue">Saga</span><span class="tag red">Boss: Nightingale</span><span class="tag gold">Weapon: Sawed-Off Shotgun</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Back at Cauldron Lake — the area is flooded. Find the fuse for the Witch's Hut breaker and power the Break Room.</li><li>General Store: grab Nightingale's heart from the freezer in the back room. A Taken crashes through the wall — kill it, then open the gun case: code <code>739</code> for the <b>Sawed-Off Shotgun</b>. There's an inventory upgrade in the same room.</li><li>Case Board + profiling, then carry the heart to the Witch's Sign at the Witch's Ladle and insert it into the hole.</li><li>Step through the tree into the <b>Overlap</b>. Follow the red lights through the looping woods to Nightingale.</li></ol></div>
+      <div class="block"><h4>Boss: Nightingale</h4><ul><li>Shine your flashlight on him to reveal the <b>weak spot in his chest</b> — shoot that, not his body.</li><li>He teleports and dashes fast for a big guy, and swings a mossy branch hard. Dodge sideways when he winds up.</li><li>He vanishes in flashes and reappears elsewhere — don't chase, let him come to you. Shotgun headshots do the most damage.</li><li>After the fight the flooding recedes. The chapter doesn't officially end until you leave Cauldron Lake, so grab Stashes #2–4, lunchboxes, and Rhymes #1–3 now.</li></ul></div>
+      <div class="block full ee"><h4>Now open: Cauldron Lake after the flood</h4><p>Streamside, the Witch's Ladle west path, and the Private Cabin area are all reachable. Nursery Rhymes #1 (Crow on the sun), #2 (Hero on the boat, Wolf on the tree), and #3 (Crow on the egg, Hero on the heart, Wolf on the house) are all solvable now — dolls are nearby.</p></div>
+    </div>
+  </article>
+
+  <!-- RETURN 3 -->
+  <article class="map saga" data-cat="saga boss" data-search="return 3 local girl watery coffee world mulligan thornton boss clicker parade float crossbow 527 kalevala">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R3</span><span class="pack">Saga · Return 3</span></div>
+      <div class="map-title"><h3>Return 3: Local Girl</h3><p class="setting">Watery &amp; Coffee World · The Clicker, the deputies</p></div>
+    </div>
+    <div class="tags"><span class="tag blue">Saga</span><span class="tag red">Boss: Mulligan &amp; Thornton</span><span class="tag gold">Weapon: Crossbow</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Watery: interview Ilmo and Jaakko Koskela. The Cult of the Tree took the Clicker — track it to Coffee World.</li><li>Grab the <b>Crossbow</b> from Cult Stash #6 outside the Hunting Shack (code <code>527</code>).</li><li>Inside the Kalevala Knights Workshop, check the board on the wall — it marks every Cult Stash you haven't found yet on your map.</li><li>Set up the parade float ritual at Coffee World, then climb down the well into the <b>Overlap</b>.</li></ol></div>
+      <div class="block"><h4>Boss: Mulligan &amp; Thornton</h4><ul><li>The path loops cabin → well three times before the real fight starts. Use the Shoebox that spawns by the cabin to restock.</li><li><b>Thornton</b> snipes from the ridges with a rifle. <b>Mulligan</b> comes in close. Both respawn forever — killing them directly achieves nothing.</li><li>The trick: there are <b>6 darkness nodes</b> around the arena (warped, twisting spots). Burn each one away with your flashlight. Destroy all six and the deputies become mortal.</li><li>Then kill them both — they come at you together for a final stand. Shotgun and pistol, save the crossbow for regular Taken.</li></ul></div>
+      <div class="block full"><div class="tip"><b>After the flood recedes in Watery:</b> &nbsp;the Trailer Park, Lighthouse dock, and Ranger Cabin areas open up. That's Stashes #9–11, more lunchboxes, and Rhymes #4–7. Don't leave Watery without the screwdriver from Coffee World — it opens locked trailers and cabins.</div></div>
+    </div>
+  </article>
+
+  <!-- RETURN 4 -->
+  <article class="map saga" data-cat="saga" data-search="return 4 no chance alan woods casey shotgun flashlight fbc estevez double-barrel shotgun lodge">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R4</span><span class="pack">Saga · Return 4</span></div>
+      <div class="map-title"><h3>Return 4: No Chance</h3><p class="setting">Bunker Woods &amp; Bright Falls · The FBC arrives</p></div>
+    </div>
+    <div class="tags"><span class="tag blue">Saga</span><span class="tag">Short chapter</span><span class="tag gold">Weapon: Double-Barrelled Shotgun</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li><b>Alan interlude:</b> you play as Alan in the woods, following a blood trail. Pick up the shotgun and flashlight at the back of the building, burn away the darkness blocking the path, dodge the Taken that jumps you the second the dark clears. Keep following the trail until Alan passes out.</li><li>Back as Saga: the FBC has arrived in Bright Falls. Meet Agent Estevez at the Sheriff's Station.</li><li>Head for the Valhalla Nursing Home area. On the way out of the lodge, pick up the <b>Double-Barrelled Shotgun</b> right in front of you — unmissable, and it counts as a separate weapon pickup for the All Accounted For trophy.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li>This is a short bridge chapter — most of it is walking and talking. Use the time to sweep Bunker Woods for Stashes #12–13 and lunchboxes.</li><li>Two Taken wolves attack on the path to Valhalla. They move fast and low — flashlight boost, then shotgun.</li><li>Ring the Manor doorbell to start Return 5.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- RETURN 5 -->
+  <article class="map saga" data-cat="saga boss" data-search="return 5 old gods valhalla nursing home cynthia weaver boss bolt cutters wellness center 170823 hunting rifle">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R5</span><span class="pack">Saga · Return 5</span></div>
+      <div class="map-title"><h3>Return 5: Old Gods</h3><p class="setting">Valhalla Nursing Home · Cynthia Weaver, bolt cutters</p></div>
+    </div>
+    <div class="tags"><span class="tag blue">Saga</span><span class="tag red">Boss: Cynthia Weaver</span><span class="tag gold">Bolt Cutters + Hunting Rifle</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives — the Manor</h4><ol><li>Ring the doorbell, Rose lets you in. Talk to Norman and Mandy-May, then Ahti on the stage.</li><li>Tor's room (2nd floor): investigate the broken bottles and drum set. Odin's room next door: read the notes, try talking to him twice, then <b>profile Odin</b> in the Mind Place — work through all his threads.</li><li>Check the painting in Odin's room for a clue. The woman in the trophy room is Taken — approach and she vanishes into the dark.</li><li>Rose opens the Wellness Center. Room 102: manuscript page on the desk, Tor's bandages on the bed.</li></ol></div>
+      <div class="block"><h4>Objectives — the Wellness Center</h4><ol><li>Rehab Ward: Tor slips out and the door locks behind him. Get into the <b>Security Room</b> — the computer code is <code>170823</code> — and unlock the doors.</li><li>Grab the <b>Hunting Rifle</b> from the Staff Lounge behind Reception once the doors are open.</li><li>Get the record for the Overlap ritual, play it at the pond behind the home, and step into the Overlap.</li></ol></div>
+      <div class="block"><h4>Boss: Cynthia Weaver</h4><ul><li><b>Phase 1 — floor is lava:</b> the Overlap is flooded and Cynthia hunts in the water. If she catches you in the water, she grabs you. Stay on dry ground and furniture, and get to the <b>generator</b> to restore power.</li><li><b>Phase 2:</b> with the lights on, she levitates and flies around — hard to hit, soaks up ammo. Track her, wait for her to hover, and put rifle rounds into her. She'll come down.</li><li>After the fight, the <b>Bolt Cutters</b> are in a locked metal cabinet in the dark room: flip the light switch (room changes), go through the new doorway, flip the second switch, take the key from the left desk drawer, flip both switches back off, open the locker. Trophy: Cut Short.</li></ul></div>
+      <div class="block full ee"><h4>Bolt cutters change everything</h4><p>With the cutters you can open the Rental Cabins at Cauldron Lake, the locked lot by the Sheriff's Station, the gate behind the Kalevala Workshop, and the fenced areas in Bright Falls. That's Stashes #20–22, Rhyme #4 (Rental Cabin 4), Rhyme #8 (Trailer Park), and the last few lunchboxes. Do a full cleanup sweep of all three areas before moving on.</p></div>
+    </div>
+  </article>
+
+  <!-- RETURN 6 -->
+  <article class="map saga" data-cat="saga boss" data-search="return 6 scratch sheriff station boss point of no return pump-action shotgun 723 estevez cell key">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R6</span><span class="pack">Saga · Return 6</span></div>
+      <div class="map-title"><h3>Return 6: Scratch</h3><p class="setting">Bright Falls Sheriff's Station · Point of No Return</p></div>
+    </div>
+    <div class="tags"><span class="tag blue">Saga</span><span class="tag red">Boss: Scratch</span><span class="tag gold">Weapon: Pump-Action Shotgun</span><span class="tag red">Point of No Return</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Back at the Sheriff's Station. Before anything else: go to Tim Breaker's office and open the gun case (code <code>723</code>) for the <b>Pump-Action Shotgun</b>. Stock up in the Break Room in the stairwell and the morgue medical boxes.</li><li>Talk to Alan in his cell at the end of the block. Scratch appears.</li><li>After the fight: talk to Estevez, take the <b>cell key</b>, examine the file in the locked cell, talk to Casey, work the Case Board on "Wake's attack," then tell Estevez the plan.</li></ol></div>
+      <div class="block"><h4>Boss: Scratch (station fight)</h4><ul><li><b>Scratch cannot be killed here.</b> He has infinite health and his darkness shield can't be destroyed. Don't burn all your ammo trying.</li><li>Shoot him to <b>stagger</b> him — shotgun blasts work best — while Estevez works the FBC light rig. He teleports in close and grabs; keep moving and don't let him corner you in the cells.</li><li>The goal is to drive him off and survive, not to win a damage race. Use the fight to learn his timing — you'll see him again on the beach.</li></ul></div>
+      <div class="block full"><div class="tip"><b>STOP — Point of No Return:</b> &nbsp;when you tell Estevez the plan, the game warns you this is the beginning of the end. Say no, go finish every collectible in all three areas (Cult Stashes, lunchboxes, nursery rhymes, manuscript pages), then come back. After this point you can't freely roam.</div></div>
+    </div>
+  </article>
+
+  <!-- RETURN 7 -->
+  <article class="map saga" data-cat="saga boss" data-search="return 7 summoning dark ocean summoning clicker scratch beach fight pylons cell tor odin">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R7</span><span class="pack">Saga · Return 7</span></div>
+      <div class="map-title"><h3>Return 7: Summoning</h3><p class="setting">Cauldron Lake shore · Dark Ocean Summoning, the beach fight</p></div>
+    </div>
+    <div class="tags"><span class="tag blue">Saga</span><span class="tag red">Boss: Scratch (beach)</span><span class="tag">Endgame</span></div>
+    <div class="map-body">
+      <div class="block"><h4>The summoning ritual</h4><ol><li>Drive to Cauldron Lake. Head down to the lakeshore where Estevez and the Anderson brothers are set up. Loot the flight cases and scatter propane canisters around the beach before you start.</li><li>Talk to Tor and Odin and tell them to begin. They play <b>Dark Ocean Summoning</b> — Tor flubs the timing once, then they restart.</li><li>Survive the waves: standard Taken, Bruisers, a Thrower, a Diver. You do <b>not</b> have to kill everything — survive until the song finishes. Estevez throws flares, Alex drops ammo in the flight cases. When the enemies go for the brothers, you're nearly done.</li><li>When the Overlap appears on the shoreline, walk over and <b>use the Clicker</b>. Nothing seems to happen — that's supposed to happen.</li></ol></div>
+      <div class="block"><h4>Boss: Scratch (beach fight)</h4><ul><li>This happens after Initiation 9. Shoot Scratch until Estevez's spotlight <b>stuns</b> him, then run to one of the two light pylons and hold the interaction to crank it toward the containment cell.</li><li>One stun isn't enough per pylon — expect about two stuns each. When he recovers, get off the crank and go back to shooting him.</li><li>After the first pylon is set there's a short window where he can't be stunned — just avoid him until Estevez says power is restored.</li><li>Once both pylons aim at the cell, <b>run inside the cell</b> to trigger the cutscene. The cell explodes, Scratch jumps into Casey, takes the Clicker, and throws Saga into the lake.</li></ul></div>
+      <div class="block full"><div class="tip"><b>Loadout check before the beach:</b> &nbsp;equip a Coffee Mug charm if you have one, keep the hunting rifle for Scratch's stuns, and keep a hand flare in a quick slot for when the waves close in.</div></div>
+    </div>
+  </article>
+
+  <!-- RETURN 8 -->
+  <article class="map saga" data-cat="saga" data-search="return 8 deerfest alan bright falls masked townspeople valhalla attic pay the price ahti">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R8</span><span class="pack">Saga · Return 8</span></div>
+      <div class="map-title"><h3>Return 8: Deerfest</h3><p class="setting">Bright Falls &amp; Valhalla · Played as Alan</p></div>
+    </div>
+    <div class="tags"><span class="tag">Played as Alan</span><span class="tag">Plot thread: Pay the Price</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>As Alan on the beach: talk to Estevez, grab the weapons from the cases, and trek back to the parking lot — no map, no Writer's Room, just the path you know from the prologue. Drive to Bright Falls.</li><li>Deerfest: the town is bright and wrong, everyone in masks. Take the copy of <b>Return</b> from the cardboard cutout of Alan near the podium — then run from the townspeople until the cutscene hits.</li><li>Outside Valhalla: the Manor doors are locked. Go through the Wellness Center, following Alice's visions. Casey and the Dark Presence chase you — one path, keep running. Rose shuts the Manor door behind you.</li><li>Third floor: Ahti unlocks the swirl door. Approach the typewriter, activate the Echo, and place the plot thread <b>"Pay the Price"</b> on the scene. Cutscene — control returns to Saga.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li>There's almost no real combat here — it's a chase and a puzzle. Don't stop to fight the townspeople or the Dark Presence; you can't win those fights.</li><li>The parking-lot trek has Taken ambushes in the dark. Use flares freely — you're nearly done with Alan's arsenal anyway.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- RETURN 9 -->
+  <article class="map saga" data-cat="saga" data-search="return 9 come home final chapter bullet of light clicker writer's room other saga case closed ending">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">R9</span><span class="pack">Saga · Return 9</span></div>
+      <div class="map-title"><h3>Return 9: Come Home</h3><p class="setting">The Mind Place &amp; the Dark Place · The ending</p></div>
+    </div>
+    <div class="tags"><span class="tag blue">Saga</span><span class="tag red">Final chapter</span><span class="tag gold">Bullet of Light</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives — the Mind Place</h4><ol><li>Place the evidence on the Case Board, then <b>profile Other Saga</b> — fully, every option. Keep placing evidence and profiling whenever new options open.</li><li>The lights go out and a flashlight appears on the profiling table. Pick it up — it burns away darkness covering more evidence around the Mind Place.</li><li>Place the positive evidence, profile Other Saga again, place the last piece, then put the <b>"Case Closed"</b> picture on the board and walk through the door at the back.</li></ol></div>
+      <div class="block"><h4>Objectives — the ending</h4><ol><li>Follow the ringing phone to the phone booth, then follow the humming to Sheriff Breaker — he hands you a page that tells you how to get into Parliament Tower.</li><li>At Parliament Tower, open the shoebox: inside are the <b>Clicker</b> and the <b>Bullet of Light</b>.</li><li>In the Writer's Room with Alan: use the Clicker to bring the new ending into being. Load the Bullet of Light into your pistol and <b>shoot Scratch — in Alan's head</b>. That's the shot the whole game has been building to.</li><li>Credits roll. <b>Stay for the post-credits scene</b> — Alice is alive. The Final Draft (New Game Plus) has an alternate ending if you run it again.</li></ol></div>
+      <div class="block full"><div class="tip"><b>Shadows on the way in:</b> &nbsp;after you pick up the Clicker and the Bullet of Light, shadows attack and your flashlight batteries drain fast. Don't try to fight them all — run for the Writer's Room.</div></div>
+    </div>
+  </article>
+
+  <h2>Alan Wake — The Initiation Chapters</h2>
+  <p class="section-note">Red marks Alan's chapters. His game is rewriting: collect plot elements from Echoes, slot them into scenes on the Plot Board, and use the Angel Lamp to shift the light. Shadows here are mostly passive — the hostile ones hunt in packs, so keep moving.</p>
+
+  <!-- INITIATION 1 -->
+  <article class="map" data-cat="alan" data-search="initiation 1 late night talk show mr door studio code 665 565 angel lamp ahti janitor">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I1</span><span class="pack">Alan · Initiation 1</span></div>
+      <div class="map-title"><h3>Initiation 1: Late Night</h3><p class="setting">Talk Show Studio, Dark Place · No combat yet</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">Code: 665, then 565</span><span class="tag">Angel Lamp</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Watch the TV in the green room — you're on <i>In Between with Mr. Door</i>, talking about a book you don't remember writing: <i>Initiation</i>.</li><li>After the interview, the studio goes dark. Leave through the Exit door. The corridor door has a keypad — the code is on the neon sign in the Old Gods of Asgard dressing room: <code>665</code>.</li><li>Push through the storage room toward the stage. The Dark Presence throws you into the <b>Writer's Room</b> — sit at the typewriter to continue.</li><li>Back in the green room, watch the TV again. Now the neon sign flickers <b>5–6–5</b>. Punch <code>565</code> into the same keypad.</li><li>Cafeteria: talk to Ahti the janitor. He gives you the <b>Janitor's Key</b> and tells you something's waiting in the basement.</li><li>Basement: open the shoebox under the bright light and take the <b>Angel Lamp</b>. Use a Light Shift on the fence to clear the way out.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li>There's no combat in this chapter — it's all atmosphere and learning the loop: TV → Writer's Room → changed world.</li><li>Grab the Talk Show Studio map off the cafeteria wall.</li><li>Check Mr. Door's dressing room for the <i>Control</i> shout-out — a book by Dr. Casper Darling on the mirror.</li><li>Final Draft only: a Writer's Journey video (<i>Spiral</i>) plays on a TV on a shelf in the storage corridor.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- INITIATION 2 -->
+  <article class="map" data-cat="alan" data-search="initiation 2 casey dark place new york revolver flashlight missing fbi agent murder cult subway tim breaker words of power">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I2</span><span class="pack">Alan · Initiation 2</span></div>
+      <div class="map-title"><h3>Initiation 2: Casey</h3><p class="setting">Dark Place New York &amp; the subway · First gun, first Words of Power</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">Weapon: Revolver</span><span class="tag">Words of Power ×17</span><span class="tag">Plot: Missing FBI Agent / Murder Cult</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Dark Place New York. Follow the alley to the Casey cutscene, then pick up the <b>flashlight and revolver</b> at the end of the alley — unmissable, and your first real weapons.</li><li>Meet Tim Breaker on the rooftops. Follow the humming to find him — he'll mark your map with <b>?</b> symbols pointing at Words of Power and other finds. There are 6 Words of Power in the city streets here, plus a 7th that only appears when you come back in Initiation 5.</li><li>Collapsed tunnel area: use the plot element <b>Missing FBI Agent</b> on the scene to get an Echo, then use the new element <b>Murder Cult</b> to open the side rooms and collect light.</li><li>Derailed train area: swap the two plot elements to pull more Echoes, then use the newest element to get inside the train.</li><li>Head down into the subway (Caldera St. Station). The subway holds <b>10 Words of Power</b> — the densest cluster in the game. Clear them now; the map changes later.</li></ol></div>
+      <div class="block"><h4>Dark Place navigation</h4><ul><li>The Dark Place loops. If a street dead-ends or repeats, look for a flickering light — that's a Light Shift spot, not a dead end.</li><li>Shadows: most just stand there. The hostile ones charge when you get close — burn them with the flashlight, then shoot. Don't waste revolver ammo on passive shadows.</li><li>Use the lamp on the taxi to turn it into a police car — that opens the area with a Word of Gun on the wall.</li><li>The subway safe room has a ladder up into a tunnel — Word of Power on the ceiling above the scaffolding. Look up; half the Words in the subway are above eye level.</li></ul></div>
+      <div class="block full"><div class="tip"><b>Words of Power — spend them smart:</b> &nbsp;early on, put points into Words of Lamp (flashlight charge/stun) and Words of War (revolver damage). Alan's flashlight is his real weapon; the guns just finish the job.</div></div>
+    </div>
+  </article>
+
+  <!-- INITIATION 3 -->
+  <article class="map" data-cat="alan" data-search="initiation 3 haunting subway loop derailed train shadows">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I3</span><span class="pack">Alan · Initiation 3</span></div>
+      <div class="map-title"><h3>Initiation 3: Haunting</h3><p class="setting">The subway, Dark Place · The loop closes</p></div>
+    </div>
+    <div class="tags"><span class="tag">Subway</span><span class="tag">Free swap unlocks after this</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Push deeper into the subway. The tunnels loop and shift — use Light Shifts and Plot Board swaps to break each loop and open the way forward.</li><li>Work through the derailed train cars and the flooded sections. Hostile shadows get thicker here; fight only when they block the path.</li><li>Reach the far end of the subway and find the way back out toward the Talk Show Studio. The chapter closes as Alan's draft loops back on itself.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li><b>After this chapter, free character swapping unlocks.</b> From here on, bounce between Saga and Alan whenever you like — use the bucket at any Break Room.</li><li>If you're short on Words of Power, sweep the subway once more before finishing — the map changes after Initiation 5 and some spots get harder to reach.</li><li>Writer's Journey video: there's one in the subway safe room. It's missable — grab it before you leave.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- INITIATION 4 -->
+  <article class="map" data-cat="alan" data-search="initiation 4 we sing musical herald of darkness flare gun talk show studio old gods of asgard">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I4</span><span class="pack">Alan · Initiation 4</span></div>
+      <div class="map-title"><h3>Initiation 4: We Sing</h3><p class="setting">Talk Show Studio · The musical</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">Weapon: Flare Gun</span><span class="tag red">Missable: Writer's Journey video</span><span class="tag">Herald of Darkness</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Back in the Talk Show Studio — but now it's a stage, and the Old Gods of Asgard are playing <b>Herald of Darkness</b>. This is the musical chapter. Just play along.</li><li>Pick up the <b>Flare Gun</b> from the desk by the typewriter — unmissable, and it one-shots shielded Taken at close range.</li><li>Fight through the studio as the song builds. Shadows pour in during the big numbers — use the Flare Gun and flashbangs on the crowds, save the revolver for stragglers.</li><li>The finale is a straight arena fight on the stage. Keep moving, use the stage lights as cover, and don't let the Taken pin you against the back wall.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li><b>Missable:</b> a Writer's Journey video plays on a TV in this chapter. Watch it before the chapter ends — it's one of the 4 missable videos.</li><li>The Flare Gun is Alan's best panic button. One flare into a crowd buys you ten seconds of breathing room.</li><li>After the song ends, check the studio for Echoes before you leave — the Plot Board gets new elements here.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- INITIATION 5 -->
+  <article class="map" data-cat="alan" data-search="initiation 5 room 665 oceanview hotel code 2550 double-barrel shotgun pre-show ritual haunted devil climax plot board">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I5</span><span class="pack">Alan · Initiation 5</span></div>
+      <div class="map-title"><h3>Initiation 5: Room 665</h3><p class="setting">Oceanview Hotel · The longest Alan chapter</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">Code: 2550</span><span class="tag gold">Weapon: Double-Barrelled Shotgun</span><span class="tag">Plot board puzzle</span><span class="tag">Words of Power ×7</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Getting in — code 2550</h4><ol><li>The man on the payphone tells you to find another way in — the front door just loops you back outside. Go through the alley where Caldera Street meets Ocean Avenue, up to the rooftops.</li><li>At the Mirror Peak rooftop bar, use a Light Shift on the boarded-up bar to get inside. The <b>Double-Barrelled Shotgun</b> is on the wall rack — Light Shift again to make it appear. Look at the menu above it: the Oceanview Cocktail costs <code>2550</code>.</li><li>Enter <code>2550</code> on the keypad at the hotel's rooftop door. (A couple of early guides misprinted this as 2250 — 2550 is the correct code.)</li><li>Cross the skybridge, use the Room 665 Key from the payphone, and turn on the projector inside Room 665. Step into the film.</li></ol></div>
+      <div class="block"><h4>Plot Board combos — the hotel</h4><ul><li><b>Entrance Hall ← Pre-Show Ritual</b> — get the plot element from the Echo behind the reception desk, then slot it in. Room 111 opens (bullets in the trunk).</li><li><b>Rehearsal Room ← Pre-Show Ritual</b> — watch the Echo, gain <b>Haunted</b>. The board says rehearsals moved from Room 219 to Room 202.</li><li><b>Ballroom ← Haunted</b> — watch the Echo by the typewriter, gain <b>The Devil</b>. Room 202: go into 219, flip the switch so the room turns red, walk through the door — you come out in 202.</li><li><b>Ballroom ← The Devil</b> — fight the Taken that show up. Room 224 has a Night Springs commercial; Room 101 (key in the Ballroom break room) has the <i>Visions</i> Writer's Journey video — missable.</li><li><b>Entrance Hall ← The Devil</b> — the staircase up appears, with Taken guarding it.</li><li><b>Room 666</b> — follow the Echo up the bloody hallway. Watch it, gain <b>Climax</b>.</li><li><b>Entrance Hall ← Climax</b>, then the Final Scene: set it to <b>Climax</b> and Room 108 opens. Reach the bathtub to end the chapter.</li></ul></div>
+      <div class="block full ee"><h4>Words of Power in this chapter — 7 total</h4><p>Four on the streets and rooftops on the way to the hotel (including one high on a wall behind the police car — use the lamp on the taxi first), and three inside the Oceanview Hotel (Room 224's bathroom behind a wooden panel, and one visible through the glass above the second-floor stairwell door). The hotel map is behind the reception desk after the elevator.</p></div>
+    </div>
+  </article>
+
+  <!-- INITIATION 6 -->
+  <article class="map" data-cat="alan" data-search="initiation 6 return parliament tower alice documentary videos">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I6</span><span class="pack">Alan · Initiation 6</span></div>
+      <div class="map-title"><h3>Initiation 6: Return</h3><p class="setting">Parliament Tower · Alice's documentary</p></div>
+    </div>
+    <div class="tags"><span class="tag">Story chapter</span><span class="tag">No combat</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Leave the Oceanview Hotel — watch the Echo just outside the door for the <i>Draft Two: Dead Tired</i> Echo.</li><li>Head back to Parliament Tower and ride the elevator up to the apartment. Alice has turned the bathroom into a dark room.</li><li>Watch all four of <b>Alice's Documentary</b> videos: one in the kitchen (check the PC for Alice and Barry's emails too), one in the far living-room, one down the hallway, and the last one on the 9-screen TV machine at the end of the hall.</li><li>Interact with the TV bank again when the documentary finishes. Alan finds the manuscript of <i>Return</i> in the Writer's Room — and someone bursts through the door.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li>No combat, no puzzles — just story. Don't rush it; the documentary videos are the payoff for the whole Alice thread.</li><li>The chapter is short. If you're doing collectibles, this is a good moment to swap to Saga and sweep an area.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- INITIATION 7 -->
+  <article class="map" data-cat="alan" data-search="initiation 7 masks flooded dressing room mr door movie ticket room 665 zane film">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I7</span><span class="pack">Alan · Initiation 7</span></div>
+      <div class="map-title"><h3>Initiation 7: Masks</h3><p class="setting">Studio &amp; Oceanview Hotel · The movie ticket</p></div>
+    </div>
+    <div class="tags"><span class="tag">Movie Ticket</span><span class="tag red">Missable: Writer's Journey video</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Start in the flooded dressing room. Watch the TV — Mr. Door is not happy you dragged someone he cares about into your horror story.</li><li>Head out through the corridors to the exit, then down to the basement. In the Break Room with the TV monitors, transfer the light over.</li><li>Back at street level, line up the Echo facing the hotel and watch the Casey scene. At the Oceanview front door, turn around and activate the next Echo.</li><li>Inside the hotel, take the elevator up and go into Room 665. Turn on the projector and watch the film — you gain the <b>Movie Ticket</b>. You'll need it for Initiation 8.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li><b>Finish your subway collectibles before Initiation 8.</b> The map changes after this chapter and the subway becomes unreachable — any Words of Power or Echoes left down there are gone for this playthrough.</li><li>Missable Writer's Journey video in this chapter — check the TVs in the basement Break Room area.</li></ul></div>
+    </div>
+  </article>
+
+  <!-- INITIATION 8 -->
+  <article class="map" data-cat="alan" data-search="initiation 8 zane's film poet's cinema cult of the word new york's finest lost film plot board deer mask">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I8</span><span class="pack">Alan · Initiation 8</span></div>
+      <div class="map-title"><h3>Initiation 8: Zane's Film</h3><p class="setting">Poet's Cinema · Alan's Point of No Return</p></div>
+    </div>
+    <div class="tags"><span class="tag">Plot board puzzle</span><span class="tag">Words of Power ×5</span><span class="tag red">Point of No Return</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives — getting in</h4><ol><li>Back in Room 665, watch the projector — Zane has been talking to Mr. Scratch. Leave the hotel and head for the Poet's Cinema at the far corner of the map.</li><li>Don't cut through the plaza — it's thick with Taken. Take the long way round the streets. At the car wash, burn away the three darkness orbs to get under the shutters.</li><li>At the cinema doors, use the <b>Movie Ticket</b> at the ticket booth. Inside, you gain the <b>Lobby</b> scene. Check the Break Room on the right (Writer's Journey video: <i>Stop Writing</i>) and grab the Poet's Cinema map from the kitchen wall.</li></ol></div>
+      <div class="block"><h4>Plot Board combos — the cinema</h4><ul><li>Go upstairs and line up the Echo — gain <b>The Cult of the Word</b>.</li><li><b>Lobby (counter) ← The Cult of the Word</b> — a new Echo appears. Watch it to gain <b>New York's Finest</b> (listed as "New York Cop" in some guides).</li><li>Swap scenes to progress: <b>← New York's Finest</b> reveals the next step. Then <b>← The Cult of the Word</b> again, then <b>← Lost Film Footage</b> — transfer the light in the room to the screen.</li><li>Exit through the theater into the alley. Use the patrol car's light to pass through the wall. Find Tim Breaker from the rooftop, climb down, and keep pushing through the maintenance area.</li><li>Pick up the knife, go under the shelf at the dead end, and take the <b>deer mask</b>. The chapter ends with Alan's Point of No Return — the game warns you.</li></ul></div>
+      <div class="block full"><div class="tip"><b>Alan's Point of No Return:</b> &nbsp;the end of this chapter locks Alan's collectibles. Grab the last Words of Power around the cinema (one on the water tower outside, one in the blocked tunnel left of the cinema) before you finish.</div></div>
+    </div>
+  </article>
+
+  <!-- INITIATION 9 -->
+  <article class="map" data-cat="alan" data-search="initiation 9 gone parliament tower spiral door projection final alan chapter">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">I9</span><span class="pack">Alan · Initiation 9</span></div>
+      <div class="map-title"><h3>Initiation 9: Gone</h3><p class="setting">Parliament Tower · Alan's final chapter</p></div>
+    </div>
+    <div class="tags"><span class="tag">Short chapter</span><span class="tag">No collectibles</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Head into Parliament Tower and ride the elevator to the top. Try the spiral door ahead, then go through the door on the right and follow the corridor to a projection you can interact with.</li><li>Watch the cutscene. That's the chapter — it hands straight back to Saga on the beach for the final Scratch fight in Return 7.</li></ol></div>
+      <div class="block"><h4>Tips</h4><ul><li>Zero collectibles in this chapter, so there's nothing to miss. Just walk it.</li><li>After the cutscene, the game plays the credits song — then throws you straight into the beach fight. Make sure Saga's loadout is set before you start Initiation 9: hunting rifle, shotgun, healing items, and a Coffee Mug charm if you have one.</li></ul></div>
+    </div>
+  </article>
+
+  </div>
+  <div id="empty" class="empty hidden">No chapter matches that search — try a chapter name, a code, or a weapon.</div>
+
+  <h2>DLC — Night Springs &amp; The Lake House</h2>
+  <p class="section-note">Both expansions are separate from the main story. Night Springs is on the main menu after you buy or upgrade to the Deluxe Edition; The Lake House is a separate add-on (Oct 22, 2024).</p>
+
+  <!-- NIGHT SPRINGS -->
+  <article class="map" data-cat="dlc" data-search="night springs dlc number one fan north star time breaker jesse faden coffee world 238">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">NS</span><span class="pack">DLC 1 · Jun 2024</span></div>
+      <div class="map-title"><h3>Night Springs</h3><p class="setting">Three what-if episodes Alan wrote in the Dark Place · ~1 hour each</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">Deluxe Edition</span><span class="tag">3 episodes</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Episode 1: Number One Fan</h4><p>You play a waitress — Alan's biggest fan — rescuing her beloved Writer from his evil twin brother and his band of haters. Grab the hunting rifle and shotgun early (the shotgun fires full-auto if you hold the trigger). The Get Up and Go Pills are a full heal — save them for the finale.</p></div>
+      <div class="block"><h4>Episode 2: North Star</h4><p>You play Jesse Faden (<i>Control</i>) searching Coffee World for her missing brother. <b>Gate code: <code>238</code></b> — it's in the admissions logbook in the ticket booth, the Saturday the 15th visitor numbers. Inside: 6 stashes to find (Percolate trophy). The cult's warehouse asks security questions — the 4th word of Dark Triangle Coffee's mission statement is the key. Sheriff Breaker hid the orientation videotape on the <b>#4 cup of the Slow Roaster ferris wheel</b> — he'll give you the key to start the ride.</p></div>
+      <div class="block full"><h4>Episode 3: Time Breaker</h4><p>You play Tim Breaker across a multiverse of branching timelines. The most action-heavy of the three — lots of combat, lots of shifting realities. Shortest of the episodes, and the most direct: follow the objective marker, shoot what moves, and enjoy the ride.</p></div>
+    </div>
+  </article>
+
+  <!-- LAKE HOUSE -->
+  <article class="map" data-cat="dlc" data-search="lake house dlc estevez marmont paint black rock launcher codes 071838 123456 092225">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">LH</span><span class="pack">DLC 2 · Oct 2024</span></div>
+      <div class="map-title"><h3>The Lake House</h3><p class="setting">FBC research station on Cauldron Lake · Play as Kiran Estevez · ~2–3 hours</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">Black Rock Launcher</span><span class="tag">37 FBC files</span><span class="tag">8 manuscript pages</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives</h4><ol><li>Set before the main game. Estevez investigates the Lake House, an FBC station studying the lake — and the Paint, a living substance that's taken over the facility.</li><li>Ground floor: find Dr. Jules Marmont's office. His computer needs a 6-digit code — the clues are in the room (see codes below).</li><li>Descend through Sublevel 1 (Painting Production) and Sublevel 2 (Holding &amp; Observation). The Paint spreads like the darkness — burn it back with light, same rules as the main game.</li><li>Pick up the <b>Black Rock Launcher</b> in the Sublevel 1 storeroom (needs a Power Core to restore emergency power first). It fires Black Rock — the one thing that hurts the Paint's bigger forms.</li></ol></div>
+      <div class="block"><h4>Computer codes</h4><ul><li><b>Marmont's office PC: <code>071838</code></b> — July 18 (the Marmonts' appointment date) + 38 (Hedy Lamarr's age in the Science Fact of the Day). The game also accepts <code>180738</code>.</li><li><b>South cell computer: <code>123456</code></b> — written on the sticky note right next to the screen.</li><li><b>Control Center (lifts the lockdown): <code>092225</code></b> — anniversary date + ID digits; also accepts <code>220925</code>.</li><li><b>Other computers: <code>021219</code> and <code>685298</code></b> — read the documents on the desks next to them for the clues.</li><li>Solving all five computer codes earns the Hard Work trophy/achievement.</li></ul></div>
+      <div class="block full"><div class="tip"><b>Completionist note:</b> &nbsp;the Lake House has 37 FBC files and documents to read (one trophy) and 8 manuscript pages. Once you ride the elevator down to Sublevel 1, you can't come back up — grab everything on the ground floor first.</div></div>
+    </div>
+  </article>
+
+  <h2>Collectibles — Totals</h2>
+  <p class="section-note">Everything that counts toward trophies/achievements. All Saga collectibles can be finished before her Point of No Return (end of Return 6); all Alan collectibles before his (end of Initiation 8).</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Collectible</th><th>Total</th><th>Who</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Alex Casey Lunchboxes</td><td>21</td><td>Saga</td><td>8 Cauldron Lake · 6 Watery · 7 Bright Falls. Hold manuscript fragments for weapon upgrades. Needed with Cult Stashes for Hidden by the Trees.</td></tr>
+      <tr><td>Manuscript Pages</td><td>50</td><td>Saga</td><td>Base game. +6 in Final Draft (NG+) = 56. +8 in The Lake House DLC = 65 total.</td></tr>
+      <tr><td>Cult Stashes</td><td>22</td><td>Saga</td><td>Codes, keys, and memory puzzles. Two hold inventory upgrades, one holds the Crossbow. Full table below.</td></tr>
+      <tr><td>Nursery Rhymes</td><td>17</td><td>Saga</td><td>5 Cauldron Lake · 8 Watery · 4 Bright Falls. 13 dolls, reused across rhymes. Each solved rhyme gives a charm; the final rhyme gives a 4th charm slot.</td></tr>
+      <tr><td>Words of Power</td><td>27</td><td>Alan</td><td>17 in Initiation 2 (7 city streets + 10 subway) · 7 in Initiation 5 (4 streets/rooftops + 3 hotel) · 3 in Initiation 8 (Poet's Cinema). Note: PowerPyx counts 28 — the guides disagree by one glyph in Initiation 8.</td></tr>
+      <tr><td>Words of Power by type</td><td>7 types</td><td>Alan</td><td>Fix, Gun, War, Stuff, Aid, Action, Lamp. Per-type counts are not published consistently across guides — unverified, so they're not listed here. Each Word buys one upgrade point in its category.</td></tr>
+      <tr><td>Weapons</td><td>9 pickups</td><td>Both</td><td>6 for Saga (incl. a Double-Barrelled in Return 4) + 3 for Alan (incl. his own Double-Barrelled in Initiation 5). All needed for All Accounted For.</td></tr>
+      <tr><td>Charms</td><td>17</td><td>Saga</td><td>One per solved nursery rhyme. Saga equips 3 at a time (4 after the final rhyme).</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2 style="margin-top:30px">Alex Casey Lunchboxes — All 21</h2>
+  <p class="section-note">Look for dreamcatchers and brightly painted stones — a lunchbox is always nearby. Fragments per box vary from 1 to 9.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>Area</th><th>Location</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Cauldron Lake</td><td>On a ledge by the FBC station radio tower, right of the murder site.</td></tr>
+      <tr><td>2</td><td>Cauldron Lake</td><td>South of the Witch's Ladle — hidden campsite past the tent, by felled logs.</td></tr>
+      <tr><td>3</td><td>Cauldron Lake</td><td>Left of the Bony-Legged Path, north of the General Store, by fallen trees.</td></tr>
+      <tr><td>4</td><td>Cauldron Lake</td><td>By the Witch's Hut, across the small bridge, next to the fuse box.</td></tr>
+      <tr><td>5</td><td>Cauldron Lake</td><td>Near the Mortar Falls signboard.</td></tr>
+      <tr><td>6</td><td>Cauldron Lake</td><td>At the end of the path off to the side of the General Store.</td></tr>
+      <tr><td>7</td><td>Cauldron Lake</td><td>Below a ledge to the side of the small cabin.</td></tr>
+      <tr><td>8</td><td>Cauldron Lake</td><td>On a ledge behind the control tower / behind the Radio Tower on the northern ledge.</td></tr>
+      <tr><td>9</td><td>Watery</td><td>At the cliff edge near the Radio Tower, northeast of Latte Lagoon.</td></tr>
+      <tr><td>10</td><td>Watery</td><td>At the north entrance to Coffee World.</td></tr>
+      <tr><td>11</td><td>Watery</td><td>Above the Kalevala Knights Workshop.</td></tr>
+      <tr><td>12</td><td>Watery</td><td>Next to the safe zone down from the Watery Lighthouse.</td></tr>
+      <tr><td>13</td><td>Watery</td><td>In the Trailer Park, behind a swingset (after talking to Odin and Tor).</td></tr>
+      <tr><td>14</td><td>Watery</td><td>South area, on the trail to the Watery Lighthouse — cliff edge near the rest stop building.</td></tr>
+      <tr><td>15</td><td>Bright Falls</td><td>In the park at the edge of Baltimore Avenue, under a tree by the gazebo.</td></tr>
+      <tr><td>16</td><td>Bright Falls</td><td>Left of the narrow path to Valhalla Nursing Home.</td></tr>
+      <tr><td>17</td><td>Bright Falls</td><td>In a room on the right as you first enter Valhalla Nursing Home.</td></tr>
+      <tr><td>18</td><td>Bright Falls</td><td>Behind a shrub on the right when leaving Valhalla's back entrance (needs bolt cutters).</td></tr>
+      <tr><td>19</td><td>Bright Falls</td><td>Bunker Woods, on the hill southwest of the Break Room.</td></tr>
+      <tr><td>20</td><td>Bright Falls</td><td>Bunker Woods, along the path toward the Ranger Cabin.</td></tr>
+      <tr><td>21</td><td>Bright Falls</td><td>Just before the boatyard, to the right of the path past lunchbox #20.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="section-note" style="margin-top:10px">Lunchbox numbering here follows the order most guides list them (Cauldron Lake 1–8, Watery 9–14, Bright Falls 15–21). The in-game map doesn't number them — use the area counts to track your progress.</p>
+
+  <h2>Cult Stashes — All 22, With Codes</h2>
+  <p class="section-note">Every code below was checked against published guides. Symbol locks show the symbols in order. "Memory" means the buttons light up in an order you copy — the order is random each time, so watch and repeat.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>Chapter</th><th>Location</th><th>Code / method</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Return 1</td><td>Cauldron Lake — outside the trailer, south of the murder site</td><td>Symbols: triangles up+down (interlinked) → down+up (hourglass) → left+right. The matching symbols are on the trailer walls.</td></tr>
+      <tr><td>2</td><td>Return 2</td><td>Cauldron Lake — beach, south past the wood (after the flood recedes)</td><td>Memory — copy the button order. Contains an Inventory Upgrade.</td></tr>
+      <tr><td>3</td><td>Return 2</td><td>Cauldron Lake — Streamside campsite, west of the Witch's Ladle</td><td>Key — shine your flashlight to reveal glowing arrows on the rocks and follow them to the key.</td></tr>
+      <tr><td>4</td><td>Return 2</td><td>Cauldron Lake — hill below the Private Cabin</td><td><code>658</code> — math on the glowing trees: rock 7−2, rock 3+3, tree 6+2.</td></tr>
+      <tr><td>5</td><td>Return 3</td><td>Watery — ridge east of the Thrower Taken, on the way to Coffee World</td><td>Memory — copy the button order.</td></tr>
+      <tr><td>6</td><td>Return 3</td><td>Watery — outside the Hunting Shack break room</td><td><code>527</code> — contains the Crossbow.</td></tr>
+      <tr><td>7</td><td>Return 3</td><td>Watery — Coffee World, base of the Slow Roaster ride</td><td><code>147</code></td></tr>
+      <tr><td>8</td><td>Return 3</td><td>Watery — behind Huotari Well, Coffee World</td><td>Key — behind the Mr. Drippy statue, to the east.</td></tr>
+      <tr><td>9</td><td>Return 3</td><td>Watery — Trailer Park, by a trailer (after the flood recedes)</td><td>Key — on top of the light pole behind the stash; walk up the plank to grab it.</td></tr>
+      <tr><td>10</td><td>Return 3</td><td>Watery — ledge northwest of the Lighthouse</td><td>Symbols: both triangles down → both triangles up → both triangles down. The symbols are painted II &amp; III nearby.</td></tr>
+      <tr><td>11</td><td>Return 3</td><td>Watery — southeastern wharf</td><td><code>496</code></td></tr>
+      <tr><td>12</td><td>Return 5</td><td>Bright Falls — Bunker Woods, northwest of the Break Room, up the hill</td><td>Memory — copy the button order.</td></tr>
+      <tr><td>13</td><td>Return 5</td><td>Bright Falls — on the back of a truck south of the Break Room</td><td><code>177</code></td></tr>
+      <tr><td>14</td><td>Return 5</td><td>Bright Falls — Bunker Woods, behind a rock east of the Nursing Home south gate (after the Overlap)</td><td>Key — follow the gray signs with white arrows to a tree to the south.</td></tr>
+      <tr><td>15</td><td>Return 5</td><td>Bright Falls — Bunker Woods, north of the main path past the Break Room</td><td>Symbols: triangles left+right → triangles down → hourglass up+down. Order follows the arrows on the rocks.</td></tr>
+      <tr><td>16</td><td>Return 5</td><td>Bright Falls — hill west of the Ranger Station</td><td>Key — on the ground by the chimney, outside the Ranger Station.</td></tr>
+      <tr><td>17</td><td>Return 5</td><td>Bright Falls — next to a white van by the Lodge (Elderwood Palace)</td><td>Symbol lock — exact combo unverified in text guides; read the hint image on the stash itself.</td></tr>
+      <tr><td>18</td><td>Return 5</td><td>Bright Falls — wharf shed south of the Sheriff's Station (bolt cutters)</td><td><code>697</code> — numbers on the wooden poles in the water. Contains an Inventory Upgrade.</td></tr>
+      <tr><td>19</td><td>Return 5</td><td>Bright Falls — locked lot between the Sheriff's Station and the Oh Deer Diner (bolt cutters)</td><td>Symbol lock — symbols are in the park: one on the radar dish, one in the gazebo, one by the benches. Exact combo unverified in text guides.</td></tr>
+      <tr><td>20</td><td>Return 5</td><td>Watery — behind the Kalevala Knights Workshop (bolt cutters)</td><td><code>542</code> — count the theme-park fixtures.</td></tr>
+      <tr><td>21</td><td>Return 5</td><td>Cauldron Lake — Cabin 1, Rental Cabins (bolt cutters)</td><td>Key — behind the tree painted with the number 2, in the north section of the cabins.</td></tr>
+      <tr><td>22</td><td>Return 6</td><td>Bright Falls — Evidence Room, Sheriff's Station basement</td><td><code>146</code> — finishing this stash gives you the Lighthouse Key (Watery Lighthouse: supplies + manuscript pages).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="section-note" style="margin-top:10px">Tip: the Kalevala Knights Workshop board in Return 3 marks every stash you haven't found yet on the map. Check it before you leave Watery.</p>
+
+  <h2>Nursery Rhymes — All 17, With Doll Placements</h2>
+  <p class="section-note">Pick the dolls back up after every rhyme — the same 13 dolls get reused. Solve a rhyme and follow the black sludge (or the crow) to find the charm.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>Area</th><th>Location</th><th>Dolls &amp; placement</th><th>Charm</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Cauldron Lake</td><td>Western campsite, by the red bridge (after the flood)</td><td>Crow → Sun</td><td>Hammer — stagger Taken more often</td></tr>
+      <tr><td>2</td><td>Cauldron Lake</td><td>Outside the Witchfinder's Station</td><td>Hero → boat, Wolf → tree</td><td>Coffee Mug — survive one killing blow (shatters)</td></tr>
+      <tr><td>3</td><td>Cauldron Lake</td><td>Private Cabin fence (generator on first)</td><td>Crow → egg, Hero → heart, Wolf → house</td><td>Kalevala Knights — hand flares burn brighter &amp; longer</td></tr>
+      <tr><td>4</td><td>Cauldron Lake</td><td>Rental Cabin 4 (bolt cutters)</td><td>Crow → eye, Monster → egg, Hero → jewelry</td><td>Coffee Mug — fight the big Taken that bursts out of Cabin 6 first</td></tr>
+      <tr><td>5</td><td>Watery</td><td>Path to Coffee World, right at the end of the winding path</td><td>Moose → tree</td><td>Coffee Mug — at the base of the moose statue that appears</td></tr>
+      <tr><td>6</td><td>Watery</td><td>South of the Radio Tower, northern Watery</td><td>Deer → house</td><td>Deer — resist being staggered/interrupted (wolves attack after solving)</td></tr>
+      <tr><td>7</td><td>Watery</td><td>Watery Lighthouse, up the steps</td><td>Wise Elder → eye, Trickster → waves</td><td>Lighthouse — more health from Safe Havens (sunken boat in the water)</td></tr>
+      <tr><td>8</td><td>Watery</td><td>End of the Lighthouse Trailer Park dock (after the flood)</td><td>Wise Elder → waves, Bear → candy</td><td>Coffee World Token — better quality &amp; quantity of resources</td></tr>
+      <tr><td>9</td><td>Watery</td><td>FBC trailer north of Suomi Hall (screwdriver to break in)</td><td>Maiden → house, Trickster → jewelry</td><td>Coffee Mug — on the lid of the open mailbox outside</td></tr>
+      <tr><td>10</td><td>Watery</td><td>Behind the Ranger Cabin (after the flood)</td><td>Maiden → tree, Bear → heart</td><td>FBC — more damage while undetected (upstairs, bed covered in flowers)</td></tr>
+      <tr><td>11</td><td>Watery</td><td>End of the Latte Lagoon bumper-boat dock, Coffee World</td><td>Trickster (the Devil) → jewelry, Deer → boat, Moose → waves</td><td>Mr. Drippy — more damage at low health (on a bumper boat)</td></tr>
+      <tr><td>12</td><td>Watery</td><td>Trailer across from Saga's trailer, Lighthouse Trailer Park (bolt cutters)</td><td>Wise Elder → eye, Deer → heart</td><td>Deerfest — darkness shields take longer to regenerate (a Taken cultist appears — kill him first)</td></tr>
+      <tr><td>13</td><td>Bright Falls</td><td>Bunker Woods, north of the Break Room</td><td>Child → tree, Mother → house</td><td>Lantern — follow the sludge trail (Taken and wolves nearby)</td></tr>
+      <tr><td>14</td><td>Bright Falls</td><td>Ranger Station (screwdriver to unlock)</td><td>Child → house, Monster → candy</td><td>Coffee Mug — follow the sludge footprints upstairs to the bed</td></tr>
+      <tr><td>15</td><td>Bright Falls</td><td>Beach, northeast Bunker Woods</td><td>Monster → waves, Child → jewelry, Mother → boat</td><td>Valhalla Nursing Home — trauma pads &amp; painkillers heal more (two "reflection" Taken guard it)</td></tr>
+      <tr><td>16</td><td>Bright Falls</td><td>East dock, Billie's Boat Yard</td><td>Monster → boat, Mother → waves</td><td>Anchor — chance to stun with Flashlight Boost (Taken cultists attack on the way back)</td></tr>
+      <tr><td>17</td><td>Cauldron Lake</td><td>Witchfinder's Station — FINAL rhyme, after all 16 others</td><td>Father → eye (downstairs desk), Mother → heart (kitchen), Hero → sun (two-bed room), Trickster → waves (upstairs bathroom), Child → egg (bedroom playpen)</td><td>4th charm slot — Dr. Campbell reveals himself on the radio; burn the dark orb and take the charm box</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Words of Power — Alan's Upgrades</h2>
+  <p class="section-note">Glowing word-circles in the Dark Place. Shine your flashlight around — arrows only appear under the light. Each Word buys one point in its category at the Writer's Room desk.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Chapter</th><th>Area</th><th>Count</th><th>What to look for</th></tr></thead>
+    <tbody>
+      <tr><td>Initiation 2</td><td>City streets (Dark Place New York)</td><td>7</td><td>Rooftops by the HVAC units, the LOST-graffiti doorway, Grant St., behind the taxi-turned-police-car, the High-Line Station steps. One only appears when you return in Initiation 5.</td></tr>
+      <tr><td>Initiation 2</td><td>Subway</td><td>10</td><td>Platform edges, tunnel ceilings, behind scaffolding, up the safe-room ladder. Look up — several are on ceilings and high walls.</td></tr>
+      <tr><td>Initiation 5</td><td>Streets &amp; rooftops (return visit)</td><td>4</td><td>On the way to the Oceanview Hotel — including the 7th city-streets Word that wasn't there in Initiation 2.</td></tr>
+      <tr><td>Initiation 5</td><td>Oceanview Hotel</td><td>3</td><td>Room 224's bathroom (behind a wooden panel), through the glass above the 2nd-floor stairwell door, and one more in the halls.</td></tr>
+      <tr><td>Initiation 8</td><td>Poet's Cinema &amp; around it</td><td>3</td><td>Lobby (flashlight off/on trick in the atrium), on the water tower outside, in the blocked tunnel left of the cinema.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="section-note" style="margin-top:10px">The 7 categories: <b>Fix</b> (health &amp; regen), <b>Gun</b> (ammo &amp; weapon effects), <b>War</b> (revolver/shotgun/flare-gun damage), <b>Stuff</b> (inventory space, nearby-item reveal, flashlight charge), <b>Aid</b> (flare &amp; healing effects), <b>Action</b> (damage dealt/taken, stealth), <b>Lamp</b> (flashlight health boost, stun, charge return). There are fewer Words than unlockable perks — pick the ones that fit how you fight.</p>
+
+  <h2>Weapons — All 9 Pickups</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Weapon</th><th>Who</th><th>Chapter</th><th>Location &amp; code</th></tr></thead>
+    <tbody>
+      <tr><td>Pistol</td><td>Saga</td><td>Return 1</td><td>Starting weapon. In your holster from the beginning.</td></tr>
+      <tr><td>Sawed-Off Shotgun</td><td>Saga</td><td>Return 2</td><td>Cauldron Lake General Store, back-room gun case — code <code>739</code>.</td></tr>
+      <tr><td>Revolver</td><td>Alan</td><td>Initiation 2</td><td>End of the alley in the Dark Place, with the flashlight. Unmissable.</td></tr>
+      <tr><td>Crossbow</td><td>Saga</td><td>Return 3</td><td>Watery — Cult Stash #6 outside the Hunting Shack — code <code>527</code>.</td></tr>
+      <tr><td>Double-Barrelled Shotgun</td><td>Saga</td><td>Return 4</td><td>Right in front of you as you leave the lodge. Unmissable.</td></tr>
+      <tr><td>Flare Gun</td><td>Alan</td><td>Initiation 4</td><td>Talk Show Studio desk, during We Sing. Unmissable.</td></tr>
+      <tr><td>Double-Barrelled Shotgun</td><td>Alan</td><td>Initiation 5</td><td>Oceanview Hotel rooftop bar (Mirror Peak) — Light Shift to reveal it. Needs the hotel code <code>2550</code> to get in.</td></tr>
+      <tr><td>Hunting Rifle</td><td>Saga</td><td>Return 5</td><td>Wellness Center — Security Room computer code <code>170823</code> unlocks the doors; rifle is in the Staff Lounge behind Reception.</td></tr>
+      <tr><td>Pump-Action Shotgun</td><td>Saga</td><td>Return 6</td><td>Bright Falls Sheriff's Station — Tim Breaker's office gun case — code <code>723</code>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="section-note" style="margin-top:10px">Saga upgrades her guns with manuscript fragments in the Mind Place; Alan upgrades his with Words of Power in the Writer's Room. Fully upgrading everything isn't possible in one playthrough — prioritize the shotgun and the rifle for Saga, the revolver and the flashlight for Alan.</p>
+
+  <h2>Facebook Posts — Ready to Copy</h2>
+  <p class="section-note">One post per walkthrough beat, written for the Popnshots4u page. Tap Copy and paste straight into Facebook — plain text only, nothing extra attached.</p>
+  <div id="posts">
+    <div class="post"><h3>Series announcement</h3><p>NEW GUIDE IS LIVE 🎮🔦
+The COMPLETE Alan Wake 2 walkthrough — every chapter for Saga AND Alan, every puzzle code, every boss fight, every collectible.
+Nightingale, the deputies, Cynthia Weaver, Scratch — all of it, step by step.
+Full guide on the site now — link in the comments. Who's your pick: Saga or Alan?</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Return 1–2 / Nightingale</h3><p>ALAN WAKE 2 — RETURN 1 &amp; 2 🔦🌲
+Saga's investigation starts at Cauldron Lake — and ends with the Nightingale boss in the Overlap.
+Flashlight on the chest weak spot, shotgun to the head, don't chase him when he teleports.
+Sawed-Off Shotgun code is 739. Full walkthrough on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Mulligan &amp; Thornton</h3><p>ALAN WAKE 2 — THE DEPUTIES 🚔👻
+Mulligan and Thornton keep coming back in Return 3 — because you're doing it wrong.
+Burn all SIX darkness nodes with your flashlight first. THEN they stay dead.
+Full boss guide on the site now. How many times did they get you before you figured it out?</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Return 5 / Old Gods</h3><p>ALAN WAKE 2 — RETURN 5: OLD GODS 🎸👵
+Valhalla Nursing Home. Cynthia Weaver. The floor-is-lava boss fight.
+Security room code is 170823, Hunting Rifle is behind Reception, and the Bolt Cutters are in the light-switch puzzle room.
+Full walkthrough on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Room 665 code</h3><p>ALAN WAKE 2 — ROOM 665 🔑🏨
+Stuck outside the Oceanview Hotel? The code is 2550 — the price of the Oceanview Cocktail on the Mirror Peak bar menu.
+Grab the Double-Barrel Shotgun from the bar first. Then the whole hotel is a Plot Board puzzle.
+Full Initiation 5 walkthrough on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>We Sing musical</h3><p>ALAN WAKE 2 — WE SING 🎵🎭
+Yes, the musical chapter is real. Yes, Herald of Darkness slaps. Yes, you still have to fight the whole studio while it plays.
+Flare Gun is on the desk — don't miss it.
+Full Initiation 4 walkthrough on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Scratch final fight</h3><p>ALAN WAKE 2 — SCRATCH, THE FINAL FIGHT 🔦💡
+You can't kill him with bullets. Shoot him until Estevez stuns him, crank the two light pylons, then RUN INTO THE CELL.
+That's the whole fight. Full Return 7 walkthrough on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Cult stashes</h3><p>ALAN WAKE 2 — ALL 22 CULT STASHES 🗝️📦
+Every code, every key, every memory puzzle — in one table.
+658, 527, 147, 496, 177, 697, 542, 146… and the Crossbow and two inventory upgrades hiding inside them.
+Full stash guide on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Nursery rhymes</h3><p>ALAN WAKE 2 — ALL 17 NURSERY RHYMES 🪆🌙
+13 dolls, 17 rhymes, 17 charms — and the final rhyme gives you a FOURTH charm slot.
+Crow on the sun. Hero on the boat. Wolf on the tree. Every placement solved.
+Full rhyme guide on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Lunchboxes</h3><p>ALAN WAKE 2 — ALL 21 LUNCHBOXES 🍱🔦
+Alex Casey lunchboxes = manuscript fragments = weapon upgrades for Saga.
+8 in Cauldron Lake, 6 in Watery, 7 in Bright Falls. Follow the dreamcatchers and painted stones.
+Full locations on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Night Springs DLC</h3><p>ALAN WAKE 2 DLC — NIGHT SPRINGS 📺✨
+Three what-if episodes: a waitress saving her Writer, Jesse Faden in Coffee World, and Tim Breaker across the multiverse.
+Coffee World gate code is 238. Full DLC guide on the site now.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Lake House DLC</h3><p>ALAN WAKE 2 DLC — THE LAKE HOUSE 🏠🎨
+Play as Estevez in the FBC station on Cauldron Lake. The Paint is the new darkness. The Black Rock Launcher is the answer.
+Marmont's PC code: 071838. Full DLC walkthrough on the site now.</p><button class="copy-btn">Copy post</button></div>
+  </div>
+
+  <h2>Quick Answers</h2>
+  <details><summary>What is the Oceanview Hotel door code?</summary><p><code>2550</code> — the price of the Oceanview Cocktail on the Mirror Peak bar menu. Find the bar on the rooftops, Light Shift your way in, grab the Double-Barrelled Shotgun, read the menu, then punch 2550 into the hotel keypad. A couple of early guides misprinted it as 2250 — 2550 is correct.</p></details>
+  <details><summary>When is the Point of No Return?</summary><p>There are two. Saga's is at the end of Return 6: Scratch — when you tell Estevez the plan, the game warns you. Alan's is at the end of Initiation 8: Zane's Film. Do all collectible cleanup before either one. The game warns you both times, so you can't stumble into them blind.</p></details>
+  <details><summary>What collectibles are missable?</summary><p>Only five things in the whole game are truly missable: 1 Koskela Brothers commercial (Return 1, on a TV in Bright Falls) and 4 Writer's Journey videos (Initiation 4: We Sing, Initiation 5: Room 665, Initiation 7: Masks, Initiation 8: Zane's Film). Everything else can be grabbed before the Points of No Return.</p></details>
+  <details><summary>How do I beat Scratch in the final fight?</summary><p>On the beach in Return 7: shoot him until Estevez's spotlight stuns him, then hold the crank on one of the two light pylons until it clicks into place. It takes about two stuns per pylon. When both pylons aim at the containment cell, run inside it. He can't be killed with bullets — the lights do the work.</p></details>
+  <details><summary>How many Words of Power are there — 27 or 28?</summary><p>Most guides (Destructoid, GameSpot) count 27: 17 in Initiation 2, 7 in Initiation 5, 3 in Initiation 8. PowerPyx lists 28, counting one extra glyph in Initiation 8. Either way, grab them all before Alan's Point of No Return at the end of Initiation 8.</p></details>
+  <details><summary>What's the best order to play the chapters?</summary><p>The first five chapters are forced: Return 1, Return 2, Initiation 1, Initiation 2, Initiation 3. After that, swap freely — but finish Alan's story up to Initiation 8 before starting Return 6, and the endgame flows much better.</p></details>
+  <details><summary>What is The Final Draft?</summary><p>New Game Plus, added December 2023. Same story with new manuscript pages (6 for Saga), new videos, Nightmare difficulty, and an alternate ending. You need to beat the standard game first.</p></details>
+
+  <footer>
+    <p><b>Popnshots4u · Gamers Guides.</b> This page is Alan Wake 2 in dark red &amp; black, with FBI blue for Saga's chapters — so it never gets mixed up with the other guides in the set.</p>
+    <p>Guide covers the base game (19 chapters) plus the Night Springs and The Lake House expansions. Codes and puzzle solutions were checked against published walkthroughs (PowerPyx, Destructoid, GameSpot, GameFAQs, TheGamer, GamesRadar); anything that couldn't be verified in text guides is marked <b>unverified</b> on this page rather than guessed. The two Cult Stash symbol combos marked unverified are image-only in every guide checked — read the hint on the stash itself in-game.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var maps = Array.prototype.slice.call(document.querySelectorAll('.map'));
+  var q = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var active = 'all';
+  function apply(){
+    var term = (q.value || '').toLowerCase().trim();
+    var shown = 0;
+    maps.forEach(function(m){
+      var catOk = active === 'all' || m.getAttribute('data-cat').split(' ').indexOf(active) !== -1;
+      var text = (m.textContent + ' ' + (m.getAttribute('data-search') || '')).toLowerCase();
+      var qOk = !term || text.indexOf(term) !== -1;
+      var show = catOk && qOk;
+      m.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    empty.classList.toggle('hidden', shown !== 0);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      active = c.getAttribute('data-filter');
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+
+  document.querySelectorAll('.post').forEach(function(post){
+    var btn = post.querySelector('.copy-btn');
+    var text = post.querySelector('p').textContent;
+    btn.addEventListener('click', function(){
+      function done(){
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = 'Copy post'; btn.classList.remove('done'); }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e) { btn.textContent = 'Select the text above to copy'; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

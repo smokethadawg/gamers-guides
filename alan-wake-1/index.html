@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Complete Alan Wake 1 Walkthrough — Every Episode, Boss &amp; Collectible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#E8EFE2; --bg2:#DCE5D3; --panel:#F6F9F1; --panel2:#FFFFFF;
+    --ink:#1B2A1C; --muted:#5A6854; --line:#C2CDB6;
+    --olive:#2E5233; --olive-d:#1E3A23; --olive-x:#122619;
+    --gold:#B98A00; --gold-bright:#E8B400; --gold-soft:#F6EBC4;
+    --red:#8B2E2E; --teal:#2F5D5A;
+    --shadow:0 10px 30px rgba(18,38,25,.14);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101A12; --bg2:#16241A; --panel:#1C2A1F; --panel2:#202F23;
+      --ink:#E9F0E3; --muted:#AAB8A4; --line:#31402F;
+      --olive:#6FA368; --olive-d:#8FBE88; --olive-x:#0B130C;
+      --gold:#E8B400; --gold-bright:#F5C921; --gold-soft:#332F14;
+      --red:#D07A7A; --teal:#7AB8B2;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55;font-size:16px}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--olive-d)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px 56px}
+
+  /* HERO */
+  .hero{background:var(--olive-x);color:#E9F0E3;margin:0 -18px;padding:0;position:relative;overflow:hidden}
+  .hero-inner{max-width:1080px;margin:0 auto;padding:34px 18px 28px;position:relative;z-index:1}
+  .hero::after{content:"WAKE";position:absolute;right:-10px;top:-28px;font-family:"Oswald",sans-serif;font-weight:700;font-size:190px;line-height:1;color:rgba(232,180,0,.13);letter-spacing:-.02em;pointer-events:none}
+  .stamp{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gold-bright);color:var(--gold-bright);font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;padding:6px 12px;border-radius:4px}
+  .stamp::before{content:"";width:8px;height:8px;background:var(--gold-bright);border-radius:50%}
+  h1{font-family:"Oswald",sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.01em;font-size:clamp(2.4rem,7vw,4.4rem);margin:16px 0 6px;color:#fff}
+  h1 span{color:var(--gold-bright)}
+  .hero-sub{font-family:"Barlow Condensed",sans-serif;font-size:clamp(1.15rem,3vw,1.5rem);letter-spacing:.06em;text-transform:uppercase;color:#C9D4BF;margin:0 0 14px}
+  .hero p.lede{max-width:680px;color:#D8E2D0;font-size:1.02rem;margin:0 0 20px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:680px}
+  .stat{border:1px solid rgba(233,240,227,.22);border-top:3px solid var(--gold-bright);padding:10px 12px;background:rgba(255,255,255,.04)}
+  .stat b{display:block;font-family:"Oswald",sans-serif;font-size:1.55rem;line-height:1;color:#fff}
+  .stat span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#AAB8A4;font-weight:600}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* NAV */
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--olive);padding:10px 0;margin-bottom:22px}
+  .toolbar-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .chip{appearance:none;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-family:"Barlow",sans-serif;font-weight:600;font-size:.9rem;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px}
+  .chip[aria-pressed="true"]{background:var(--olive);border-color:var(--olive);color:#fff}
+  .chip:focus-visible,.copy-btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold-bright);outline-offset:2px}
+  .search{flex:1 1 180px;min-width:160px}
+  .search input{width:100%;padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--ink);font:inherit;font-size:.95rem;min-height:40px}
+
+  h2{font-family:"Oswald",sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2rem);letter-spacing:.02em;margin:38px 0 4px;display:flex;align-items:center;gap:12px}
+  h2::before{content:"";width:10px;height:26px;background:var(--gold-bright);flex:none}
+  .section-note{color:var(--muted);margin:0 0 16px;max-width:720px}
+  h3{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 8px;font-size:1.05rem}
+  .card p,.card li{font-size:.96rem}
+  .card ul{margin:8px 0 0;padding-left:19px}
+  .card li{margin:5px 0}
+
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:.94rem}
+  th{font-family:"Barlow Condensed",sans-serif;letter-spacing:.07em;text-transform:uppercase;text-align:left;background:var(--olive);color:#fff;padding:10px 12px;font-size:.9rem}
+  td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+  td:first-child{font-weight:700;white-space:nowrap}
+  .table-scroll{overflow-x:auto;border-radius:var(--radius)}
+  @media(max-width:640px){
+    .table-scroll table{min-width:0}
+    .table-scroll thead{display:none}
+    .table-scroll tr{display:block;border-top:1px solid var(--line);padding:8px 0}
+    .table-scroll td{display:block;border-top:none;padding:4px 12px;white-space:normal}
+    .table-scroll td:first-child{font-family:"Oswald",sans-serif;text-transform:uppercase}
+  }
+
+  /* MAP CARDS */
+  .map{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin-bottom:18px}
+  .map-head{display:flex;gap:0;flex-wrap:wrap}
+  .map-badge{flex:none;width:108px;min-height:108px;background:var(--olive-d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px}
+  .map-badge .abbr{font-family:"Oswald",sans-serif;font-weight:700;font-size:1.7rem;line-height:1}
+  .map-badge .pack{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);margin-top:6px;font-weight:700}
+  @media(prefers-color-scheme:dark){.map-badge{background:#243A28}}
+  .map-title{flex:1 1 260px;padding:16px 18px 8px}
+  .map-title h3{margin:0;font-size:1.45rem;line-height:1.1}
+  .map-title .setting{color:var(--muted);font-weight:600;margin:4px 0 0}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 14px 18px;margin-left:108px}
+  @media(max-width:560px){.tags{margin-left:0}.map-badge{width:84px;min-height:84px}.map-badge .abbr{font-size:1.3rem}}
+  .tag{font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);background:var(--bg2);padding:4px 9px;border-radius:999px}
+  .tag.gold{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+  .tag.red{border-color:var(--red);color:var(--red)}
+  .map-body{padding:0 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:720px){.map-body{grid-template-columns:1fr}}
+  .block h4{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:.92rem;margin:0 0 6px;color:var(--olive-d);border-bottom:2px solid var(--gold-bright);display:inline-block;padding-bottom:2px}
+  .block p,.block li{font-size:.94rem}
+  .block ul,.block ol{margin:6px 0 0;padding-left:19px}
+  .block li{margin:4px 0}
+  .block.full{grid-column:1/-1}
+  .ee{background:var(--bg2);border-radius:10px;padding:12px 14px}
+  .ee h4{color:var(--ink)}
+  .tip{border-left:4px solid var(--gold-bright);background:var(--gold-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:.94rem}
+  .tip b{text-transform:uppercase;letter-spacing:.05em;font-size:.8rem}
+
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:1.02rem}
+  details p,details li{font-size:.95rem}
+  details ul{padding-left:19px}
+
+  .post{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px}
+  .post h3{margin:0 0 6px;font-size:1rem}
+  .post p{white-space:pre-line;font-size:.94rem;color:var(--muted);margin:0 0 12px}
+  .copy-btn{appearance:none;border:none;background:var(--olive);color:#fff;font-weight:700;font-family:"Barlow",sans-serif;padding:10px 18px;border-radius:8px;cursor:pointer;min-height:42px;font-size:.92rem}
+  .copy-btn.done{background:var(--gold);color:#1A1A10}
+  .hidden{display:none !important}
+  .empty{padding:22px;text-align:center;color:var(--muted);font-weight:600;border:1.5px dashed var(--line);border-radius:var(--radius)}
+  footer{margin-top:44px;border-top:2px solid var(--olive);padding-top:16px;color:var(--muted);font-size:.88rem}
+  .kbd{font-weight:700;background:var(--bg2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-size:.88em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="stamp">Popnshots4u · Gamers Guides</span>
+      <h1>Alan Wake 1<br><span>Complete Walkthrough</span></h1>
+      <p class="hero-sub">The 2010 original · Remastered · Remedy</p>
+      <p class="lede">Every episode of Alan Wake (2010) and the Remastered version, objective by objective: how to fight with light, every boss, every puzzle and set piece, both DLC episodes, and all 106 manuscript pages, 100 coffee thermoses, and every other collectible. Bright Falls is dark, the Taken are coming, and your flashlight is your best friend.</p>
+      <div class="stats">
+        <div class="stat"><b>6</b><span>Episodes covered</span></div>
+        <div class="stat"><b>106</b><span>Manuscript pages</span></div>
+        <div class="stat"><b>100</b><span>Coffee thermoses</span></div>
+        <div class="stat"><b>2</b><span>DLC episodes</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Filter the guide">
+    <div class="toolbar-row">
+      <button class="chip" data-filter="all" aria-pressed="true">Everything</button>
+      <button class="chip" data-filter="early" aria-pressed="false">Episodes 1–3</button>
+      <button class="chip" data-filter="late" aria-pressed="false">Episodes 4–6</button>
+      <button class="chip" data-filter="boss" aria-pressed="false">Bosses</button>
+      <button class="chip" data-filter="dlc" aria-pressed="false">DLC</button>
+      <div class="search"><input id="q" type="search" placeholder="Search an episode, boss, or puzzle…" aria-label="Search the guide"></div>
+    </div>
+  </nav>
+
+  <h2>Start Here — Fight With Light</h2>
+  <p class="section-note">Everything in Alan Wake runs on one rule: light strips the darkness, guns finish the job. Learn this section and the whole game clicks.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>The two-step kill</h3>
+      <ul>
+        <li><b>Step 1 — burn:</b> Aim your flashlight at a Taken and hold the boost (LT on Xbox / right mouse on PC). A glowing ring shrinks around them as the darkness burns off. When the ring pops and they flash white, the shield is gone.</li>
+        <li><b>Step 2 — shoot:</b> Only then do bullets do anything. Shooting a shielded Taken wastes ammo — the bullets just spark off the dark.</li>
+        <li><b>Boost drains the battery.</b> Tap <span class="kbd">Y</span> to swap in a fresh battery. A standard flashlight recharges slowly on its own; the boost is what eats the charge. Heavy-duty flashlights and lanterns have a bigger, brighter beam.</li>
+        <li><b>Light alone kills some things outright:</b> flocks of birds, possessed objects, and poltergeist junk die from the flashlight — no bullets needed.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Dodge, sprint &amp; staying alive</h3>
+      <ul>
+        <li><b>Dodge:</b> tap <span class="kbd">LB</span> while moving in a direction (Shift + direction on PC). Time it right as a Taken swings and the game drops into slow motion — that's your window to burn and shoot.</li>
+        <li><b>Sprint:</b> hold <span class="kbd">LB</span>. Alan can only sprint about 8–10 seconds before he's winded and needs roughly 10 seconds to recover. Don't sprint everywhere — save it for escapes.</li>
+        <li><b>Health doesn't refill fast.</b> It creeps back slowly (about a minute and a half to full) — or refills fast under a safe haven light. Standing in the light is the real heal.</li>
+        <li><b>Safe havens are life.</b> Streetlights, floodlights, and lit porches are checkpoints that fully heal you and that Taken cannot enter. When a fight goes bad, run to the light, not away from it.</li>
+        <li><b>Generators:</b> press <span class="kbd">B</span> at one, then tap <span class="kbd">A</span> each time the needle hits the green zone to fire it up and light a haven.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Flares, flashbangs &amp; the flare gun</h3>
+      <ul>
+        <li><b>Flares</b> (<span class="kbd">RB</span>): light one and hold it — Taken won't come near the flame. Great for walking through a crowd or buying time to reload. Dropped flares also light a small safe zone.</li>
+        <li><b>Flashbangs</b> (<span class="kbd">RB</span>, switch with the D-pad): one bang strips the darkness off every Taken in the blast and can kill weaker ones outright. Save them for groups of three or more.</li>
+        <li><b>Flare gun:</b> one shot kills almost any normal Taken and clears a whole group if they're clustered. It's rare ammo — save it for heavies, chainsaw Taken, and "oh no" moments, not single stragglers.</li>
+        <li><b>When to run:</b> Alan loses his weapons between chapters anyway, so don't hoard. But if you're low on ammo and batteries, running to the next light is almost always the right call — the game gives you fresh supplies at the next haven.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Ammo &amp; battery management</h3>
+      <ul>
+        <li><b>Revolver first:</b> it's your workhorse. One or two body shots after the burn drops a standard Taken. Headshots help but aren't required.</li>
+        <li><b>Shotgun:</b> close range, deletes groups once their shields are down. Best gun in the game for heavies.</li>
+        <li><b>Hunting rifle:</b> long range, huge damage. Best for picking off Taken at a distance and for the big guys — two or three shots after the burn.</li>
+        <li><b>Check every supply box.</b> Red emergency cabinets, yellow supply chests, and ammo crates are everywhere. Chests are marked by yellow paint arrows — shine your flashlight around to spot them.</li>
+        <li><b>You lose your kit between chapters.</b> Alan keeps finding ways to drop everything. Spend your flares and flare gun ammo freely — you won't keep them.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 style="margin-top:30px">The Taken — Know What You're Fighting</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Enemy</th><th>How it fights</th><th>How to kill it</th></tr></thead>
+    <tbody>
+      <tr><td>Standard Taken</td><td>Shambles at you and swings an axe, sickle, or shovel. Tracksuit Taken are the weakest; logging and construction Taken are tougher.</td><td>Burn the shield, 1–2 revolver shots. Flare gun one-shots them.</td></tr>
+      <tr><td>Fast Taken</td><td>Sprints, dodges around, and throws sickles and axes from range. Shows up from Episode 2 on.</td><td>Don't chase — let it come to you, burn it mid-run, and shoot while it's closing. Flashbangs stop the throwing.</td></tr>
+      <tr><td>Big / Heavy Taken</td><td>Slow, huge, takes a lot of punishment. Hits like a truck up close.</td><td>Flare gun, shotgun up close, or hunting rifle at range. Keep moving — never let one corner you.</td></tr>
+      <tr><td>Chainsaw Taken</td><td>Charges with a chainsaw. One of the scariest regular enemies in the game.</td><td>Flare to push it back, burn fast, shotgun. Or one flare gun round and it's done.</td></tr>
+      <tr><td>Birds</td><td>Flocks swarm you and peck you down. They come in waves and block your view.</td><td>Light alone — sweep the flashlight across the flock, or pop a flare and walk through. Never waste bullets on birds.</td></tr>
+      <tr><td>Possessed objects &amp; vehicles</td><td>Cars, bulldozers, trains, and junk fly or charge at you. They telegraph with a shudder and a dark glow.</td><td>Flashlight burn only — keep the beam on them until they dissolve. Dodge sideways, never backwards in a straight line.</td></tr>
+      <tr><td>Poltergeist objects</td><td>Everyday objects — barrels, tires, TVs — float up and hurl themselves at you, often in ambushes.</td><td>Burn them with the flashlight before they launch. A flare on the ground keeps them off you while you pick them off.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>The Episodes</h2>
+  <p class="section-note">In play order. Each card has the objectives in order, the fights to watch for, the puzzle or set piece, and the collectible counts for that episode. Use the filters above to jump around.</p>
+
+  <div id="maps">
+
+  <!-- EPISODE 1 -->
+  <article class="map" data-cat="early" data-search="episode 1 nightmare dream lighthouse hitchhiker tornado stucky gas station lumber yard logging">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">EP 1</span><span class="pack">Nightmare</span></div>
+      <div class="map-title"><h3>Episode 1 — Nightmare</h3><p class="setting">The dream, Diver's Isle, the lumber yard &amp; the gas station</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Boss: Carl Stucky</span><span class="tag">First flare gun</span><span class="tag">Difficulty: Easy</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives in order</h4><ol><li><b>A Writer's Dream:</b> Get to the lighthouse. The hitchhiker Taken teaches you the burn-then-shoot loop; the tornado chases you to the lighthouse door.</li><li><b>Welcome to Bright Falls:</b> Drive to Diver's Isle with Alice. Get the power on at the cabin — fire up the generator in the shed, then flip the lights inside.</li><li><b>Waking Up to a Nightmare:</b> After the crash, get back to the cabin, then push through the lumber yard and logging site to the gas station.</li></ol></div>
+      <div class="block"><h4>Fights to watch for</h4><ul><li><b>The hitchhiker</b> in the dream is the tutorial kill — burn, then shoot.</li><li><b>The logging site gauntlet</b> throws respawning Taken at you in a tight area. Don't stand still: keep moving between the lights.</li><li><b>Birds</b> attack on the way to the gas station — sweep the flashlight, don't shoot.</li><li><b>Carl Stucky boss</b> at the end — see the Bosses section below.</li></ul></div>
+      <div class="block full ee"><h4>Set pieces &amp; puzzle</h4><p><b>The tornado:</b> in the dream it chases you down the path to the lighthouse — just run, don't fight it, and keep to the path when the bridge breaks (zig-zag left and right as the boards give way). <b>The cabin power:</b> generator outside, then the breaker inside the cabin. <b>The river crossing:</b> follow the lit path and the checkpoints — the game funnels you, so just keep moving toward the next light.</p></div>
+      <div class="block full"><div class="tip"><b>Collectibles — Episode 1:</b> &nbsp;10 manuscript pages (13 with the 3 Nightmare-only pages) · 14 coffee thermoses · 2 can pyramids · 4 chests · 2 radio shows · 2 TV shows · 1 sign. Thermoses and can pyramids do <b>not</b> reappear on later playthroughs once collected — grab them now. Manuscript pages do reappear.</div></div>
+    </div>
+  </article>
+
+  <!-- EPISODE 2 -->
+  <article class="map" data-cat="early" data-search="episode 2 taken new york apartment sheriff station lovers peak rusty elderwood cable car kidnapper chainsaw bear traps">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">EP 2</span><span class="pack">Taken</span></div>
+      <div class="map-title"><h3>Episode 2 — Taken</h3><p class="setting">New York flashback, the sheriff's station, Elderwood &amp; Lovers' Peak</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Boss: Rusty &amp; the Chainsaw Taken</span><span class="tag">Driving sections</span><span class="tag">Difficulty: Medium</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives in order</h4><ol><li><b>New York, 3 years ago:</b> Go home, turn on the coffee maker, talk to Alice. Grab the two manuscript pages on Alan's desk before the lights go out.</li><li><b>Bright Falls Sheriff's Station:</b> Take the kidnapper's call — Lovers' Peak, no cops. Check the back lot for the abandoned car the kidnapper mentioned.</li><li><b>Elderwood National Park:</b> Register at the visitor center, help Rusty, then head for Lovers' Peak.</li><li><b>Lovers' Peak:</b> Ride the cable car up, meet the kidnapper at the top — the meeting goes bad and the tornado takes you both.</li><li><b>The forest back to the cabin:</b> Fight through the woods, mind the bear traps, and get back to the cabin.</li></ol></div>
+      <div class="block"><h4>Fights to watch for</h4><ul><li><b>Rusty:</b> after the Dark Presence takes him at the visitor center, he moves fast and hits hard. Burn him when he slows down to attack — don't try to outrun him in the open.</li><li><b>The strong Taken under the big tree</b> on the trail comes with two sickle-throwers. Kill the throwers first, then focus the big one.</li><li><b>The Chainsaw Taken</b> on the way back to the cabin — flare gun if you have one, otherwise flare, burn, shotgun.</li><li><b>Bear traps</b> are everywhere in the forest at night. Shine your light on the ground ahead of you — the metal glints.</li></ul></div>
+      <div class="block full ee"><h4>Set pieces</h4><p><b>The fuse box:</b> at the visitor center, Rusty sends you to check the fuse box — grab the ammo and batteries from the room right before it. <b>The cable car:</b> ride it up to Lovers' Peak; the ride itself is safe, the top is not. <b>Driving:</b> the run back to the cabin is your first real drive — the car headlights burn Taken, so just plow through them. That also counts toward running Taken over.</p></div>
+      <div class="block full"><div class="tip"><b>Collectibles — Episode 2:</b> &nbsp;22 manuscript pages (23 with the 1 Nightmare-only page) · 17 coffee thermoses · 2 can pyramids · 5 chests · 2 radio shows · 3 TV shows · 5 signs. Check the gazebo off the trail to Lovers' Peak and the picnic areas — both hide pages and thermoses.</div></div>
+    </div>
+  </article>
+
+  <!-- EPISODE 3 -->
+  <article class="map" data-cat="early" data-search="episode 3 ransom rose trailer radio station pat maine bulldozer train yard coal mine steam locomotive ghost town silver mine mirror peak">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">EP 3</span><span class="pack">Ransom</span></div>
+      <div class="map-title"><h3>Episode 3 — Ransom</h3><p class="setting">Rose's trailer, the radio station, the coal mine &amp; Mirror Peak</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Bosses: Bulldozer &amp; Steam Locomotive</span><span class="tag gold">Meet the Deadline: 30 min</span><span class="tag">Difficulty: Medium–Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives in order</h4><ol><li><b>On the Run:</b> Wake up in Rose's trailer, escape the police through the woods, and reach the radio station.</li><li><b>Radio station:</b> Talk to Pat Maine, then head for the train depot and the coal mine — that's where the kidnapper wants the manuscript.</li><li><b>Train depot &amp; coal mine:</b> Get through the train yard, survive the mine, and find out the kidnapper never shows.</li><li><b>Mirror Peak:</b> Cross the ghost town and the silver mine, ride the cable car, and reach the Mirror Peak lookout for the real meeting.</li></ol></div>
+      <div class="block"><h4>Fights to watch for</h4><ul><li><b>Police searchlights:</b> in the woods, stay out of the sweeping lights and don't linger — the cops shoot flares to find you, but the Taken are the real problem.</li><li><b>The Bulldozer</b> in the train yard — see Bosses below.</li><li><b>The Steam Locomotive</b> in the ghost town — see Bosses below.</li><li><b>The possessed bridge and railcars</b> on the way to the mine — burn the flying debris with the flashlight and keep moving.</li></ul></div>
+      <div class="block full ee"><h4>Set pieces &amp; puzzles</h4><p><b>The possessed gate:</b> on the way to the radio station, a gate is held shut by darkness and you have no flashlight yet. Follow the searchlight's wires to the generator in the shack, fire it up, then run to the searchlight and aim the beam at the gate to burn it open — be quick, the generator dies and you'll have to restart it. <b>The coal mine cart:</b> a mine cart gets possessed and charges you — burn it with the flashlight immediately. Later, a railcar full of raging objects has to be dealt with: climb on the roof, open the hatch, and drop a grenade in. <b>Mirror Peak:</b> there is no mirror maze puzzle in Alan Wake 1 — "Mirror Peak" is the lookout at the end of the episode. Ride the cable car up, fight through the mountain ruins, and reach the lookout where the kidnapper is waiting. <b>Meet the Deadline:</b> the whole nighttime Mirror Peak section has a 30-minute timer for the achievement — skip collectibles on your first run and come back for them later.</p></div>
+      <div class="block full"><div class="tip"><b>Collectibles — Episode 3:</b> &nbsp;22 manuscript pages (25 with the 3 Nightmare-only pages) · 20 coffee thermoses · 2 can pyramids · 5 chests · 5 radio shows · 3 TV shows · 3 signs. The radio station itself auto-plays a radio show when you walk in — don't skip it.</div></div>
+    </div>
+  </article>
+
+  <!-- EPISODE 4 -->
+  <article class="map" data-cat="late" data-search="episode 4 the truth cauldron lake lodge hartman anderson farm old gods asgard stage defense hedge maze barry">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">EP 4</span><span class="pack">The Truth</span></div>
+      <div class="map-title"><h3>Episode 4 — The Truth</h3><p class="setting">Cauldron Lake Lodge, the hedge maze &amp; the Anderson Farm</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Boss: Stage Defense</span><span class="tag">Old Gods of Asgard</span><span class="tag">Difficulty: Medium</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives in order</h4><ol><li><b>Cauldron Lake Lodge:</b> Wake up in Hartman's clinic. Find Barry, get the manuscript from Hartman's office, and escape as the Dark Presence invades the lodge.</li><li><b>The grounds:</b> Fight through the hedge maze and the lodge gardens back to Barry and the car.</li><li><b>The Anderson Farm:</b> Survive the rockslide, make your way to the farm on foot, and find Tor and Odin Anderson — the Old Gods of Asgard.</li><li><b>The Night It All Began:</b> The missing week plays out in a flashback — this is what really happened the night Alice vanished.</li></ol></div>
+      <div class="block"><h4>Fights to watch for</h4><ul><li><b>The orderly</b> in the lodge gardens is a heavy Taken — use the pagoda light as your anchor and don't let him back you into the maze walls.</li><li><b>The stage defense:</b> at the farm, you defend the Andersons' stage from several waves of Taken. See Bosses below.</li><li><b>The mine on the way to the farm:</b> a movable overhead light on a wheel — swing it over the gates to burn them open, then start the generator. Lure the Taken away from the generator first, then sprint to it.</li><li><b>Bear traps again</b> on the path to the farm — light on the ground, always.</li></ul></div>
+      <div class="block full ee"><h4>Set pieces</h4><p><b>The hedge maze:</b> follow the lit path and the manuscript pages — the maze is linear, not a real maze, so keep pushing forward and use the pagoda as a landmark. <b>Hartman's office:</b> the manuscript is in his office; getting there means going through the lodge while the Dark Presence is tearing it apart. <b>The farm:</b> after the stage defense, explore the barns and the farmhouse — the Andersons' song about the Lady of the Light points you to Cynthia Weaver, and that's the whole next episode.</p></div>
+      <div class="block full"><div class="tip"><b>Collectibles — Episode 4:</b> &nbsp;19 manuscript pages (20 with the 1 Nightmare-only page) · 18 coffee thermoses · 2 can pyramids · 4 chests · 2 radio shows · 3 TV shows · 5 signs. In the Remastered version, the lodge TV also has two extra Night Springs episodes that count toward a separate achievement — watch them while you're there.</div></div>
+    </div>
+  </article>
+
+  <!-- EPISODE 5 -->
+  <article class="map" data-cat="late" data-search="episode 5 the clicker bright falls town sarah breaker helicopter transformer yard kill switch dam well-lit room cynthia weaver">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">EP 5</span><span class="pack">The Clicker</span></div>
+      <div class="map-title"><h3>Episode 5 — The Clicker</h3><p class="setting">Bright Falls at night, the transformer yard, the dam &amp; the Well-Lit Room</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">Get the Clicker</span><span class="tag">No-death section</span><span class="tag">Difficulty: Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives in order</h4><ol><li><b>Night Life in Bright Falls:</b> Get out of the sheriff's station cell, follow Sarah through the town, and get to the helicopter.</li><li><b>Bright Falls Light &amp; Power:</b> Get the helicopter key, cut the power at the transformer yard, cross the swing bridge, and reach the dam.</li><li><b>The dam:</b> Get inside, ride the elevator up, and follow Cynthia Weaver to the Well-Lit Room.</li><li><b>The Well-Lit Room:</b> Take the Clicker. This is the weapon that can end the Dark Presence.</li></ol></div>
+      <div class="block"><h4>Fights to watch for</h4><ul><li><b>Nightingale gets taken</b> right in front of you at the station — the Dark Presence snatches him mid-argument. That's your cue to move.</li><li><b>The town streets</b> are the densest combat in the game — heavies, fast Taken, and birds, all at once. Use the storefront lights and Sarah's position as anchors.</li><li><b>The transformer yard:</b> two heavies in an enclosed area, then a chainsaw Taken on the stairs. Flare gun the chainsaw guy if you have the ammo.</li><li><b>An Idyllic Small Town:</b> the whole first section of this episode has a no-death achievement — don't die or reload a checkpoint. Play it safe, use flares, and run when you can.</li></ul></div>
+      <div class="block full ee"><h4>Set pieces &amp; puzzles</h4><p><b>The gate controls:</b> outside the station the gate is jammed — go over the rooftops to find a way to open it. <b>The helicopter key:</b> Sarah fixes the fuse box while you fetch the key from the clerk's office. <b>The kill switch:</b> in the transformer yard, press the green switch to cut the power — that's the Gatekeeper moment, and it opens the way across the swing bridge. <b>The dam:</b> the elevator to the top is the last stretch; the Dark Presence throws everything it has at you on the way up. Inside the dam, follow Cynthia — she knows the way to the Well-Lit Room, and the room itself is the safest place in the game.</p></div>
+      <div class="block full"><div class="tip"><b>Collectibles — Episode 5:</b> &nbsp;12 manuscript pages (15 with the 3 Nightmare-only pages) · 20 coffee thermoses · 2 can pyramids · 7 chests · 0 radio shows · 2 TV shows · 7 signs. Episode 5 has the most chests of any episode — check the town hall upper floor, the bookshop back lot, and the transformer yard.</div></div>
+    </div>
+  </article>
+
+  <!-- EPISODE 6 -->
+  <article class="map" data-cat="late" data-search="episode 6 departure cauldron lake majestic motel larsens auto salvage mine cart dark place zane tornado final battle">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">EP 6</span><span class="pack">Departure</span></div>
+      <div class="map-title"><h3>Episode 6 — Departure</h3><p class="setting">The drive to Cauldron Lake, the mining settlement &amp; the Dark Place</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Final Boss: The Dark Presence</span><span class="tag gold">Gunless Wonder</span><span class="tag">Difficulty: Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives in order</h4><ol><li><b>The apartment, 2 years ago:</b> Grab your sunglasses from the bedside cabinet and painkillers from the bathroom, then watch the Harry Garrett Show interview on TV.</li><li><b>On the Road to Cauldron Lake:</b> Drive to the lake. Stop at the Majestic Motel, push through Larsen's Auto Salvage, and cross the abandoned mining settlement.</li><li><b>The Dark Place:</b> Follow Thomas Zane's light through the darkness, survive the tornado, and reach the cabin on the island.</li><li><b>The ending:</b> Use the Clicker, rewrite the ending, and trade places with Alice.</li></ol></div>
+      <div class="block"><h4>Fights to watch for</h4><ul><li><b>Gunless Wonder:</b> the whole driving section has an achievement for finishing it without firing a weapon. Flares and flashbangs are fine — use them, and run past the rest.</li><li><b>The possessed logging machinery</b> on the bridge — dodge side to side, burn it with the flashlight, don't stand in the middle of the road.</li><li><b>The monster truck</b> on the lake road is possessed — burn it with your headlights or your flashlight, don't try to shoot it.</li><li><b>The Dark Place waves:</b> the final stretch is wave after wave of Taken in the dark. Save your flare gun ammo and flashbangs for this.</li></ul></div>
+      <div class="block full ee"><h4>Set pieces &amp; puzzles</h4><p><b>The mine cart:</b> in the mining settlement, move the mine cart blocking the building, then later ride the cart along the elevated track — it carries you across a gap you can't cross on foot. <b>The tornado:</b> it tears through the settlement and again in the Dark Place — you can't fight it, just keep moving toward the light and don't stop to fight. <b>Thomas Zane:</b> the diver in the old-fashioned diving suit is Zane, and his lamp is your guide through the Dark Place. Stay in his light and follow where it points. <b>The final fight:</b> see Bosses below.</p></div>
+      <div class="block full"><div class="tip"><b>Collectibles — Episode 6:</b> &nbsp;6 manuscript pages (10 with the 4 Nightmare-only pages) · 11 coffee thermoses · 2 can pyramids · 5 chests · 0 radio shows · 1 TV show · 4 signs. The apartment TV is the last TV show — watch the interview and the Couch Potato achievement pops.</div></div>
+    </div>
+  </article>
+
+  </div>
+  <div id="empty" class="empty hidden">Nothing matches that search — try an episode name, a boss, or a place like "Mirror Peak" or "dam".</div>
+
+  <h2>Bosses</h2>
+  <p class="section-note">Alan Wake doesn't have many traditional bosses — it has set-piece fights where the rules change. These are the ones that kill the most players.</p>
+
+  <div id="bosses">
+
+  <article class="map" data-cat="boss" data-search="stucky boss carl stucky gas station lumber yard axe">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">STUCKY</span><span class="pack">Episode 1</span></div>
+      <div class="map-title"><h3>Carl Stucky</h3><p class="setting">The logging site, Episode 1 · Your first real boss</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Boss</span><span class="tag">Melee + teleports</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How the fight works</h4><p>Stucky — the gas station owner — is Taken, and he comes at you with an axe in the logging area. He vanishes and reappears around you, so the fight is about staying calm and not getting surrounded by the lesser Taken that spawn with him.</p></div>
+      <div class="block"><h4>How to beat him</h4><ul><li>Kill the lesser Taken first, or they'll pin you while Stucky closes in.</li><li>When Stucky appears, burn him with the boosted flashlight, then hit him with the revolver or shotgun. He takes several cycles.</li><li>Dodge (<span class="kbd">LB</span>) sideways the moment he raises the axe — the slow-motion window is your cue to burn and shoot.</li><li>A flare on the ground keeps him at bay while you reload and reposition.</li></ul></div>
+    </div>
+  </article>
+
+  <article class="map" data-cat="boss" data-search="bulldozer boss train yard episode 3 heavy metal">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">DOZER</span><span class="pack">Episode 3</span></div>
+      <div class="map-title"><h3>The Bulldozer</h3><p class="setting">The train yard, Episode 3 · A possessed machine that charges you</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Boss</span><span class="tag gold">Heavy Metal trophy</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How the fight works</h4><p>Drop into the train yard and a possessed bulldozer wakes up and charges at you. It telegraphs with a shudder and a dark glow, then comes straight at you. Taken spawn in with it.</p></div>
+      <div class="block"><h4>How to beat it</h4><ul><li>Dodge sideways, never straight back — it charges in a line, so a side-step ruins its run.</li><li>Burn it with your flashlight between charges. Searchlights and floodlights in the yard help if you can lure it through them.</li><li>You can also just survive: activate the gate and stay alive until it opens, and the fight ends without destroying the dozer. But destroying it is what earns the Heavy Metal trophy, so fight it if you can.</li><li>Deal with the Taken first when the dozer is winding up — they hit harder than the machine does if you ignore them.</li></ul></div>
+    </div>
+  </article>
+
+  <article class="map" data-cat="boss" data-search="steam locomotive iron horse ghost town episode 3 boiler cab">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">TRAIN</span><span class="pack">Episode 3</span></div>
+      <div class="map-title"><h3>The Steam Locomotive</h3><p class="setting">The ghost town, Episode 3 · The old train splits into two poltergeists</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Boss</span><span class="tag gold">Iron Horse trophy</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How the fight works</h4><p>The rusted steam locomotive in the ghost town breaks apart — the boiler and the cab rise up and fly at you as two separate poltergeists. You have to destroy the boiler first, then the cab. It takes roughly five batteries' worth of focused light to burn both down.</p></div>
+      <div class="block"><h4>How to beat it</h4><ul><li>Keep mobile and use the trees and buildings as cover — the flying parts track you, but they can't hit what they can't reach.</li><li>Focus the beam on the boiler until it dissolves, then switch to the cab. Don't split your light between them.</li><li>Bring full batteries into this fight. If you're low, there's a supply cache nearby — grab it before you approach the train.</li><li>You can also dodge the whole thing: grab the key and get into the cabin without getting killed by the poltergeists. But the Iron Horse trophy is only for destroying it.</li></ul></div>
+    </div>
+  </article>
+
+  <article class="map" data-cat="boss" data-search="anderson farm stage defense old gods asgard child of the elder god waves episode 4">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">STAGE</span><span class="pack">Episode 4</span></div>
+      <div class="map-title"><h3>The Anderson Farm Stage Defense</h3><p class="setting">The Anderson Farm, Episode 4 · Hold the stage against the waves</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Boss</span><span class="tag gold">Child of the Elder God trophy</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How the fight works</h4><p>As you approach the Anderson Farm, you end up defending the brothers' outdoor stage from several waves of Taken. The stage lights are your friend — the fight is about holding position, not running around the farm.</p></div>
+      <div class="block"><h4>How to beat it</h4><ul><li>Stay on or near the stage. The lights there burn Taken and give you a safe anchor.</li><li>Shotgun is king here — the waves come close and in groups. Burn a group with a flashbang, then sweep with the shotgun.</li><li>Keep your health out of the danger zone for the whole sequence to earn the Child of the Elder God trophy — if your health drops into the red, the trophy is gone for that run. Play safe, use flares, and fall back to the stage light to heal.</li><li>Don't chase stragglers into the dark between waves. Let them come to the stage.</li></ul></div>
+    </div>
+  </article>
+
+  <article class="map" data-cat="boss" data-search="tornado thomas zane dark place diver light episode 6 whirlwind">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">TORNADO</span><span class="pack">Episode 6</span></div>
+      <div class="map-title"><h3>The Tornado &amp; Thomas Zane</h3><p class="setting">The Dark Place, Episode 6 · You can't fight a tornado — run</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Boss</span><span class="tag">Chase sequence</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How the sequence works</h4><p>In the Dark Place, the Dark Presence sends a tornado after you — it tears through the mining settlement and chases you across the dark landscape. Thomas Zane appears as a diver in an old-fashioned diving suit, carrying a lamp. His light is the only safe path forward.</p></div>
+      <div class="block"><h4>How to survive it</h4><ul><li>Don't stop to fight. The tornado can't be burned or shot — the only answer is to keep moving toward Zane's light.</li><li>Follow the lamp, not your compass. Zane's light marks the route; everything else is dark and wrong.</li><li>Dodge the debris the tornado throws — it hurls cars, machinery, and chunks of the world at you. Side-step, don't backpedal.</li><li>When you reach a lit area, catch your breath and reload — the tornado gives you a moment before the next push.</li></ul></div>
+    </div>
+  </article>
+
+  <article class="map" data-cat="boss" data-search="final battle dark presence barbara jagger clicker ending episode 6">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">FINAL</span><span class="pack">Episode 6</span></div>
+      <div class="map-title"><h3>The Dark Presence — Final Fight</h3><p class="setting">The cabin on the island, Episode 6 · The last thing between you and Alice</p></div>
+    </div>
+    <div class="tags"><span class="tag red">Final Boss</span><span class="tag gold">Use the Clicker</span></div>
+    <div class="map-body">
+      <div class="block"><h4>How the fight works</h4><p>The Dark Presence — wearing the form of Barbara Jagger — throws wave after wave of Taken at you in the dark around the cabin, then comes at you herself. Her form is shielded by darkness like any Taken, only far thicker. You have to burn the darkness off her with the boosted flashlight, gun down the Taken she sends, and use the Clicker when the moment comes.</p></div>
+      <div class="block"><h4>How to beat her</h4><ul><li>Save your best ammo for this fight. Go in with flare gun rounds, flashbangs, and full batteries — the waves before the final push will eat whatever you bring.</li><li>Burn her shield with the boosted flashlight in long, steady bursts. Short flicks don't build up enough damage — commit to the beam.</li><li>When Taken spawn, deal with them first. She keeps sending them while you're burning her, and getting hit breaks your beam.</li><li>Use the Clicker when the game gives you the opening — the burst of light is what finally ends her. After that, it's the ending: Alan rewrites the story and trades places with Alice.</li><li>If you're struggling, drop a flare at your feet before you start burning her — it keeps the regular Taken off you while you focus on her.</li></ul></div>
+    </div>
+  </article>
+
+  </div>
+
+  <h2>DLC — The Signal &amp; The Writer</h2>
+  <p class="section-note">Two extra episodes that pick up right where the main game ends. Alan is still trapped in the Dark Place, and the Dark Presence isn't done with him. Both are included in the Remastered version.</p>
+
+  <div id="dlc">
+
+  <article class="map" data-cat="dlc" data-search="the signal dlc special 1 alarm clocks cardboard standees floating words furnaces monster trucks death rally">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">SIG</span><span class="pack">Special 1 · DLC</span></div>
+      <div class="map-title"><h3>The Signal</h3><p class="setting">The Dark Place version of Bright Falls · Follow the signal</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">10 alarm clocks</span><span class="tag">6 cardboard standees</span><span class="tag">Difficulty: Medium</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives in order</h4><ol><li>Wake up in the Oh Deer Diner. Get a flashlight and a revolver from the restroom, fight out of the diner.</li><li>Follow the GPS signal through the twisted town — the Dark Place keeps rearranging Bright Falls around you.</li><li>Shine your light on the floating words to make them real — words create objects, weapons, and paths. This is the core mechanic of both DLC episodes.</li><li>Survive the playground poltergeists, the church basement, and the broken-train woods.</li><li>Trigger all the furnaces in the basement for the Words Will Never Harm You achievement.</li><li>Get through the death rally arena — two possessed monster trucks try to run you down. Burn them with light like any possessed vehicle.</li><li>Final battle: the Dark Presence throws a big wave at you. Beat it in under 1 minute 30 seconds for the Fast and Furious achievement — flare gun and flashbangs, no holding back.</li></ol></div>
+      <div class="block"><h4>Key tips</h4><ul><li><b>Listen for ticking:</b> alarm clocks give themselves away with a ticking sound when you're near one. There are 10, and they're missable — you can't backtrack.</li><li><b>Floating words are supplies:</b> if you see a word like "flare gun" or "batteries" floating in the air, shine your light on it and it becomes real. Always check.</li><li><b>Don't use a vehicle</b> if you want the License Revoked achievement — the whole episode on foot.</li><li><b>Run-On Sentence:</b> complete the episode without reloading or restarting a checkpoint. Do it on Easy if you're going for it.</li></ul></div>
+    </div>
+  </article>
+
+  <article class="map" data-cat="dlc" data-search="the writer dlc special 2 elevator tornado lighthouse night springs video games airplane secret typewriter">
+    <div class="map-head">
+      <div class="map-badge"><span class="abbr">WRT</span><span class="pack">Special 2 · DLC</span></div>
+      <div class="map-title"><h3>The Writer</h3><p class="setting">Deeper into the Dark Place · The lighthouse</p></div>
+    </div>
+    <div class="tags"><span class="tag gold">10 Night Springs games</span><span class="tag">Secret typewriter</span><span class="tag">Difficulty: Hard</span></div>
+    <div class="map-body">
+      <div class="block"><h4>Objectives in order</h4><ol><li>Keep following the signal deeper into the Dark Place. The world gets stranger — whole buildings are made of words now.</li><li>Ride the elevator down — the long elevator ride is its own set piece, and finishing it is the Ding! achievement.</li><li>Get past the tornado in under 60 seconds for the Whirlwind achievement — sprint, dodge, don't fight anything.</li><li>Find the airplane wreck and the secret area: jump on the plane's wings to reach the lower level, drop down, go left of the furthest wing toward the front, and slip through the hidden hole in the rock wall to the cave with the giant typewriter (Creative Space achievement).</li><li>Make the final approach to the lighthouse without firing a weapon for Go Gentle Into That Good Light — flares and flashbangs are fine.</li><li>Final encounter: survive it without being seriously hurt for Iron Will, and defeat the final obstacle for Kill Your Darlings.</li></ol></div>
+      <div class="block"><h4>Key tips</h4><ul><li><b>Night Springs video games:</b> 10 arcade cabinets are hidden through the episode. They're the DLC's collectible — grab them as you go, they don't reappear.</li><li><b>Heartbreaker:</b> there's a spot where poison gets poured in your ear — it's an achievement, not a fail state. Let it happen.</li><li><b>Same word mechanic:</b> shine light on floating words to make them real. In The Writer the words build bigger things — bridges, doors, whole rooms.</li><li><b>No Punctuation:</b> like The Signal, there's a no-reload, no-restart completion achievement. Save it for a second run on Easy.</li></ul></div>
+    </div>
+  </article>
+
+  </div>
+
+  <h2>Collectibles — Totals by Episode</h2>
+  <p class="section-note">Counts verified against the Remastered walkthrough. Manuscript pages: 91 are available on any difficulty, 15 only appear on Nightmare. Thermoses and can pyramids do not reappear on later playthroughs once collected; manuscript pages, chests, radios, TVs, and signs do.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Episode</th><th>Manuscript</th><th>Thermoses</th><th>Can pyramids</th><th>Chests</th><th>Radios</th><th>TVs</th><th>Signs</th></tr></thead>
+    <tbody>
+      <tr><td>Ep 1 — Nightmare</td><td>10 (+3 Nightmare)</td><td>14</td><td>2</td><td>4</td><td>2</td><td>2</td><td>1</td></tr>
+      <tr><td>Ep 2 — Taken</td><td>22 (+1 Nightmare)</td><td>17</td><td>2</td><td>5</td><td>2</td><td>3</td><td>5</td></tr>
+      <tr><td>Ep 3 — Ransom</td><td>22 (+3 Nightmare)</td><td>20</td><td>2</td><td>5</td><td>5</td><td>3</td><td>3</td></tr>
+      <tr><td>Ep 4 — The Truth</td><td>19 (+1 Nightmare)</td><td>18</td><td>2</td><td>4</td><td>2</td><td>3</td><td>5</td></tr>
+      <tr><td>Ep 5 — The Clicker</td><td>12 (+3 Nightmare)</td><td>20</td><td>2</td><td>7</td><td>0</td><td>2</td><td>7</td></tr>
+      <tr><td>Ep 6 — Departure</td><td>6 (+4 Nightmare)</td><td>11</td><td>2</td><td>5</td><td>0</td><td>1</td><td>4</td></tr>
+      <tr><td><b>Total</b></td><td><b>91 (+15 Nightmare = 106)</b></td><td><b>100</b></td><td><b>12</b></td><td><b>30</b></td><td><b>11</b></td><td><b>14</b></td><td><b>25</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="section-note" style="margin-top:10px">Notes: the radio total is 11 in most guides — some Remastered guides list 12, with a possible extra radio in Episode 5 that doesn't count toward the achievement; that one is <b>unverified</b>. The TV total of 14 includes the Night Springs episodes plus Alan's interview and other broadcasts. In Remastered, the Cauldron Lake Lodge TV in Episode 4 has two extra Night Springs episodes that count toward a separate achievement.</p>
+
+  <h2>Facebook Posts — Ready to Copy</h2>
+  <p class="section-note">Short posts for the Popnshots4u page. Tap Copy and paste straight into Facebook — plain text only, nothing extra attached.</p>
+  <div id="posts">
+    <div class="post"><h3>Guide announcement</h3><p>NEW GUIDE IS LIVE 🔦🌲
+The COMPLETE Alan Wake 1 walkthrough — all 6 episodes, every boss, both DLC episodes, and all 106 manuscript pages + 100 coffee thermoses.
+Fight with light, dodge the Taken, and survive Bright Falls. Link in the comments.
+What's your favourite episode?</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Combat basics</h3><p>ALAN WAKE 1 — FIGHT WITH LIGHT 🔦
+New to Bright Falls? Here's the one rule that runs the whole game:
+Burn the darkness off with your flashlight FIRST, then shoot. Bullets do nothing until the shield is gone.
+Full combat guide — dodge timing, flares, flare gun, safe havens — on the site now. Link in the comments.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Collectibles</h3><p>ALAN WAKE 1 — COLLECTIBLES CHECKLIST ☕📄
+106 manuscript pages. 100 coffee thermoses. 12 can pyramids. 30 chests. 11 radios. 14 TVs. 25 signs.
+Heads up: thermoses and can pyramids do NOT come back on a second playthrough once you grab them. Miss one and it's gone.
+Full per-episode totals on the site now. Link in the comments.</p><button class="copy-btn">Copy post</button></div>
+    <div class="post"><h3>Bosses</h3><p>ALAN WAKE 1 — BOSSES 🔦🧟
+Stucky. The bulldozer. The steam locomotive. The tornado. And the Dark Presence herself.
+Every boss fight broken down — what it does, how to beat it, and which ones you can skip entirely.
+Full guide on the site now. Link in the comments. Which boss got you the most?</p><button class="copy-btn">Copy post</button></div>
+  </div>
+
+  <h2>Quick Answers</h2>
+  <details><summary>Is there a mirror maze puzzle in Alan Wake 1?</summary><p>No. There is no mirror maze in Alan Wake 1 — "Mirror Peak" is just the name of the lookout at the end of Episode 3, where Alan meets the kidnapper. Ride the cable car up, fight through the mountain ruins, and reach the lookout. If you were thinking of a maze, the closest thing is the hedge maze in the Cauldron Lake Lodge grounds in Episode 4, and that's a linear path, not a puzzle.</p></details>
+  <details><summary>How many manuscript pages are there, and do I need Nightmare difficulty?</summary><p>106 total. 91 are available on Easy, Normal, or Hard. The other 15 only appear on Nightmare difficulty, which unlocks after you finish the game once. So a full 106 needs two playthroughs — one normal run, one Nightmare run.</p></details>
+  <details><summary>Can I miss collectibles permanently?</summary><p>Yes — coffee thermoses and can pyramids. Once you collect one, it stays collected and does not reappear on later playthroughs, so if you miss one you have to catch it on that same run or replay the episode. Manuscript pages, chests, radios, TVs, and signs reappear, so you can mop those up later with episode select.</p></details>
+  <details><summary>What's the dodge button?</summary><p>On Xbox, tap LB while moving in a direction (hold LB to sprint). On PC, Shift plus a direction key. Time it just as a Taken swings and you get a slow-motion window — that's the best moment to burn and shoot.</p></details>
+  <details><summary>How do I beat the final fight?</summary><p>Burn the darkness off the Dark Presence with long, steady bursts of the boosted flashlight, gun down the Taken she keeps sending, and use the Clicker when the opening comes. Save flare gun ammo and flashbangs for this fight — the waves before it will eat your supplies if you let them.</p></details>
+  <details><summary>Do I need the DLC to understand the story?</summary><p>The main game's story is complete on its own, but The Signal and The Writer pick up immediately after the ending and explain what happens to Alan in the Dark Place. They're short — about 2 hours each — and both are included in the Remastered version.</p></details>
+  <details><summary>What difficulty should I play on?</summary><p>Normal for a first run. Easy if you just want the story and the collectibles. Nightmare is for the second run — it's the only way to get the last 15 manuscript pages, and enemies hit much harder, so bring everything you learned about dodging and flares.</p></details>
+
+  <footer>
+    <p><b>Popnshots4u · Gamers Guides.</b> This page is Alan Wake 1 only, in forest green &amp; flashlight yellow. The rest of the set each get their own page in their own colors so the guides never get mixed up.</p>
+    <p>Guide covers Alan Wake (2010) and Alan Wake Remastered, Episodes 1–6 plus The Signal and The Writer DLC. Collectible counts and puzzle steps verified against the Remastered walkthrough on GameFAQs and the Alan Wake Wiki; the possible 12th radio in Episode 5 is flagged unverified on this page. Steps summarized from in-game play.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var maps = Array.prototype.slice.call(document.querySelectorAll('.map'));
+  var q = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var active = 'all';
+  function apply(){
+    var term = (q.value || '').toLowerCase().trim();
+    var shown = 0;
+    maps.forEach(function(m){
+      var catOk = active === 'all' || m.getAttribute('data-cat').split(' ').indexOf(active) !== -1;
+      var text = (m.textContent + ' ' + (m.getAttribute('data-search') || '')).toLowerCase();
+      var qOk = !term || text.indexOf(term) !== -1;
+      var show = catOk && qOk;
+      m.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    empty.classList.toggle('hidden', shown !== 0);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      active = c.getAttribute('data-filter');
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+
+  document.querySelectorAll('.post').forEach(function(post){
+    var btn = post.querySelector('.copy-btn');
+    var text = post.querySelector('p').textContent;
+    btn.addEventListener('click', function(){
+      function done(){
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = 'Copy post'; btn.classList.remove('done'); }, 2200);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e) { btn.textContent = 'Select the text above to copy'; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
